@@ -88,6 +88,14 @@ python 19_test_figures.py
 5. **Validation analyses and freezing.** `03_go_no_go_cams.py` → `06_evaluate_val.py` → `08_segment_fairness.py` → `09_fairness_diff_figure.py` → `15_freeze_heavy.py heavy` → `15_freeze_heavy.py anchored` → `10_evaluate_test.py --split val` → `18_freeze_record.py`.
 6. **Paper figures.** `python 20_paper_figures.py` and `python 21_overview_figure.py` write the PDFs in `paper/figures/`.
 
+## D. v2 multi-winter extension
+
+* **Without raw data:** `python week3_multiwinter/09_summarise.py` and `--second-look` rebuild every v2 summary table
+  from the shipped per-fold files. Byte-identical to the shipped CSVs; checked for v1.1.0.
+* **From raw data:** download the five winters listed in `data/raw/maiac/*/manifest.csv`, then follow
+  [week3_multiwinter/README.md](../week3_multiwinter/README.md). Training all 20 models takes about 11 h on an
+  Apple M1.
+
 ## Keys and private files: never in the repository
 
 | Service | Where your key lives | Used by |

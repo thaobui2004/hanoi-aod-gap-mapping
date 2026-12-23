@@ -67,6 +67,24 @@ flowchart LR
 | `results/test_opened.json` | Log of the single test opening (time, commit, config hash) |
 | `results/*.log` | Console logs of training and of the test run |
 
+## Stage 3 · `week3_multiwinter/` (v2, added in v1.1.0)
+
+| File | What it does |
+|---|---|
+| `protocol_v2.json`, `ADDENDA.md` | Frozen v2 protocol with hashes; logged deviation and addenda A1–A3 |
+| `v2lib.py` | Shared loaders, dataset (5 or 9 channels), loss, model list |
+| `01`–`06` | Raw layout, per-winter arrays, CAMS download/mapping, previous/next passes, cases |
+| `07_train_fold.py`, `08_evaluate_fold.py`, `09_summarise.py`, `run_all.sh` | Leave-one-winter-out training, scoring and pooling |
+| `11_seed_repeat.py`, `run_seed7.sh` | Second-seed repeat (A1) |
+| `12_real_cloud_v2.py`, `13_time_diagnosis.py`, `15_case_gallery.py` | Real cloud (A2), time-input diagnosis, case gallery (A3) |
+| `00`, `10`, `14` | Step-0 learning curve and figures |
+| `../Hanoi_AOD/maiac_data.py` | Dependency-free HDF4 reader for the MAIAC tiles |
+
+## Exploratory · `experiments/nca/`
+
+A neural cellular automaton (120 weights), contributed by Fraser Harrison. Its README covers the replay, the
+comparison with v1 under identical settings, and an independent cross-check with the frozen v1 scorer.
+
 ## Results files you are most likely to need
 
 | File | Content |

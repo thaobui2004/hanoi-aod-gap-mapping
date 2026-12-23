@@ -162,6 +162,17 @@ the same image.
 * **Simulated gaps:** the truth is always a clear-sky retrieval.
 * **IoU depends on the high-pixel base rate** of each winter.
 * **No ground check for the new winters:** station PM2.5 is sparse before 2023.
+* **Several comparisons.** The protocol fixed three primary comparisons: fill vs segment, U-Net fill vs IDW, and
+  time input vs U-Net fill. The intervals shown are not corrected for multiple comparisons. With a Bonferroni
+  correction (98.3% intervals), the same conclusions hold:
+  * fill − segment: [+0.010, +0.029];
+  * U-Net fill − IDW: [+0.020, +0.042] with seed 42, and [+0.018, +0.040] with seed 7;
+  * time − fill with seed 7: [−0.011, +0.006], which still includes 0.
+* **Dates are not independent.** The bootstrap resamples dates independently. Haze episodes last several days, so
+  neighbouring dates are correlated and the intervals may be somewhat too narrow. A block bootstrap over episodes
+  would be more conservative.
+* **Several cases per target.** Each target patch is scored with three different cloud masks. Pooling pixels within
+  a date before averaging over dates keeps any one target from dominating.
 
 ## 9.10 Files
 
