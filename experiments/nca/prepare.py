@@ -47,7 +47,7 @@ def main():
         masks = data['mask']
     with open(EXTRA/'training_cases.csv') as f:
         cases = list(csv.DictReader(f))
-    with np.load(REPO/'week1_aod_pipeline/splits/week1_splits.npz') as s:
+    with np.load(REPO/'01_preliminary_analysis/splits/preliminary_splits.npz') as s:
         pool = set(s['train_donor_masks'])
     assert all(int(r['mask_id']) in pool for r in cases)
     with np.load(EXTRA/'patches.npz') as data:
@@ -74,7 +74,7 @@ def prepare_validation():
     CACHE.mkdir(parents=True, exist_ok=True)
     with np.load(DATA/'Hanoi_AOD/outside.npz') as data:
         masks = data['mask']
-    with open(REPO/'week1_aod_pipeline/results/cases.csv') as f:
+    with open(REPO/'01_preliminary_analysis/results/cases.csv') as f:
         val = [r for r in csv.DictReader(f) if r['split']=='val']
     assert len(val)==999
     with np.load(DATA/'Hanoi_AOD/hanoi.npz') as data:

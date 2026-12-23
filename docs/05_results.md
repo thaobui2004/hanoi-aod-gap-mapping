@@ -1,6 +1,6 @@
 # 5 · Results
 
-All numbers come from the files in `week2_aod_pipeline/results/`. **Test** = winter 2024-25, opened once on 19 Dec 2026 with frozen settings. **Validation** = winter 2023-24, where cut-offs were tuned (so it is optimistic). Remember that IoU cannot be compared between the two winters (49 % vs 11 % high pixels).
+All numbers come from the files in `02_core_study/results/`. **Test** = winter 2024-25, opened once on 19 Dec 2026 with frozen settings. **Validation** = winter 2023-24, where cut-offs were tuned (so it is optimistic). Remember that IoU cannot be compared between the two winters (49 % vs 11 % high pixels).
 
 ## 5.1 Q1 · Fill then threshold vs direct segmentation
 
@@ -38,11 +38,11 @@ The CIs of single methods are wide because haze changes a lot from day to day. M
 * **Validation was optimistic:** every effect shrank on test, and the main U-Net's lead over IDW became a tie.
 * **Physical size:** every MAE gain is ≤ 0.012, far below the 0.077 noise floor.
 
-![Test by distance](../week2_aod_pipeline/figures/fig_t3_test_by_distance.png)
+![Test by distance](../02_core_study/figures/fig_t3_test_by_distance.png)
 
 *All methods get worse deeper inside the hole. Beyond 16 km the two methods with the CAMS-anchored base have the lowest error.*
 
-![Validation vs test](../week2_aod_pipeline/figures/fig_t2_val_vs_test.png)
+![Validation vs test](../02_core_study/figures/fig_t2_val_vs_test.png)
 
 ## 5.2 Q2 · Real clouds
 
@@ -53,7 +53,7 @@ The CIs of single methods are wide because haze changes a lot from day to day. M
 | Validation 2023-24 | 8.7 % | 2.5 % | 3.0 % | 5.3 % | **80.5 %** |
 | Test 2024-25 | 12.8 % | 7.8 % | 5.5 % | 5.7 % | **68.1 %** |
 
-![Cloud occurrence](../week2_aod_pipeline/figures/fig_r3_cloud_occurrence.png)
+![Cloud occurrence](../02_core_study/figures/fig_r3_cloud_occurrence.png)
 
 **IoU with real-shaped holes**, test (validation in brackets); `scenario_test_results.csv`:
 
@@ -65,13 +65,13 @@ The CIs of single methods are wide because haze changes a lot from day to day. M
 | U-Net segment | 0.695 (0.518) | 0.635 (0.373) | 0.550 (0.238) |
 | U-Net fill (CAMS base) | 0.699 (0.531) | 0.647 (0.375) | 0.561 (0.232) |
 
-![Test cloud scenarios](../week2_aod_pipeline/figures/fig_t1_cloud_scenarios_test.png)
+![Test cloud scenarios](../02_core_study/figures/fig_t1_cloud_scenarios_test.png)
 
 * Learned methods beat IDW at every level, but the gap shrinks as cover grows.
 * Segmentation and fill **tie at every real-cloud level**: the Q1 advantage belongs to the benchmark holes.
 * Under heavy cloud the U-Nets "play safe": L1 training pulls uncertain values to the middle, so they flag fewer high pixels (lower recall, higher precision):
 
-![Smoothing](../week2_aod_pipeline/figures/fig_r5_smoothing.png)
+![Smoothing](../02_core_study/figures/fig_r5_smoothing.png)
 
 **Full cloud** (every pixel hidden; `scenario_test_full_cloud.csv`):
 
@@ -94,7 +94,7 @@ Under full cloud no method beats the trivial map on test. A practical system sho
 
 On the test winter, under real cloud (206 overpasses, 33 dates), every method's filled AOD correlates with PM2.5 at r ≈ 0.60–0.64 and every paired difference with IDW is a tie (`real_cloud_test.csv`). The fills keep their link with PM2.5, but PM2.5 cannot rank methods whose fills are this similar.
 
-![PM2.5 test](../week2_aod_pipeline/figures/fig_t4_pm25_test.png)
+![PM2.5 test](../02_core_study/figures/fig_t4_pm25_test.png)
 
 ## 5.4 Which tool for which sky
 

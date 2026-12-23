@@ -2,8 +2,8 @@
 
 v2 was added in release v1.1.0. **v1 (docs 01–08) remains the pre-registered study; v2 changes no v1 number.**
 * The v2 protocol was frozen on 19 Dec 2026, after the v1 test opening and before any v2 training. See
-  [`week3_multiwinter/protocol_v2.json`](../week3_multiwinter/protocol_v2.json).
-* Code and the list of every script: [`week3_multiwinter/`](../week3_multiwinter/README.md).
+  [`03_multiwinter_extension/protocol_v2.json`](../03_multiwinter_extension/protocol_v2.json).
+* Code and the list of every script: [`03_multiwinter_extension/`](../03_multiwinter_extension/README.md).
 
 ## 9.1 Question and design
 
@@ -178,9 +178,9 @@ the same image.
 
 | Content | File |
 |---|---|
-| LOWO results | `week3_multiwinter/results/v2_results.csv`, `v2_paired.csv`; per fold `results/eval/` |
+| LOWO results | `03_multiwinter_extension/results/v2_results.csv`, `v2_paired.csv`; per fold `results/eval/` |
 | Second look | `results/v2_secondlook_results.csv`, `v2_secondlook_paired.csv` |
-| Seed repeat | `week3_multiwinter/seed7/results/` |
+| Seed repeat | `03_multiwinter_extension/seed7/results/` |
 | Real cloud | `results/realcloud_v2_*.csv` |
 | Time diagnosis | `results/time_diag_*.csv` |
 | Case gallery | `results/case_gallery.csv`; every case: `results/case_stats.csv` |

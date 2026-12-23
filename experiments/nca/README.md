@@ -71,7 +71,7 @@ over union (IoU) are better. Each pair of NCA columns uses identical weights.
 ## Comparison with the v1 models (same cases, same scoring)
 
 The v1 rows are the frozen release scores
-(`week2_aod_pipeline/results/valcheck_per_date.csv`). Both sides use the same 999
+(`02_core_study/results/valcheck_per_date.csv`). Both sides use the same 999
 cases, the same 0.462 threshold, the same per-date pooling and the same dates.
 [compare_v1.py](compare_v1.py) first checks that IDW is identical on every date,
 so both sides come from the same inputs. The CAMS-anchored IDW row here is the v1
@@ -100,7 +100,7 @@ IoU over 11):
 | NCA four winters (CAMS) − U-Net fill (CAMS base) | not matched, as above | −0.00155 (−0.00199 to −0.00111), NCA better | +0.22 (−1.82 to +1.87), no clear difference |
 
 **Independent check.** [crosscheck_v1.py](crosscheck_v1.py) runs the frozen v1 pipeline
-(`week2_aod_pipeline/10_evaluate_test.py`) on the validation cases and adds the NCA predictions as extra methods.
+(`02_core_study/10_evaluate_test.py`) on the validation cases and adds the NCA predictions as extra methods.
 It then scores everything in one call of the frozen v1 `score()`. In the release environment:
 - the hidden pixels and truth are identical;
 - IDW differs in 85 of 1,637,373 pixels, by one float16 rounding step, and none of them changes side of a cut-off;

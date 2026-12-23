@@ -4,7 +4,7 @@
 
 We need cases where we **know the truth behind the cloud**. So we take a clear patch and hide part of it ourselves, using a **real cloud shape from another day** (a *donor mask*).
 
-![How a case is built](../week2_aod_pipeline/figures/fig_r2_gap_simulation.png)
+![How a case is built](../02_core_study/figures/fig_r2_gap_simulation.png)
 
 1. **Target:** a 64 × 64 km patch inside the box with at least 70 % valid pixels (patches start every 32 km).
 2. **Hole:** 3 donor masks per target, with 20–65 % cloud cover, from other dates.
@@ -17,7 +17,7 @@ We need cases where we **know the truth behind the cloud**. So we take a clear p
 | Validation | 2023-24 | Hanoi box | 999 | 17 | 1.64 M |
 | Test | 2024-25 | Hanoi box | 1,419 | 28 | 2.31 M |
 
-The fixed list of validation and test cases is `week1_aod_pipeline/results/cases.csv`.
+The fixed list of validation and test cases is `01_preliminary_analysis/results/cases.csv`.
 
 ## 3.2 Leakage controls
 
@@ -46,21 +46,21 @@ flowchart TB
 
 * **Pooling:** for each date, pool all hidden pixels of that date and compute the metric; then average over dates. Days are the independent units.
 * **95 % confidence intervals:** bootstrap over dates, 2,000 resamples, seed 42.
-* **Paired verdict:** for methods A and B, compute the per-date difference A − B and its bootstrap CI. If the CI is entirely above 0 → **better**; entirely below → **worse**; otherwise **tie**. This rule was fixed in week 1.
+* **Paired verdict:** for methods A and B, compute the per-date difference A − B and its bootstrap CI. If the CI is entirely above 0 → **better**; entirely below → **worse**; otherwise **tie**. This rule was fixed in the preliminary analysis (stage 1), before any model was trained.
 
 ## 3.5 Rules fixed in advance
 
 ```mermaid
 timeline
     title Rules fixed before the data that tests them
-    Week 1 : threshold 0.462 from training data : splits and donor pools : paired verdict rule
+    Stage 1 : threshold 0.462 from training data : splits and donor pools : paired verdict rule
     16 Dec : CAMS go / no-go rule → GO
     17 Dec : U-Net settings : cut-offs tuned on validation
     18 Dec : segmentation fairness check : PM2.5 gate (r ≥ 0.3) : real-cloud bins : extra-model rules : freeze + git tag
     19 Dec : single test opening (hash-checked, logged)
 ```
 
-All of them are written in `week2_aod_pipeline/frozen_config.json`. The freeze record `week2_aod_pipeline/results/freeze_record.json` stores SHA-256 hash codes for the config, 8 scripts, 6 checkpoints and 8 input files. `10_evaluate_test.py` recomputes every hash before opening the test set and refuses to run if any changed; the opening is logged in `results/test_opened.json`.
+All of them are written in `02_core_study/frozen_config.json`. The freeze record `02_core_study/results/freeze_record.json` stores SHA-256 hash codes for the config, 8 scripts, 6 checkpoints and 8 input files. `10_evaluate_test.py` recomputes every hash before opening the test set and refuses to run if any changed; the opening is logged in `results/test_opened.json`.
 
 ## 3.6 Real-cloud analyses (secondary, also fixed in advance)
 

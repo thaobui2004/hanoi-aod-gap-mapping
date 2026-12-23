@@ -1,0 +1,4 @@
+split,source,target_patches,target_dates,donor_masks,donor_dates,masked_cases
+train,"Outside Hanoi box, 2023-24",5340,88,5844,54,made on the fly in Stage 2
+val,"Hanoi box, 2023-24",333,17,1811,18,999
+test,"Hanoi box, 2024-25",473,28,2114,19,1419

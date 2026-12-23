@@ -118,17 +118,17 @@ Trong suốt dự án, màu sắc luôn quy ước như sau: **xanh dương = đ
 
 Một ô vuông **200 × 200 km** quanh Hà Nội. Các chấm là trạm đo PM2.5; ô vuông nét đứt là kích thước một ảnh 64 × 64 km.
 
-![Vùng nghiên cứu](../../week2_aod_pipeline/figures/fig_r1_stations_map.png)
+![Vùng nghiên cứu](../../02_core_study/figures/fig_r1_stations_map.png)
 
 ### 4.2 Pixel "hợp lệ" và pixel "mây"
 
 MAIAC kèm theo **cờ chất lượng** (*QA flags*). Pixel **hợp lệ** (*valid*) là pixel trời quang, chất lượng tốt nhất. Pixel **mây** là pixel bị đánh dấu có mây. Bản đồ dưới cho thấy mỗi pixel được nhìn thấy bao nhiêu % số lần (trái) và AOD trung bình mỗi mùa:
 
-![Tần suất trời quang](../../week1_aod_pipeline/figures/fig04_clear_frequency_mean_aod.png)
+![Tần suất trời quang](../../01_preliminary_analysis/figures/fig04_clear_frequency_mean_aod.png)
 
 Theo từng ngày, chỉ vài ngày có hơn 70% diện tích quang:
 
-![Ngày quang](../../week1_aod_pipeline/figures/fig03_daily_clear_fraction.png)
+![Ngày quang](../../01_preliminary_analysis/figures/fig03_daily_clear_fraction.png)
 
 ### 4.3 Hai mùa đông, ba vai trò
 
@@ -147,7 +147,7 @@ flowchart LR
 
 **CAMS** (*Copernicus Atmosphere Monitoring Service*) là dịch vụ của châu Âu chạy mô hình mô phỏng khí quyển toàn cầu và **dự báo** AOD. Ảnh CAMS thô (ô ~44 km) nên mượt, nhưng **phủ được cả chỗ có mây**. Nhóm dùng **bản dự báo chạy từ hôm trước** (12 giờ UTC), để chắc chắn không "nhìn trộm" số liệu vệ tinh cùng ngày. [🔎 xem ảnh](https://www.google.com/search?tbm=isch&q=CAMS+aerosol+optical+depth+forecast+map)
 
-![CAMS vs MAIAC](../../week2_aod_pipeline/figures/fig_cams_vs_maiac.png)
+![CAMS vs MAIAC](../../02_core_study/figures/fig_cams_vs_maiac.png)
 
 *CAMS bắt được hình dạng lớn nhưng thường đọc cao hơn thực tế (lệch khoảng +0,06 đến +0,08). Vì vậy các phương pháp dùng CAMS đều phải trừ đi độ lệch bằng các pixel nhìn thấy.*
 
@@ -174,7 +174,7 @@ Từng bước trong hình:
 
 Hình tương tự trong báo cáo:
 
-![Tạo ca trong báo cáo](../../week2_aod_pipeline/figures/fig_r2_gap_simulation.png)
+![Tạo ca trong báo cáo](../../02_core_study/figures/fig_r2_gap_simulation.png)
 
 **Chống rò rỉ** (*data leakage*): hình mây dùng cho train, validation và test được chia **theo ngày** thành 3 nhóm riêng, nên mô hình không bao giờ gặp lại hình mây của tập test khi học. [🔎 xem ảnh](https://www.google.com/search?tbm=isch&q=data+leakage+machine+learning)
 
@@ -251,7 +251,7 @@ Kết quả của hai U-Net trên ca ví dụ:
 
 Mô hình phân vùng đầu tiên dùng **trọng số lớp dương = 10** (*positive class weight*, để bù việc lớp "cao" hiếm). Lỡ việc này làm nó yếu đi thì sao? Nhóm huấn luyện thêm 2 phiên bản (trọng số 1, và BCE + **Dice loss**) rồi **chọn bản tốt nhất** trên validation. Việc này **ưu ái** phân vùng; nếu "lấp" vẫn thắng trên test thì kết luận càng chắc. [🔎 xem ảnh Dice](https://www.google.com/search?tbm=isch&q=dice+coefficient+segmentation)
 
-![Công bằng](../../week2_aod_pipeline/figures/fig_segment_fairness_diff.png)
+![Công bằng](../../02_core_study/figures/fig_segment_fairness_diff.png)
 
 *Bên trái số 0 = "lấp" tốt hơn. Không phiên bản phân vùng nào thắng "lấp".*
 
@@ -274,7 +274,7 @@ Sau khi phát hiện mây thật dày hơn nhiều (phần 11), nhóm viết lu�
 
 [🔎 xem ảnh training curve](https://www.google.com/search?tbm=isch&q=training+validation+loss+curve)
 
-![Đường cong huấn luyện](../../week2_aod_pipeline/figures/fig_training_curves.png)
+![Đường cong huấn luyện](../../02_core_study/figures/fig_training_curves.png)
 
 *Loss train thấp hơn hẳn loss validation vì dữ liệu train ở ngoài vùng, còn validation ở trong vùng Hà Nội.*
 
@@ -313,7 +313,7 @@ Các ô cùng một ngày **giống nhau** (cùng thời tiết), nên không đ
 
 ![Kết luận theo cặp](images/v08_ket_luan_theo_cap.png)
 
-Luật này được **chốt từ tuần 1**, trước khi có kết quả.
+Luật này được **chốt từ giai đoạn 1 (phân tích sơ bộ)**, trước khi có kết quả.
 
 ---
 
@@ -354,13 +354,13 @@ So theo cặp:
 * **CAMS base − IDW = +0,011 → thắng**; **CAMS base − CAMS-anchored IDW = +0,007 → thắng**. Đây là phương pháp duy nhất thắng cả hai.
 * U-Net fill − IDW = +0,006 → **hòa** (trên validation là thắng +0,028): **validation đã lạc quan**.
 
-![Validation vs test](../../week2_aod_pipeline/figures/fig_t2_val_vs_test.png)
+![Validation vs test](../../02_core_study/figures/fig_t2_val_vs_test.png)
 
 *Xám = validation, đen = test. Mọi hiệu ứng đều nhỏ đi trên test.*
 
 ### 10.3 Càng sâu trong lỗ càng khó
 
-![Theo khoảng cách](../../week2_aod_pipeline/figures/fig_t3_test_by_distance.png)
+![Theo khoảng cách](../../02_core_study/figures/fig_t3_test_by_distance.png)
 
 *Trên 16 km, hai phương pháp có nền CAMS có sai số thấp nhất: ở xa pixel nhìn thấy, chỉ dự báo mới cho được "bức tranh lớn".*
 
@@ -383,19 +383,19 @@ Nhóm trượt một cửa sổ 64 × 64 km khắp vùng, qua mọi lượt bay,
 
 👉 Kiểu "che một phần" mà mọi benchmark hay dùng **rất hiếm**. Ví dụ ở từng mức:
 
-![Ví dụ mây](../../week2_aod_pipeline/figures/fig_r3_cloud_occurrence.png)
+![Ví dụ mây](../../02_core_study/figures/fig_r3_cloud_occurrence.png)
 
 Một lượt bay có mây thật điển hình tại trạm đo: 97% bị che, pixel nhìn thấy gần nhất cách 31 km.
 
-![Trạm dưới mây](../../week2_aod_pipeline/figures/fig_r7_station_cloud.png)
+![Trạm dưới mây](../../02_core_study/figures/fig_r7_station_cloud.png)
 
 ### 11.2 Thử với hình mây thật ở mức dày dần
 
-![Một ô dưới mây dày dần](../../week2_aod_pipeline/figures/fig_r4_real_cloud_levels.png)
+![Một ô dưới mây dày dần](../../02_core_study/figures/fig_r4_real_cloud_levels.png)
 
 *Cùng một ô bị mây thật che 20–65%, 65–90%, 90–99%: mây càng dày, mọi bản đồ càng sai.*
 
-![IoU theo mức mây, test](../../week2_aod_pipeline/figures/fig_t1_cloud_scenarios_test.png)
+![IoU theo mức mây, test](../../02_core_study/figures/fig_t1_cloud_scenarios_test.png)
 
 * Các phương pháp học máy vẫn hơn IDW, nhưng **khoảng cách thu hẹp** khi mây dày lên.
 * Ở mọi mức mây thật, **"lấp" và "phân vùng" hòa nhau**: lợi thế ở Q1 chỉ đúng với kiểu lỗ của benchmark.
@@ -407,7 +407,7 @@ Một lượt bay có mây thật điển hình tại trạm đo: 97% bị che, 
 
 Loss L1 khiến mạng, khi không chắc, đoán gần "mức giữa", nên **sai số trung bình nhỏ nhưng đỉnh cao bị cắt**. Hình thật trên validation:
 
-![Làm phẳng thật](../../week2_aod_pipeline/figures/fig_r5_smoothing.png)
+![Làm phẳng thật](../../02_core_study/figures/fig_r5_smoothing.png)
 
 ---
 
@@ -422,9 +422,9 @@ Trước hết phải qua một **"cổng"** (*gate*, luật đặt trước): k
 | 2023-24 | −0,10 (chỉ 55 cặp) | ❌ không qua: mạng trạm Hà Nội mới hoạt động từ cuối tháng 1/2024 |
 | 2024-25 | **0,58** (385 cặp) | ✅ qua |
 
-![PM2.5 validation](../../week2_aod_pipeline/figures/fig_r6_pm25.png)
+![PM2.5 validation](../../02_core_study/figures/fig_r6_pm25.png)
 
-![PM2.5 test](../../week2_aod_pipeline/figures/fig_t4_pm25_test.png)
+![PM2.5 test](../../02_core_study/figures/fig_t4_pm25_test.png)
 
 Dưới mây thật (mùa test), AOD lấp của **mọi** phương pháp tương quan với PM2.5 ở r ≈ 0,60–0,64, và **mọi so sánh với IDW đều hòa**. Kết luận: phép lấp **không bị "trôi"** dưới mây thật, nhưng PM2.5 **không đủ tinh** để xếp hạng các phương pháp.
 
@@ -462,7 +462,7 @@ Dưới mây thật (mùa test), AOD lấp của **mọi** phương pháp tươn
 
 ```mermaid
 flowchart LR
-    D[data/: MAIAC + CAMS] --> N1[week1 notebook:<br/>ngưỡng, chia dữ liệu,<br/>danh sách ca]
+    D[data/: MAIAC + CAMS] --> N1[notebook phân tích sơ bộ:<br/>ngưỡng, chia dữ liệu,<br/>danh sách ca]
     N1 --> S04[04: tạo mẫu] --> S05[05: huấn luyện U-Net] --> S10[10: chấm điểm]
     S10 --> R[(results/)]
     D --> S13[13: mây thật] --> R
@@ -472,7 +472,7 @@ flowchart LR
 | Muốn… | Làm |
 |---|---|
 | Xem từng bước có hình | Mở `notebooks/demo_end_to_end.ipynb`, chạy hết (≈ 3 phút) |
-| Chấm lại validation | `cd week2_aod_pipeline && python 02_map_cams.py && python 04_build_cases.py && python 10_evaluate_test.py --split val` → in **ALL MATCH** |
+| Chấm lại validation | `cd 02_core_study && python 02_map_cams.py && python 04_build_cases.py && python 10_evaluate_test.py --split val` → in **ALL MATCH** |
 | Biết script nào làm gì | [docs/07_code_map.md](../07_code_map.md) |
 | Chạy lại toàn bộ | [docs/06_reproduce.md](../06_reproduce.md) |
 | Đọc bài báo | [paper/main.pdf](../../paper/main.pdf) |

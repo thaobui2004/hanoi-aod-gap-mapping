@@ -41,7 +41,7 @@ from matplotlib.colors import LinearSegmentedColormap, ListedColormap
 from matplotlib.patches import Patch
 
 ROOT = Path.cwd().resolve().parent if Path.cwd().name == 'notebooks' else Path.cwd().resolve()
-W1, W2 = ROOT / 'week1_aod_pipeline', ROOT / 'week2_aod_pipeline'
+W1, W2 = ROOT / '01_preliminary_analysis', ROOT / '02_core_study'
 DATA, CAMS = ROOT / 'data' / 'Hanoi_AOD', ROOT / 'data' / 'CAMS'
 
 def load_script(name):
@@ -139,7 +139,7 @@ plt.tight_layout(); plt.show()
 md(r"""
 ## 4 · Build one benchmark case
 
-The benchmark uses fixed cases listed in `week1_aod_pipeline/results/cases.csv`. Each case is a **clear** 64 × 64 km patch (≥ 70 % valid) covered by a **real cloud shape from another day** (a *donor mask*). We then know the truth behind the hole.
+The benchmark uses fixed cases listed in `01_preliminary_analysis/results/cases.csv`. Each case is a **clear** 64 × 64 km patch (≥ 70 % valid) covered by a **real cloud shape from another day** (a *donor mask*). We then know the truth behind the hole.
 
 We use validation case 716 (27 Dec 2023), the example in Figure 1 of the paper.
 """)
@@ -274,7 +274,7 @@ plt.tight_layout(); plt.show()
 md(r"""
 ## 8 · All 999 validation cases
 
-One case is only an illustration. Here we score **all 999 validation cases** (17 dates) the way the paper does: pool the hidden pixels of each date, compute IoU, then average over dates. The numbers should match `week2_aod_pipeline/results/valcheck_results.csv` (Table 14 in the paper appendix).
+One case is only an illustration. Here we score **all 999 validation cases** (17 dates) the way the paper does: pool the hidden pixels of each date, compute IoU, then average over dates. The numbers should match `02_core_study/results/valcheck_results.csv` (Table 14 in the paper appendix).
 """)
 code(r"""
 rows = []
@@ -339,7 +339,7 @@ plt.show()
 md(r"""
 ## 10 · The held-out test winter (saved results)
 
-The test winter (2024-25) was opened **once**, on 19 Dec 2026, with every setting frozen and hash-checked (`week2_aod_pipeline/results/test_opened.json`). To keep that promise, this notebook only **reads** the saved test results; it does not score the test set again. (How to re-run it on purpose is in `docs/06_reproduce.md`.)
+The test winter (2024-25) was opened **once**, on 19 Dec 2026, with every setting frozen and hash-checked (`02_core_study/results/test_opened.json`). To keep that promise, this notebook only **reads** the saved test results; it does not score the test set again. (How to re-run it on purpose is in `docs/06_reproduce.md`.)
 """)
 code(r"""
 test = pd.read_csv(W2 / 'results' / 'test_results.csv').query("stratum == 'All'").set_index('method')

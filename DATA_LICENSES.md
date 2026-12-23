@@ -20,7 +20,7 @@ We checked the terms of every data source before releasing (19 Dec 2026). This f
 
 * **Terms.** The Atmosphere Data Store lists this data set under the CC-BY licence, which links to Creative Commons Attribution 4.0 International (<https://creativecommons.org/licenses/by/4.0/>). CC BY 4.0 allows sharing and adapting with attribution, a link to the licence, and an indication of changes. Neither ECMWF nor the EU endorses this work.
 * **What we ship.** `data/CAMS/cams_aod550_2023-24.nc` and `cams_aod550_2024-25.nc` (v1), plus `cams_aod550_2020-21.nc`, `2021-22.nc` and `2022-23.nc` (v2, added in v1.1.0, same request): total aerosol optical depth at 550 nm, as downloaded (previous-day 12 UTC runs, lead times 13–21 h, region 19.6–30.4° N, 95.2–116.4° E on a 0.4° grid).
-* **Our changes.** `week2_aod_pipeline/02_map_cams.py` interpolates these fields in time to each MODIS overpass and bilinearly onto the 1 km MAIAC grid; the outputs (`cams_hanoi.npz`, `cams_outside_patches.npz`) are rebuilt locally and are not stored in git.
+* **Our changes.** `02_core_study/02_map_cams.py` interpolates these fields in time to each MODIS overpass and bilinearly onto the 1 km MAIAC grid; the outputs (`cams_hanoi.npz`, `cams_outside_patches.npz`) are rebuilt locally and are not stored in git.
 * **Attribution.** *Generated using Copernicus Atmosphere Monitoring Service information 2026.* Data set: Copernicus Atmosphere Monitoring Service (2021). *CAMS global atmospheric composition forecasts* [Data set]. <https://doi.org/10.24381/04a0b097>. Licence: CC BY 4.0. Provided "as is", without warranty.
 
 ## PM2.5 stations (OpenAQ)
@@ -36,8 +36,8 @@ We checked the terms of every data source before releasing (19 Dec 2026). This f
   | AirGradient | 1 | CC BY 4.0 |
 
 * **Decision.** Because most locations list no licence, we do **not** redistribute any station readings (raw or matched to overpasses). The repository contains only statistics computed from them (correlations, counts) and figures in the paper.
-* **To reproduce.** Get a free API key from OpenAQ (see <https://docs.openaq.org>), save it to `~/.openaq_key` (`chmod 600`) or the `OPENAQ_API_KEY` environment variable, and run `week2_aod_pipeline/11_openaq_stations.py`. If you publish results using AirNow data, state that they are preliminary.
+* **To reproduce.** Get a free API key from OpenAQ (see <https://docs.openaq.org>), save it to `~/.openaq_key` (`chmod 600`) or the `OPENAQ_API_KEY` environment variable, and run `02_core_study/11_openaq_stations.py`. If you publish results using AirNow data, state that they are preliminary.
 
-## Week 1 MCD19A2 file list
+## Stage 1 MCD19A2 file list
 
-`week1_aod_pipeline/data/mcd19a2_h27v06_urls.txt` lists the NASA download URLs of the raw HDF files (1.5 GB, not included). Downloading them needs a free NASA Earthdata login, kept in your own `~/.netrc`.
+`01_preliminary_analysis/data/mcd19a2_h27v06_urls.txt` lists the NASA download URLs of the raw HDF files (1.5 GB, not included). Downloading them needs a free NASA Earthdata login, kept in your own `~/.netrc`.

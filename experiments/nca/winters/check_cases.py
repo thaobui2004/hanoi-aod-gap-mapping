@@ -6,7 +6,7 @@ import numpy as np
 from prepare import ROOT, OUT, BASE
 
 def main():
-    config = json.loads((ROOT/'week2_aod_pipeline/frozen_config.json').read_text())
+    config = json.loads((ROOT/'02_core_study/frozen_config.json').read_text())
     threshold = config['threshold']
     with (OUT/'frames.csv').open() as f:
         frames = list(csv.DictReader(f))
@@ -19,7 +19,7 @@ def main():
         n = len(original['patch_index'])
         np.testing.assert_array_equal(original['patch_index'], index[:n])
         np.testing.assert_array_equal(original['patch'], patches[:n])
-    with np.load(ROOT/'week1_aod_pipeline/splits/week1_splits.npz') as split:
+    with np.load(ROOT/'01_preliminary_analysis/splits/preliminary_splits.npz') as split:
         pool = split['train_donor_masks']
         for key in ('val_donor_masks','test_donor_masks'):
             if set(md[pool]) & set(md[split[key]]):

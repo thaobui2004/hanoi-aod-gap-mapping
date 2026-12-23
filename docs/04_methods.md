@@ -28,13 +28,13 @@ flowchart LR
 
 * **U-Net fill (fill then threshold, main model).** Predicts a residual added to the IDW map; L1 loss on hidden valid pixels only.
 * **U-Net segment (direct segmentation).** Same network, inputs, data and budget; one logit per pixel, binary cross-entropy on hidden valid pixels.
-* Each block: two 3 × 3 convolutions + batch normalisation + ReLU; skip connections between encoder and decoder. Code: `week2_aod_pipeline/05_train_unet.py`.
+* Each block: two 3 × 3 convolutions + batch normalisation + ReLU; skip connections between encoder and decoder. Code: `02_core_study/05_train_unet.py`.
 
 ### Segmentation fairness check
 
 The first segment model used a positive-class weight of 10. To give segmentation every chance, two more versions were trained: weight 1, and BCE + soft Dice. Each was tuned on validation; the best (weight 1, `unet_segment_pw1.pt`) was frozen. Choosing the best of three on validation **favours** segmentation, so a fill win on test is conservative.
 
-![Fairness check](../week2_aod_pipeline/figures/fig_segment_fairness_diff.png)
+![Fairness check](../02_core_study/figures/fig_segment_fairness_diff.png)
 
 ### Extra models (rules fixed before training; never replace the main model)
 
@@ -60,7 +60,7 @@ The first segment model used a positive-class weight of 10. To give segmentation
 | `unet_fill_anchored.pt` | U-Net fill (CAMS base) | d81491c74ca3ac80 |
 | `unet_segment.pt`, `unet_segment_dice.pt` | segment variants from the fairness check (not frozen) | – |
 
-![Training curves](../week2_aod_pipeline/figures/fig_training_curves.png)
+![Training curves](../02_core_study/figures/fig_training_curves.png)
 
 *Training loss falls far below validation loss because training patches are outside the box and validation patches are inside it.*
 

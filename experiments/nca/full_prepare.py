@@ -12,7 +12,7 @@ def main():
         frames=a['patch_index'][:,0]
     with np.load(DATA/'Hanoi_AOD/outside.npz') as a:
         masks=a['mask']
-    with np.load(REPO/'week1_aod_pipeline/splits/week1_splits.npz') as a:
+    with np.load(REPO/'01_preliminary_analysis/splits/preliminary_splits.npz') as a:
         pool=set(a['train_donor_masks'])
     assert len(cases)==78477 and len(patches)==26159
     for i,c in enumerate(cases):

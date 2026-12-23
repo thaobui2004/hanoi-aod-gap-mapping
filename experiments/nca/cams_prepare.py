@@ -88,7 +88,7 @@ def main(include_training=True):
         selection = rows(CACHE/'selection.csv')
         train = [i for i,r in enumerate(selection) if r['winter']=='2023-24']
         splits.append(('train', train))
-    val = [r for r in rows(REPO/'week1_aod_pipeline/results/cases.csv') if r['split']=='val']
+    val = [r for r in rows(REPO/'01_preliminary_analysis/results/cases.csv') if r['split']=='val']
     splits.append(('val', list(range(len(val)))))
     for split, indices in splits:
         with np.load(CACHE/(split+'.npz')) as a:

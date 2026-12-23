@@ -1,0 +1,59 @@
+{
+  "threshold": 0.462,
+  "tolerance_band": 0.05,
+  "tuned_cutoffs": {
+    "IDW": 0.452,
+    "CAMS + offset": 0.422,
+    "CAMS-anchored IDW": 0.452,
+    "U-Net fill": 0.452,
+    "U-Net segment": 0.34,
+    "U-Net fill (heavy)": 0.452,
+    "U-Net fill (CAMS base)": 0.452
+  },
+  "fixed_cutoffs": {
+    "IDW": 0.462,
+    "CAMS + offset": 0.462,
+    "CAMS-anchored IDW": 0.462,
+    "U-Net fill": 0.462,
+    "U-Net segment": 0.5
+  },
+  "checkpoint_sha256_16": {
+    "fill": "4ae6a914d8083119",
+    "segment": "3de2b74409996209",
+    "fill_heavy": "4f6b3bfcea1a2b7c",
+    "fill_anchored": "d81491c74ca3ac80"
+  },
+  "unet_config": {
+    "epochs": 20,
+    "batch": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "base": 32,
+    "seed": 42,
+    "pos_weight_cap": 10.0
+  },
+  "noise_floor": 0.077,
+  "strata_km": [
+    [
+      0,
+      4
+    ],
+    [
+      4,
+      16
+    ],
+    [
+      16,
+      999
+    ]
+  ],
+  "note": "Frozen on validation, 18 Dec 2026 (freeze moved forward from 23 Dec; test opening moved to 19 Dec). Do not change before the test run. Integrity: results/freeze_record.json, git tag freeze-2026-12-18.",
+  "segment_checkpoint": "checkpoints/unet_segment_pw1.pt",
+  "segment_variant": "Segment pw1",
+  "segment_fairness_check": "3 segment variants (pos_weight 10, pos_weight 1, Dice+BCE) compared on validation; best by tuned IoU kept. See results/val_segment_fairness*.csv",
+  "real_cloud_check_rule": "Run on the test day (19 Dec 2026; moved from 24 Dec on 18 Dec) after the main test run. Step 1: Spearman r between station PM2.5 (mean within +/-1 h) and retrieved MAIAC AOD at the station pixel on clear-sky overpasses of winter 2024-25, all stations pooled, 95% bootstrap CI over dates. Step 2 only if r >= 0.3 and the CI excludes 0: on overpasses with real cloud over the station, compare each method's filled AOD with PM2.5 (Spearman r per method, paired bootstrap over dates vs IDW). Otherwise report the check as not possible (limitation). Validation winter 2023-24 gave r = -0.10 (n = 55, p = 0.47).",
+  "cloud_scenarios_rule": "Secondary analysis, fixed 18 Dec before any scenario result. Targets: the Stage 1 target patches of the split (val: 2023-24, test: 2024-25). Masks: real cloud-flag windows (64x64, stride 32) from the Hanoi box of the same winter, other dates only. Bins by window cloud share: real-moderate 0.20-0.65, heavy 0.65-0.90, very heavy 0.90-0.99; one mask per target per bin (seed 42); cases need >= 50 hidden and >= 20 visible valid pixels. Full cloud: every valid pixel hidden; methods CAMS raw, CAMS + previous-offset (mean MAIAC-CAMS in the same window at the most recent earlier overpass within 72 h with >= 20 valid pixels, else 0), time-based fill, time-based else CAMS + previous-offset. No tuning: frozen cut-offs only (CAMS-type 0.422, time-based 0.392, time-else-CAMS 0.402). Scored like the main benchmark (per-date pooling, dates averaged, bootstrap CI over dates, verdict rule).",
+  "heavy_model_rule": "Option D, fixed 18 Dec before training. \"U-Net fill (heavy)\" = same architecture, inputs, epochs, seed and checkpoint rule (lowest main-validation loss) as U-Net fill, trained on 04b_build_heavy_cases.py samples (1/3 donor masks as is, 2/3 grown to 65-99%, train pool only). It is reported as an EXTRA method in the main test, the cloud scenarios and the real-cloud check; it never replaces U-Net fill as the main model. Previous-day AOD input dropped: outside-box patches have no neighbouring-day frames without re-reading raw HDF, and time-based fills scored IoU ~0.12 on validation.",
+  "cams_base_model_rule": "Fixed 18 Dec before training. \"U-Net fill (CAMS base)\" = option-D model with one change: the base map in input channel 3 and in the output (fill = base + U-Net residual) is CAMS-anchored IDW (CAMS + IDW of the visible MAIAC-CAMS residual) instead of IDW. Same heavy training samples (04b), architecture, epochs, seed, loss and checkpoint rule (lowest main-validation loss). Cut-off tuned on main validation like U-Net fill. Reported as an EXTRA method in all analyses; never replaces U-Net fill as the main model.",
+  "test_open_date": "2026-12-19"
+}

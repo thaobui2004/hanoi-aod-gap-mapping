@@ -1,7 +1,7 @@
 """Independent cross-check: score the NCA with the team's FROZEN v1 scorer, next to the v1 methods.
 
 `compare_v1.py` compares the NCA's own scores with the v1 score files. This script goes one step further:
-1. It runs the frozen v1 pipeline (`week2_aod_pipeline/10_evaluate_test.py`: predictions() and score()) on
+1. It runs the frozen v1 pipeline (`02_core_study/10_evaluate_test.py`: predictions() and score()) on
    the 999 validation cases. This produces every v1 method's value for each hidden pixel.
 2. It checks pixel by pixel that the NCA inputs belong to the same pixels: the hidden truth must be identical, and
    so must the IDW base.
@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-W2 = HERE.parents[1] / 'week2_aod_pipeline'
+W2 = HERE.parents[1] / '02_core_study'
 sys.path.insert(0, str(HERE))
 from nca import evolve  # noqa: E402
 

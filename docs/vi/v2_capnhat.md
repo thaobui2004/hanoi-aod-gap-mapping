@@ -7,8 +7,8 @@
 **Đọc kèm:**
 - [Hướng dẫn tiếng Việt cho v1](Vietnamese.md)
 - [Kết quả v2 (tiếng Anh)](../09_v2_multiwinter.md)
-- [Code v2](../../week3_multiwinter/README.md)
-- [Quy tắc ghi trước và sai lệch giao thức](../../week3_multiwinter/ADDENDA.md)
+- [Code v2](../../03_multiwinter_extension/README.md)
+- [Quy tắc ghi trước và sai lệch giao thức](../../03_multiwinter_extension/ADDENDA.md)
 
 > **Cách đọc tài liệu này.** Mỗi kết quả có 3 phần:
 > 1. **Kết quả:** số liệu và hình.
@@ -57,7 +57,7 @@ còn lại, rồi chấm trên mùa giữ lại.
 
 Cách giả lập mây không đổi so với v1: lấy mặt nạ mây thật từ ngày khác rồi che lên ảnh trời quang.
 
-![Giả lập khoảng trống](../../week2_aod_pipeline/figures/fig_r2_gap_simulation.png)
+![Giả lập khoảng trống](../../02_core_study/figures/fig_r2_gap_simulation.png)
 
 *Hình 2.* Cách tạo một ca: ảnh trời quang (sự thật) + mặt nạ mây của ngày khác → phần bị che là phần phải đoán.
 
@@ -291,7 +291,7 @@ khoảng 5% số ô. Với mây dày, cần nguồn dữ liệu khác."
 
 ### 9.0 Cách chọn ca (để không "chọn ca đẹp")
 
-Script `week3_multiwinter/15_case_gallery.py` chọn ca theo **quy tắc cố định**. Quy tắc được ghi vào nhật ký trước khi xem bất kỳ
+Script `03_multiwinter_extension/15_case_gallery.py` chọn ca theo **quy tắc cố định**. Quy tắc được ghi vào nhật ký trước khi xem bất kỳ
 hình nào (Addendum A3).
 - **Chỉ xét ca có cả hai loại điểm,** tức là có biên thật để tìm: ít nhất 150 điểm thật sự cao và 150 điểm không
   cao trong vùng che. Có **1.127** ca như vậy, trong tổng số 5.637.
@@ -570,7 +570,7 @@ Code và kết quả: [experiments/nca/](../../experiments/nca/README.md).
 
 Dữ liệu MAIAC thô không nằm trong repository. Danh sách 446 file theo ngày, kèm checksum SHA-256, nằm trong
 `data/raw/maiac/winter_<yyyy_yyyy>/manifest.csv`. Cách tải và dựng lại mô tả trong
-[week3_multiwinter/README.md](../../week3_multiwinter/README.md).
+[03_multiwinter_extension/README.md](../../03_multiwinter_extension/README.md).
 
 Dữ liệu trạm PM2.5 (OpenAQ) **không** được phân phối lại, vì giấy phép chưa rõ.
 
@@ -580,12 +580,12 @@ Dữ liệu trạm PM2.5 (OpenAQ) **không** được phân phối lại, vì gi
 
 | Nội dung | File |
 |---|---|
-| LOWO | `week3_multiwinter/results/v2_results.csv`, `v2_paired.csv` |
-| Seed 7 | `week3_multiwinter/seed7/results/v2_paired.csv` |
-| Xem lại 2024-25 | `week3_multiwinter/results/v2_secondlook_*.csv` |
-| Điều kiện từng mùa | `week3_multiwinter/results/winter_conditions.csv` |
-| Mây thật v2 | `week3_multiwinter/results/realcloud_v2_*.csv` |
-| Chẩn đoán time | `week3_multiwinter/results/time_diag_*.csv` |
-| Thư viện ca | `week3_multiwinter/results/case_gallery.csv` (ca được chọn), `case_stats.csv` (mọi ca) |
-| Quy tắc ghi trước | `week3_multiwinter/ADDENDA.md` (Addendum A1, A2, A3) |
-| Hình | `week3_multiwinter/14_v2_figures.py`, `15_case_gallery.py` → `docs/images/v2/` |
+| LOWO | `03_multiwinter_extension/results/v2_results.csv`, `v2_paired.csv` |
+| Seed 7 | `03_multiwinter_extension/seed7/results/v2_paired.csv` |
+| Xem lại 2024-25 | `03_multiwinter_extension/results/v2_secondlook_*.csv` |
+| Điều kiện từng mùa | `03_multiwinter_extension/results/winter_conditions.csv` |
+| Mây thật v2 | `03_multiwinter_extension/results/realcloud_v2_*.csv` |
+| Chẩn đoán time | `03_multiwinter_extension/results/time_diag_*.csv` |
+| Thư viện ca | `03_multiwinter_extension/results/case_gallery.csv` (ca được chọn), `case_stats.csv` (mọi ca) |
+| Quy tắc ghi trước | `03_multiwinter_extension/ADDENDA.md` (Addendum A1, A2, A3) |
+| Hình | `03_multiwinter_extension/14_v2_figures.py`, `15_case_gallery.py` → `docs/images/v2/` |

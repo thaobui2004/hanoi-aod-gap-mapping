@@ -6,4 +6,4 @@ library. You do not need pyhdf or the HDF4 C library.
 * AOD that fails the quality screen is NaN.
 * `HANOI` is the 200 × 200 km study window.
 
-The v2 scripts `week3_multiwinter/01`, `02` and `04` import it from this folder.
+The v2 scripts `03_multiwinter_extension/01`, `02` and `04` import it from this folder.

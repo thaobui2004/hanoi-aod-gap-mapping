@@ -1,0 +1,689 @@
+{
+  "catalogue_files": 181,
+  "catalogue_local": 181,
+  "local_hdf_files": 184,
+  "files_checked": 181,
+  "passes": 625,
+  "mismatches": 0,
+  "terra": 296,
+  "aqua": 329,
+  "qa_shares": {
+    "Undefined (outside view)": 0.4646,
+    "Cloudy": 0.4448,
+    "Clear": 0.0797,
+    "Possibly cloudy": 0.0098,
+    "Cloud shadow": 0.0012
+  },
+  "clear_rejected_share_of_clear": 0.1681,
+  "passes_any_valid": 217,
+  "passes_valid_ge50": 39,
+  "passes_valid_ge70": 25,
+  "passes_valid_ge90": 4,
+  "persistence": [
+    {
+      "lag": 0,
+      "pairs": 43,
+      "median": 0.0768,
+      "q25": 0.0536,
+      "q75": 0.1152,
+      "cloud_covered_within_k_days": 0.0348
+    },
+    {
+      "lag": 1,
+      "pairs": 153,
+      "median": 0.1051,
+      "q25": 0.0692,
+      "q75": 0.1539,
+      "cloud_covered_within_k_days": 0.1941
+    },
+    {
+      "lag": 2,
+      "pairs": 128,
+      "median": 0.136,
+      "q25": 0.0883,
+      "q75": 0.2016,
+      "cloud_covered_within_k_days": 0.3047
+    },
+    {
+      "lag": 3,
+      "pairs": 113,
+      "median": 0.1427,
+      "q25": 0.0835,
+      "q75": 0.2248,
+      "cloud_covered_within_k_days": 0.3911
+    },
+    {
+      "lag": 4,
+      "pairs": 91,
+      "median": 0.1537,
+      "q25": 0.1187,
+      "q75": 0.2361,
+      "cloud_covered_within_k_days": 0.4605
+    },
+    {
+      "lag": 5,
+      "pairs": 90,
+      "median": 0.1645,
+      "q25": 0.1062,
+      "q75": 0.2657,
+      "cloud_covered_within_k_days": 0.5223
+    }
+  ],
+  "threshold_table": [
+    {
+      "option": "A \u00b7 90th pct, training patches outside Hanoi (pilot)",
+      "threshold": 0.357,
+      "high_share_w1": 0.219,
+      "high_share_w2": 0.608
+    },
+    {
+      "option": "B \u00b7 90th pct, Hanoi box winter 2023-24 (chosen)",
+      "threshold": 0.462,
+      "high_share_w1": 0.1,
+      "high_share_w2": 0.441
+    },
+    {
+      "option": "C \u00b7 95th pct, Hanoi box winter 2023-24 (sensitivity)",
+      "threshold": 0.534,
+      "high_share_w1": 0.05,
+      "high_share_w2": 0.329
+    }
+  ],
+  "threshold": 0.462,
+  "aod_quantiles": {
+    "2023-24": [
+      0.102,
+      0.249,
+      0.462
+    ],
+    "2024-25": [
+      0.161,
+      0.423,
+      0.74
+    ]
+  },
+  "splits": [
+    {
+      "split": "train",
+      "source": "Outside Hanoi box, 2023-24",
+      "target_patches": 5340,
+      "target_dates": 88,
+      "donor_masks": 5844,
+      "donor_dates": 54,
+      "masked_cases": "made on the fly in Stage 2"
+    },
+    {
+      "split": "val",
+      "source": "Hanoi box, 2023-24",
+      "target_patches": 333,
+      "target_dates": 17,
+      "donor_masks": 1811,
+      "donor_dates": 18,
+      "masked_cases": 999
+    },
+    {
+      "split": "test",
+      "source": "Hanoi box, 2024-25",
+      "target_patches": 473,
+      "target_dates": 28,
+      "donor_masks": 2114,
+      "donor_dates": 19,
+      "masked_cases": 1419
+    }
+  ],
+  "rule_sensitivity": {
+    "32_0.6": {
+      "patches_w2": 546,
+      "dates_w2": 33
+    },
+    "32_0.7": {
+      "patches_w2": 473,
+      "dates_w2": 28
+    },
+    "32_0.8": {
+      "patches_w2": 378,
+      "dates_w2": 23
+    },
+    "32_0.9": {
+      "patches_w2": 277,
+      "dates_w2": 22
+    },
+    "64_0.6": {
+      "patches_w2": 194,
+      "dates_w2": 30
+    },
+    "64_0.7": {
+      "patches_w2": 166,
+      "dates_w2": 27
+    },
+    "64_0.8": {
+      "patches_w2": 124,
+      "dates_w2": 22
+    },
+    "64_0.9": {
+      "patches_w2": 97,
+      "dates_w2": 21
+    }
+  },
+  "tuned_cutoffs": {
+    "Nearest neighbour": 0.452,
+    "Inverse distance (IDW)": 0.452,
+    "Time-based fill": 0.392,
+    "Time + IDW": 0.402
+  },
+  "truth_high_share": {
+    "val": 0.11383661511457682,
+    "test": 0.4888812981985387
+  },
+  "results_test": [
+    {
+      "method": "Nearest neighbour",
+      "coverage": 1.0,
+      "mae": 0.0395,
+      "mae_lo": 0.0338,
+      "mae_hi": 0.0463,
+      "rmse": 0.0612,
+      "bias": -0.0012,
+      "iou_fixed": 0.7269,
+      "iou_fixed_lo": 0.6225,
+      "iou_fixed_hi": 0.8252,
+      "precision_fixed": 0.9419,
+      "recall_fixed": 0.9463,
+      "area_error_fixed": 0.0047,
+      "dates_scored": 26,
+      "iou_tuned": 0.721,
+      "iou_tuned_lo": 0.6149,
+      "iou_tuned_hi": 0.8183,
+      "precision_tuned": 0.9277,
+      "recall_tuned": 0.9586,
+      "area_error_tuned": 0.0333
+    },
+    {
+      "method": "Inverse distance (IDW)",
+      "coverage": 1.0,
+      "mae": 0.0359,
+      "mae_lo": 0.0306,
+      "mae_hi": 0.0414,
+      "rmse": 0.0562,
+      "bias": -0.0011,
+      "iou_fixed": 0.7336,
+      "iou_fixed_lo": 0.6263,
+      "iou_fixed_hi": 0.8319,
+      "precision_fixed": 0.9451,
+      "recall_fixed": 0.9537,
+      "area_error_fixed": 0.0091,
+      "dates_scored": 26,
+      "iou_tuned": 0.7281,
+      "iou_tuned_lo": 0.6131,
+      "iou_tuned_hi": 0.8261,
+      "precision_tuned": 0.9304,
+      "recall_tuned": 0.9657,
+      "area_error_tuned": 0.038
+    },
+    {
+      "method": "Time-based fill",
+      "coverage": 0.9398,
+      "mae": 0.1584,
+      "mae_lo": 0.1334,
+      "mae_hi": 0.1816,
+      "rmse": 0.1913,
+      "bias": 0.0067,
+      "iou_fixed": 0.3832,
+      "iou_fixed_lo": 0.2576,
+      "iou_fixed_hi": 0.513,
+      "precision_fixed": 0.781,
+      "recall_fixed": 0.7896,
+      "area_error_fixed": 0.011,
+      "dates_scored": 28,
+      "iou_tuned": 0.4116,
+      "iou_tuned_lo": 0.2876,
+      "iou_tuned_hi": 0.5398,
+      "precision_tuned": 0.7263,
+      "recall_tuned": 0.8687,
+      "area_error_tuned": 0.196
+    },
+    {
+      "method": "Time + IDW",
+      "coverage": 1.0,
+      "mae": 0.1408,
+      "mae_lo": 0.1183,
+      "mae_hi": 0.1648,
+      "rmse": 0.1765,
+      "bias": -0.0042,
+      "iou_fixed": 0.451,
+      "iou_fixed_lo": 0.3397,
+      "iou_fixed_hi": 0.562,
+      "precision_fixed": 0.7827,
+      "recall_fixed": 0.8126,
+      "area_error_fixed": 0.0381,
+      "dates_scored": 28,
+      "iou_tuned": 0.451,
+      "iou_tuned_lo": 0.3392,
+      "iou_tuned_hi": 0.575,
+      "precision_tuned": 0.7317,
+      "recall_tuned": 0.886,
+      "area_error_tuned": 0.211
+    }
+  ],
+  "results_val": [
+    {
+      "method": "Nearest neighbour",
+      "coverage": 1.0,
+      "mae": 0.0264,
+      "mae_lo": 0.0213,
+      "mae_hi": 0.0319,
+      "rmse": 0.0403,
+      "bias": -0.0014,
+      "iou_fixed": 0.5338,
+      "iou_fixed_lo": 0.399,
+      "iou_fixed_hi": 0.6356,
+      "precision_fixed": 0.7887,
+      "recall_fixed": 0.7831,
+      "area_error_fixed": -0.0072,
+      "dates_scored": 11,
+      "iou_tuned": 0.533,
+      "iou_tuned_lo": 0.3895,
+      "iou_tuned_hi": 0.6396,
+      "precision_tuned": 0.7573,
+      "recall_tuned": 0.824,
+      "area_error_tuned": 0.0881
+    },
+    {
+      "method": "Inverse distance (IDW)",
+      "coverage": 1.0,
+      "mae": 0.0244,
+      "mae_lo": 0.0198,
+      "mae_hi": 0.0294,
+      "rmse": 0.0376,
+      "bias": -0.0012,
+      "iou_fixed": 0.5489,
+      "iou_fixed_lo": 0.4133,
+      "iou_fixed_hi": 0.6557,
+      "precision_fixed": 0.8093,
+      "recall_fixed": 0.7996,
+      "area_error_fixed": -0.012,
+      "dates_scored": 11,
+      "iou_tuned": 0.5521,
+      "iou_tuned_lo": 0.421,
+      "iou_tuned_hi": 0.6511,
+      "precision_tuned": 0.7789,
+      "recall_tuned": 0.8386,
+      "area_error_tuned": 0.0766
+    },
+    {
+      "method": "Time-based fill",
+      "coverage": 0.959,
+      "mae": 0.0887,
+      "mae_lo": 0.0716,
+      "mae_hi": 0.1061,
+      "rmse": 0.1102,
+      "bias": 0.0078,
+      "iou_fixed": 0.1094,
+      "iou_fixed_lo": 0.0502,
+      "iou_fixed_hi": 0.1842,
+      "precision_fixed": 0.3808,
+      "recall_fixed": 0.2892,
+      "area_error_fixed": -0.2405,
+      "dates_scored": 15,
+      "iou_tuned": 0.1076,
+      "iou_tuned_lo": 0.0482,
+      "iou_tuned_hi": 0.1741,
+      "precision_tuned": 0.3243,
+      "recall_tuned": 0.4616,
+      "area_error_tuned": 0.4233
+    },
+    {
+      "method": "Time + IDW",
+      "coverage": 1.0,
+      "mae": 0.0843,
+      "mae_lo": 0.0664,
+      "mae_hi": 0.1018,
+      "rmse": 0.1061,
+      "bias": 0.0053,
+      "iou_fixed": 0.1239,
+      "iou_fixed_lo": 0.0548,
+      "iou_fixed_hi": 0.207,
+      "precision_fixed": 0.4105,
+      "recall_fixed": 0.333,
+      "area_error_fixed": -0.1888,
+      "dates_scored": 15,
+      "iou_tuned": 0.1197,
+      "iou_tuned_lo": 0.057,
+      "iou_tuned_hi": 0.1904,
+      "precision_tuned": 0.3535,
+      "recall_tuned": 0.4903,
+      "area_error_tuned": 0.387
+    }
+  ],
+  "results_test_c": [
+    {
+      "method": "Nearest neighbour",
+      "coverage": 1.0,
+      "mae": 0.0395,
+      "mae_lo": 0.0339,
+      "mae_hi": 0.0457,
+      "rmse": 0.0612,
+      "bias": -0.0012,
+      "iou_fixed": 0.7493,
+      "iou_fixed_lo": 0.6906,
+      "iou_fixed_hi": 0.8084,
+      "precision_fixed": 0.9124,
+      "recall_fixed": 0.9129,
+      "area_error_fixed": 0.0006,
+      "dates_scored": 23
+    },
+    {
+      "method": "Inverse distance (IDW)",
+      "coverage": 1.0,
+      "mae": 0.0359,
+      "mae_lo": 0.0309,
+      "mae_hi": 0.0416,
+      "rmse": 0.0562,
+      "bias": -0.0011,
+      "iou_fixed": 0.7618,
+      "iou_fixed_lo": 0.6999,
+      "iou_fixed_hi": 0.8173,
+      "precision_fixed": 0.9166,
+      "recall_fixed": 0.9274,
+      "area_error_fixed": 0.0118,
+      "dates_scored": 23
+    },
+    {
+      "method": "Time-based fill",
+      "coverage": 0.9398,
+      "mae": 0.1584,
+      "mae_lo": 0.1346,
+      "mae_hi": 0.1829,
+      "rmse": 0.1913,
+      "bias": 0.0067,
+      "iou_fixed": 0.3027,
+      "iou_fixed_lo": 0.1957,
+      "iou_fixed_hi": 0.4159,
+      "precision_fixed": 0.7047,
+      "recall_fixed": 0.7146,
+      "area_error_fixed": 0.014,
+      "dates_scored": 26
+    },
+    {
+      "method": "Time + IDW",
+      "coverage": 1.0,
+      "mae": 0.1408,
+      "mae_lo": 0.1173,
+      "mae_hi": 0.1654,
+      "rmse": 0.1765,
+      "bias": -0.0042,
+      "iou_fixed": 0.3486,
+      "iou_fixed_lo": 0.2447,
+      "iou_fixed_hi": 0.463,
+      "precision_fixed": 0.7065,
+      "recall_fixed": 0.7295,
+      "area_error_fixed": 0.0327,
+      "dates_scored": 26
+    }
+  ],
+  "breakdown": [
+    {
+      "factor": "size",
+      "level": "Small (20\u201335%)",
+      "method": "Nearest neighbour",
+      "cases": 395,
+      "dates": 26,
+      "mae": 0.0342,
+      "iou": 0.7747
+    },
+    {
+      "factor": "size",
+      "level": "Small (20\u201335%)",
+      "method": "Inverse distance (IDW)",
+      "cases": 395,
+      "dates": 26,
+      "mae": 0.0308,
+      "iou": 0.7684
+    },
+    {
+      "factor": "size",
+      "level": "Small (20\u201335%)",
+      "method": "Time-based fill",
+      "cases": 395,
+      "dates": 26,
+      "mae": 0.15,
+      "iou": 0.3486
+    },
+    {
+      "factor": "size",
+      "level": "Small (20\u201335%)",
+      "method": "Time + IDW",
+      "cases": 395,
+      "dates": 26,
+      "mae": 0.1297,
+      "iou": 0.413
+    },
+    {
+      "factor": "size",
+      "level": "Medium (35\u201350%)",
+      "method": "Nearest neighbour",
+      "cases": 474,
+      "dates": 27,
+      "mae": 0.0394,
+      "iou": 0.7819
+    },
+    {
+      "factor": "size",
+      "level": "Medium (35\u201350%)",
+      "method": "Inverse distance (IDW)",
+      "cases": 474,
+      "dates": 27,
+      "mae": 0.0352,
+      "iou": 0.7927
+    },
+    {
+      "factor": "size",
+      "level": "Medium (35\u201350%)",
+      "method": "Time-based fill",
+      "cases": 474,
+      "dates": 27,
+      "mae": 0.1577,
+      "iou": 0.4002
+    },
+    {
+      "factor": "size",
+      "level": "Medium (35\u201350%)",
+      "method": "Time + IDW",
+      "cases": 474,
+      "dates": 27,
+      "mae": 0.1401,
+      "iou": 0.4793
+    },
+    {
+      "factor": "size",
+      "level": "Large (50\u201365%)",
+      "method": "Nearest neighbour",
+      "cases": 550,
+      "dates": 27,
+      "mae": 0.0404,
+      "iou": 0.6862
+    },
+    {
+      "factor": "size",
+      "level": "Large (50\u201365%)",
+      "method": "Inverse distance (IDW)",
+      "cases": 550,
+      "dates": 27,
+      "mae": 0.0371,
+      "iou": 0.6984
+    },
+    {
+      "factor": "size",
+      "level": "Large (50\u201365%)",
+      "method": "Time-based fill",
+      "cases": 550,
+      "dates": 27,
+      "mae": 0.1563,
+      "iou": 0.3867
+    },
+    {
+      "factor": "size",
+      "level": "Large (50\u201365%)",
+      "method": "Time + IDW",
+      "cases": 550,
+      "dates": 27,
+      "mae": 0.1398,
+      "iou": 0.4461
+    },
+    {
+      "factor": "content",
+      "level": "All high",
+      "method": "Nearest neighbour",
+      "cases": 82,
+      "dates": 9,
+      "mae": 0.0663,
+      "iou": 0.9995
+    },
+    {
+      "factor": "content",
+      "level": "All high",
+      "method": "Inverse distance (IDW)",
+      "cases": 82,
+      "dates": 9,
+      "mae": 0.062,
+      "iou": 1.0
+    },
+    {
+      "factor": "content",
+      "level": "All high",
+      "method": "Time-based fill",
+      "cases": 82,
+      "dates": 9,
+      "mae": 0.221,
+      "iou": 0.828
+    },
+    {
+      "factor": "content",
+      "level": "All high",
+      "method": "Time + IDW",
+      "cases": 82,
+      "dates": 9,
+      "mae": 0.221,
+      "iou": 0.8283
+    },
+    {
+      "factor": "content",
+      "level": "All low",
+      "method": "Nearest neighbour",
+      "cases": 307,
+      "dates": 12,
+      "mae": 0.0217,
+      "iou": 0.0
+    },
+    {
+      "factor": "content",
+      "level": "All low",
+      "method": "Inverse distance (IDW)",
+      "cases": 307,
+      "dates": 12,
+      "mae": 0.0202,
+      "iou": NaN
+    },
+    {
+      "factor": "content",
+      "level": "All low",
+      "method": "Time-based fill",
+      "cases": 307,
+      "dates": 12,
+      "mae": 0.1087,
+      "iou": 0.0
+    },
+    {
+      "factor": "content",
+      "level": "All low",
+      "method": "Time + IDW",
+      "cases": 307,
+      "dates": 12,
+      "mae": 0.0965,
+      "iou": 0.0
+    },
+    {
+      "factor": "content",
+      "level": "Mixed (edge in gap)",
+      "method": "Nearest neighbour",
+      "cases": 1030,
+      "dates": 26,
+      "mae": 0.0407,
+      "iou": 0.7228
+    },
+    {
+      "factor": "content",
+      "level": "Mixed (edge in gap)",
+      "method": "Inverse distance (IDW)",
+      "cases": 1030,
+      "dates": 26,
+      "mae": 0.0371,
+      "iou": 0.7302
+    },
+    {
+      "factor": "content",
+      "level": "Mixed (edge in gap)",
+      "method": "Time-based fill",
+      "cases": 1030,
+      "dates": 26,
+      "mae": 0.1729,
+      "iou": 0.3912
+    },
+    {
+      "factor": "content",
+      "level": "Mixed (edge in gap)",
+      "method": "Time + IDW",
+      "cases": 1030,
+      "dates": 26,
+      "mae": 0.1506,
+      "iou": 0.4617
+    }
+  ],
+  "content_counts": {
+    "Mixed (edge in gap)": 1030,
+    "All low": 307,
+    "All high": 82
+  },
+  "dist_mae": {
+    "Nearest neighbour": [
+      0.0236,
+      0.036,
+      0.0482,
+      0.0573,
+      0.0674,
+      0.0789,
+      0.0902,
+      0.1074
+    ],
+    "Inverse distance (IDW)": [
+      0.0206,
+      0.0322,
+      0.0435,
+      0.0529,
+      0.0633,
+      0.0745,
+      0.0862,
+      0.1039
+    ],
+    "Time-based fill": [
+      0.1402,
+      0.1383,
+      0.1348,
+      0.1346,
+      0.1349,
+      0.132,
+      0.1265,
+      0.1262
+    ],
+    "Time + IDW": [
+      0.1333,
+      0.132,
+      0.1293,
+      0.1296,
+      0.1308,
+      0.1296,
+      0.1269,
+      0.127
+    ]
+  }
+}

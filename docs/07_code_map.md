@@ -8,7 +8,7 @@ flowchart LR
         H[Hanoi_AOD: hanoi.npz, outside.npz, frames.csv]
         C[CAMS: 2 NetCDF files]
     end
-    W1[week1 notebook<br/>audit, threshold, splits,<br/>cases.csv, baselines]
+    W1[preliminary-analysis notebook<br/>audit, threshold, splits,<br/>cases.csv, baselines]
     H --> W1
     C --> M02[02 map CAMS] --> M04[04 / 04b / 04c<br/>build samples]
     H --> M04
@@ -20,17 +20,17 @@ flowchart LR
     R --> M16[16 tables] & F[14, 17, 19 figures] & P[20, 21 paper figures]
 ```
 
-## Stage 1 · `week1_aod_pipeline/`
+## Stage 1 · `01_preliminary_analysis/`
 
 | File | What it does |
 |---|---|
-| `Week1_AOD_Pipeline.ipynb` | Data audit, QA breakdown, how often Hanoi is visible, time persistence, the 0.462 threshold, train/val/test splits and donor pools, the benchmark case list, four simple baselines, results by gap condition. Runs locally or on Colab. |
+| `preliminary_analysis.ipynb` | Data audit, QA breakdown, how often Hanoi is visible, time persistence, the 0.462 threshold, train/val/test splits and donor pools, the benchmark case list, four simple baselines, results by gap condition. Runs locally or on Colab. |
 | `results/cases.csv` | **The fixed benchmark cases** (split, frame, patch position, donor mask, date, gap size). Used by every stage-2 script. |
-| `splits/week1_config.json`, `week1_splits.npz` | Threshold, settings, and the train/val/test donor pools. |
-| `results/*.csv`, `figures/` | Week 1 tables and figures (the baseline test scores here were computed before the freeze; no later decision used them). |
+| `splits/preliminary_config.json`, `preliminary_splits.npz` | Threshold, settings, and the train/val/test donor pools. |
+| `results/*.csv`, `figures/` | Stage 1 tables and figures (the baseline test scores here were computed before the freeze; no later decision used them). |
 | `data/mcd19a2_h27v06_urls.txt` | NASA download links for the raw HDF files. |
 
-## Stage 2 · `week2_aod_pipeline/`
+## Stage 2 · `02_core_study/`
 
 **Frozen** = part of the freeze record; the file must stay byte-identical, or the guarded test run refuses to start. Comments in these files were left as they were on 18 Dec 2026 for that reason.
 
@@ -67,7 +67,7 @@ flowchart LR
 | `results/test_opened.json` | Log of the single test opening (time, commit, config hash) |
 | `results/*.log` | Console logs of training and of the test run |
 
-## Stage 3 · `week3_multiwinter/` (v2, added in v1.1.0)
+## Stage 3 · `03_multiwinter_extension/` (v2, added in v1.1.0)
 
 | File | What it does |
 |---|---|

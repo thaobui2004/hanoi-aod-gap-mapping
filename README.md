@@ -25,7 +25,7 @@ Code, data, models, documents and paper for our study of **how to map very hazy 
 
 ## Results
 
-All numbers are from `week2_aod_pipeline/results/`. **Bold = best in that column.** IoU = overlap between predicted and true high-AOD area inside the hole (higher is better); MAE = error of filled values (lower is better). Test = winter 2024-25, opened once with frozen settings; [95 % confidence interval over dates].
+All numbers are from `02_core_study/results/`. **Bold = best in that column.** IoU = overlap between predicted and true high-AOD area inside the hole (higher is better); MAE = error of filled values (lower is better). Test = winter 2024-25, opened once with frozen settings; [95 % confidence interval over dates].
 
 ### Main benchmark, test winter (28 dates, 1,419 cases)
 
@@ -115,7 +115,7 @@ Cut-offs were tuned on this winter, so these numbers are optimistic. IoU cannot 
 
 ### v2 extension: four training winters (leave-one-winter-out, 95 dates)
 
-v2 is not part of the pre-registered study: its protocol was frozen after the v1 test opening ([week3_multiwinter/](week3_multiwinter/README.md)). 2024-25 is used only as a labelled post-hoc second look.
+v2 is not part of the pre-registered study: its protocol was frozen after the v1 test opening ([03_multiwinter_extension/](03_multiwinter_extension/README.md)). 2024-25 is used only as a labelled post-hoc second look.
 
 | Method | MAE ↓ | IoU ↑ | 2024-25 second look IoU |
 |---|---:|---:|---:|
@@ -141,7 +141,7 @@ Absolute IoU differs between winters mainly because of how many pixels are truly
 | Review the exploratory NCA results on validation cases | [Neural cellular automata](experiments/nca/README.md) |
 | See it work, with pictures, on your laptop | [notebooks/demo_end_to_end.ipynb](notebooks/demo_end_to_end.ipynb) (CPU, a few minutes, no API keys) |
 | Read every detail, from data to results | [docs/](docs/README.md): data → benchmark → methods → results |
-| See the multi-winter extension (v2) | [docs/09_v2_multiwinter.md](docs/09_v2_multiwinter.md), code in [week3_multiwinter/](week3_multiwinter/README.md) |
+| See the multi-winter extension (v2) | [docs/09_v2_multiwinter.md](docs/09_v2_multiwinter.md), code in [03_multiwinter_extension/](03_multiwinter_extension/README.md) |
 | Re-run the whole pipeline | [docs/06_reproduce.md](docs/06_reproduce.md) |
 | Find which script does what | [docs/07_code_map.md](docs/07_code_map.md) |
 | Đọc bằng tiếng Việt (giải thích từ đầu, nhiều hình) | [docs/vi/Vietnamese.md](docs/vi/Vietnamese.md) |
@@ -170,13 +170,13 @@ hanoi-aod-gap-mapping/
 │   ├── Hanoi_AOD/            MAIAC AOD arrays for the Hanoi box (derived from NASA MCD19A2, 31 MB)
 │   ├── CAMS/                 CAMS forecast AOD at 550 nm (5 NetCDF files, one per winter, 19 MB)
 │   └── raw/maiac/            v2: file lists with SHA-256 checksums for the 5 MAIAC winters (HDF files not included)
-├── week1_aod_pipeline/       stage 1: data audit, threshold, splits, benchmark cases, simple baselines (notebook)
-├── week2_aod_pipeline/       stage 2: U-Nets, evaluation, real-cloud and PM2.5 analyses (numbered scripts)
+├── 01_preliminary_analysis/       stage 1: data audit, threshold, splits, benchmark cases, simple baselines (notebook)
+├── 02_core_study/       stage 2: U-Nets, evaluation, real-cloud and PM2.5 analyses (numbered scripts)
 │   ├── checkpoints/          the 6 trained U-Nets (7.8 MB each)
 │   ├── results/              every result table (CSV/JSON) behind the paper
 │   ├── frozen_config.json    thresholds, cut-offs, checkpoint hashes and decision rules fixed before the test
 │   └── figures/              report figures (PNG)
-├── week3_multiwinter/        v2: four training winters, leave-one-winter-out (protocol, code, results, 4 final U-Nets)
+├── 03_multiwinter_extension/        v2: four training winters, leave-one-winter-out (protocol, code, results, 4 final U-Nets)
 ├── paper/                    paper: main.tex, references.bib, figures/, main.pdf
 ├── DATA_LICENSES.md          where each data set comes from and how it may be reused
 ├── LICENSE                   MIT licence for the code
@@ -184,13 +184,15 @@ hanoi-aod-gap-mapping/
 └── requirements.txt
 ```
 
-The two stage folders keep their original names (`week1_…`, `week2_…`) because the freeze record and the frozen scripts refer to these paths; renaming them would break the hash check that guards the test set.
+The three stage folders were renamed for release v1.1.0. In v1.0.0 they were `week1_aod_pipeline/`, `week2_aod_pipeline/` and (v2) `week3_multiwinter/`. The rename changes only path strings inside the code, so the original freeze record (`02_core_study/results/freeze_record.json`) is kept unchanged.
+* `python verify_freeze.py` proves that every frozen file still matches its frozen SHA-256 once the documented renames are reversed.
+* The `v1.0.0` tag keeps the byte-exact frozen tree.
 
 ## Data and licences (short version)
 
 * **MAIAC AOD** (NASA LP DAAC, MCD19A2 v6.1): open, no restrictions on reuse or redistribution; please cite. Shipped as derived arrays.
 * **CAMS forecasts** (Copernicus, CC BY 4.0): redistributed with attribution and a note on our changes. *Generated using Copernicus Atmosphere Monitoring Service information 2026.*
-* **PM2.5 stations** (OpenAQ): most station records carry no stated licence, so **they are not redistributed**. `week2_aod_pipeline/11_openaq_stations.py` downloads them with your own free OpenAQ key. Only summary statistics are included.
+* **PM2.5 stations** (OpenAQ): most station records carry no stated licence, so **they are not redistributed**. `02_core_study/11_openaq_stations.py` downloads them with your own free OpenAQ key. Only summary statistics are included.
 * Trained models, results and figures: CC BY 4.0. Code: MIT.
 
 Full details: [DATA_LICENSES.md](DATA_LICENSES.md).

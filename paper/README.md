@@ -10,7 +10,7 @@ This folder is self-contained: upload it as is to Overleaf.
 | `main.tex` | The paper (two-column article): main text, references and appendix |
 | `main.pdf` | Compiled version |
 | `references.bib` | Bibliography; every entry with a DOI was fetched from doi.org / CrossRef / DataCite |
-| `figures/` | All figures (vector PDF), made by `week2_aod_pipeline/20_paper_figures.py` and `21_overview_figure.py` |
+| `figures/` | All figures (vector PDF), made by `02_core_study/20_paper_figures.py` and `21_overview_figure.py` |
 
 ## Compile
 

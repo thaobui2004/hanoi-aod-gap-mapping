@@ -5,7 +5,7 @@ pixels pooled within each date, dates weighted equally, true and predicted high 
 (iou), prediction cut-off 0.452 (iou452 = the v1 "tuned" cut-off of U-Net fill and U-Net fill
 (CAMS base)), MAE over 17 dates, IoU over the 11 dates with a nonempty union.
 
-v1 per-date scores come from week2_aod_pipeline/results/valcheck_per_date.csv (frozen, release v1.0.0).
+v1 per-date scores come from 02_core_study/results/valcheck_per_date.csv (frozen, release v1.0.0).
 Before comparing, the script checks that the IDW baseline is identical date by date on both
 sides, so both tables come from the same inputs. Paired intervals resample the common dates
 10,000 times (seed 42), as in the other NCA tables.
@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-V1 = HERE.parents[1] / 'week2_aod_pipeline' / 'results' / 'valcheck_per_date.csv'
+V1 = HERE.parents[1] / '02_core_study' / 'results' / 'valcheck_per_date.csv'
 METRICS = {'mae': 'mae', 'iou': 'iou_fixed', 'iou452': 'iou_tuned'}     # NCA column -> v1 column
 V1_MODELS = {'U-Net fill': 'U-Net fill', 'U-Net fill (CAMS base)': 'U-Net fill (CAMS base)',
              'IDW': 'IDW', 'CAMS-anchored IDW': 'CAMS-anchored IDW'}

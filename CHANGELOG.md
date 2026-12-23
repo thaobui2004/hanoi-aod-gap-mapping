@@ -4,7 +4,7 @@
 
 v1 code, models, data and results are unchanged. The frozen v1 files are byte-identical to v1.0.0.
 
-**Added: v2 multi-winter extension** (`week3_multiwinter/`, [docs/09](docs/09_v2_multiwinter.md))
+**Added: v2 multi-winter extension** (`03_multiwinter_extension/`, [docs/09](docs/09_v2_multiwinter.md))
 * Three more MAIAC winters (2020-21, 2021-22, 2022-23) and a leave-one-winter-out evaluation over four development
   winters (95 dates).
 * Protocol frozen before training (`protocol_v2.json`). One logged reporting-only deviation, and three addenda with
