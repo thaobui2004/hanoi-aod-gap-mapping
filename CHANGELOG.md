@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.1.0 (unreleased)
+## v1.1.0 (24 Dec 2026)
 
 v1 models, data and results are unchanged.
 
