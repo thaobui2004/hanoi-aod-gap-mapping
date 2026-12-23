@@ -177,7 +177,7 @@ mới so sánh được giữa các phương pháp."
 
 *Hình 8.* Chênh lệch theo cặp trên mùa 2024-25: mô hình v1 (1 mùa) so với mô hình v2 (4 mùa).
 
-**Kết quả.** Cách biệt U-Net fill − IDW tăng từ **+0,006 (v1)** lên **+0,021 [0,013; 0,028] (v2)**.
+**Kết quả.** Cách biệt U-Net fill − IDW tăng từ **+0,006 (v1)** lên **+0,020 [0,013; 0,028] (v2)**.
 
 **Phân tích phê phán.**
 - **Mùa này đã được dùng hai lần.** Lần đầu là test v1 vào 19/12. Lần này dù thiết kế v2 không dựa trên kết quả
@@ -202,7 +202,7 @@ luyện (Addendum A1).
 
 | Chênh lệch IoU (4 mùa gộp) | Seed 42 | Seed 7 |
 |---|---|---|
-| U-Net fill − IDW | +0,030 [0,022; 0,040] | +0,028 [0,019; 0,038] |
+| U-Net fill − IDW | +0,030 [0,022; 0,040] | +0,028 [0,019; 0,037] |
 | fill + time − fill | −0,016 [−0,025; −0,008] | **−0,004 [−0,010; +0,003]** |
 
 **Kết quả.**

@@ -26,7 +26,7 @@ Pooled over the 4 held-out winters (95 dates; IoU paired over 74 dates). The val
 
 | Paired difference | Seed 42 | Seed 7 |
 |---|---|---|
-| U-Net fill − IDW, IoU | +0.030 [+0.022, +0.040] | +0.028 [+0.019, +0.038] |
+| U-Net fill − IDW, IoU | +0.030 [+0.022, +0.040] | +0.028 [+0.019, +0.037] |
 | U-Net fill − IDW, MAE | −0.0032 [−0.0035, −0.0029] | −0.0031 [−0.0034, −0.0027] |
 | fill + time − fill, IoU | −0.016 [−0.025, −0.008] | **−0.004 [−0.010, +0.003]** |
 | fill + time − fill, MAE | +0.0009 [+0.0006, +0.0012] | −0.0000 [−0.0004, +0.0002] |

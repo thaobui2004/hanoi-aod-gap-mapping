@@ -98,8 +98,8 @@ ax.barh(y + 0.18, v1m, 0.34, color=GRAY, label='v1 test (trained on 2023-24 only
 ax.barh(y - 0.18, v2m, 0.34, color=ORANGE, label='v2 second look (trained on 4 winters; post-hoc)')
 ax.errorbar(v2m, y - 0.18, xerr=[lo, hi], fmt='none', ecolor=INK, lw=0.8, capsize=2)
 for yy, a, b, h in zip(y, v1m, v2m, hi):
-    ax.text(a + 0.0006, yy + 0.18, f'+{a:.3f}', va='center', fontsize=7.5)
-    ax.text(b + h + 0.0006, yy - 0.18, f'+{b:.3f}', va='center', fontsize=7.5)
+    ax.text(a + 0.0006, yy + 0.18, f'+{a:.4f}', va='center', fontsize=7.5)
+    ax.text(b + h + 0.0006, yy - 0.18, f'+{b:.4f}', va='center', fontsize=7.5)
 ax.set_yticks(y, [f'{a}\nvs {b}' for a, b in pairs], fontsize=7.5); ax.invert_yaxis()
 ax.axvline(0, color=INK, lw=0.6); ax.set_xlim(0, 0.034); ax.grid(axis='y', visible=False)
 ax.set_xlabel('IoU difference on winter 2024-25 (higher = first method better)')

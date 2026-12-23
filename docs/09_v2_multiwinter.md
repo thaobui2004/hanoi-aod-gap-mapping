@@ -52,7 +52,7 @@ defined.
 
 * **U-Net fill − IDW:** +0.030 IoU [+0.022, +0.040], positive in every held-out winter. MAE −0.0032 [−0.0035, −0.0029].
 * **Q1 replicated:** U-Net fill − U-Net segment = +0.019 [+0.012, +0.027].
-* **Second seed** (a rule fixed before training): U-Net fill − IDW = +0.028 [+0.019, +0.038]. The main result
+* **Second seed** (a rule fixed before training): U-Net fill − IDW = +0.028 [+0.019, +0.037]. The main result
   replicates.
 
 ## 9.4 The time input does not help
@@ -88,7 +88,7 @@ cases can be compared.
 ## 9.6 Second look at 2024-25 (post-hoc)
 
 With the final models trained on all four development winters, the U-Net fill margin over IDW on 2024-25 is
-**+0.021 [+0.013, +0.028]**, against +0.006 in the v1 test.
+**+0.020 [+0.013, +0.028]**, against +0.006 in the v1 test.
 
 ![v1 vs v2 margins](images/v2/fig_p5_v1_vs_v2_margins.png)
 

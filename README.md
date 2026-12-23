@@ -127,7 +127,7 @@ v2 is not part of the pre-registered study: its protocol was frozen after the v1
 | IDW | 0.0293 | 0.490 | 0.735 |
 
 Paired differences (same dates and cases):
-* U-Net fill − IDW: **+0.030 [+0.022, +0.040]**, positive in all four held-out winters. On 2024-25: +0.021 [+0.013, +0.028] (v1: +0.006).
+* U-Net fill − IDW: **+0.030 [+0.022, +0.040]**, positive in all four held-out winters. On 2024-25: +0.020 [+0.013, +0.028] (v1: +0.006).
 * U-Net fill − U-Net segment: +0.019 [+0.012, +0.027].
 * Time input − U-Net fill: no clear difference (−0.016 with seed 42; −0.004 [−0.010, +0.003] with seed 7).
 
