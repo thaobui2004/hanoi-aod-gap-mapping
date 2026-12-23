@@ -1,0 +1,25 @@
+{
+  "epochs": 6,
+  "batch": 64,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "base": "idw",
+  "seed": 42,
+  "pos_weight_cap": 10.0,
+  "model": "segment",
+  "task": "segment",
+  "cases": "standard",
+  "time_input": false,
+  "holdout": "2021_2022",
+  "train_winters": [
+    "2020_2021",
+    "2022_2023",
+    "2023_2024"
+  ],
+  "threshold": 0.529,
+  "n_train": 63630,
+  "n_innerval": 4370,
+  "steps": 5964,
+  "best_innerval_loss": 0.08273,
+  "device": "mps"
+}

@@ -1,0 +1,7 @@
+coverage,cases,metric,time_minus_fill,lo,hi,dates,verdict
+no coverage,2420,iou_tuned,-0.0242,-0.039,-0.0115,44,b better
+no coverage,2420,mae,0.0016,0.0013,0.002,60,b better
+0–50%,591,iou_tuned,-0.0076,-0.0204,0.005,35,no clear difference
+0–50%,591,mae,0.0012,0.0007,0.0016,53,b better
+> 50%,2626,iou_tuned,-0.0093,-0.0169,-0.002,42,b better
+> 50%,2626,mae,-0.0003,-0.0009,0.0004,55,no clear difference

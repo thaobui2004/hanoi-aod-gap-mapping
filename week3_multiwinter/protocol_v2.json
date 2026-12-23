@@ -1,0 +1,133 @@
+{
+  "status": "FROZEN 2026-12-19 after step 0 and before any v2 fold training. Do not change; deviations must be logged in docs/27.",
+  "decisions": {
+    "2026-12-19 team": [
+      "Main protocol: leave-one-winter-out over the four development winters; 2024-25 only as a labelled post-hoc second look.",
+      "Time input (previous/current/next pass) goes into a SEPARATE experimental U-Net; the current-pass-only U-Net fill stays the baseline.",
+      "There is time before 30 Dec: v2 is carried out, v1 stays the pre-registered study."
+    ]
+  },
+  "winters": {
+    "development": [
+      "2020_2021",
+      "2021_2022",
+      "2022_2023",
+      "2023_2024"
+    ],
+    "second_look": "2024_2025",
+    "second_look_rule": "Opened once in v1 (19 Dec 2026). Never used for training, tuning, checkpoint choice or method choice. Scored once at the very end with models trained on all four development winters; every number from it is labelled 'post-hoc second look' and never replaces a v1 test number."
+  },
+  "folds": "4 folds. Fold k holds out development winter k for evaluation and trains on the other three.",
+  "data": {
+    "source": "data/derived/v2 built by 02_build_winter_arrays.py (2023-24 and 2024-25 verified identical to v1 arrays)",
+    "patch": 64,
+    "targets": "Hanoi-box 64x64 patches, stride 32, >= 70% valid (v1 rule)",
+    "training_patches": "outside-box 64-grid cells with >= 90% valid (v1 rule), from the three training winters only",
+    "donor_masks": "outside-box 64-grid cloud-flag cells with 20-65% cloud (v1 rule)",
+    "mask_date_pools": "Within each winter, mask DATES are split 80/20 (seed 42) into a training pool and an inner-validation pool.",
+    "training_cases": "3 masks per training patch from the training pool of the SAME winter, never from the patch's own date; keep if >= 50 hidden and >= 20 visible valid pixels (v1 rule). Cases are built once per winter; a fold's training set is the union of its three training winters.",
+    "inner_validation_cases": "Hanoi-box targets of each TRAINING winter, 3 masks each from that winter's inner-validation pool, other dates. A fold's inner validation set is the union over its three training winters. Used for checkpoint choice (lowest loss) and cut-off tuning only.",
+    "evaluation_cases": "Hanoi-box targets of the HELD-OUT winter, 3 masks each from that winter's own masks (all dates except the target date), seed 42. Used only for the reported scores.",
+    "heavy_cases": "For U-Net fill (CAMS base): per training patch 1 training-pool mask as is + 2 grown by binary dilation to a random 65-99% cover (v1 04b rule, seed 43)."
+  },
+  "threshold": {
+    "main": "per fold: 90th percentile of all valid Hanoi-box retrievals of the three training winters",
+    "sensitivity": "fixed v1 threshold 0.462 in every fold"
+  },
+  "methods": {
+    "baselines": [
+      "IDW",
+      "CAMS + offset",
+      "CAMS-anchored IDW"
+    ],
+    "U-Net fill": "v1 architecture, 5 input channels, L1 on hidden pixels, fill = IDW + residual. BASELINE for the time experiment.",
+    "U-Net fill (CAMS base)": "v1 rule: heavy training masks (1/3 as is, 2/3 grown to 65-99%), base = CAMS-anchored IDW",
+    "U-Net segment": "v1 selected variant (pos_weight 1, BCE), threshold of the fold",
+    "U-Net fill + time (experimental)": {
+      "change": "only the inputs: 4 extra channels = AOD (0 where missing) and validity of the PREVIOUS and NEXT overpass at the same pixels",
+      "previous_next": "nearest earlier and nearest later overpass of the same winter (same day allowed, the current overpass excluded), each only if within 36 h; otherwise the channels are empty",
+      "neighbour_masking": "neighbour passes keep their own real QA/clouds; they are not masked further",
+      "everything_else": "identical to U-Net fill: architecture apart from the first layer, base map, loss, cases, epochs, seed, checkpoint rule",
+      "known_bias": "Targets are >= 70% clear, so their neighbour passes are clearer than in real cloudy conditions; the real-cloud scenario analysis is the check for this."
+    }
+  },
+  "training": {
+    "config": "v1 CONFIG: batch 64, lr 1e-3, AdamW wd 1e-4, OneCycle, base 32, seed 42, rot/flip augmentation",
+    "epochs": "Fixed STEP budget instead of epochs: 5000 gradient steps per model (= v1: 20 epochs x 250 batches); epochs = ceil(5000 / batches per epoch). Reason (step 0, results/learning_curve.csv): at equal steps, 25/50/100% of the 2023-24 training data give the same validation IoU (0.569-0.574, seed spread ~0.005), so extra compute is not needed and the comparison with v1 stays like-for-like.",
+    "checkpoint": "lowest inner-validation loss"
+  },
+  "scoring": {
+    "metrics": "MAE on hidden pixels; IoU of AOD >= threshold (fixed threshold and inner-val-tuned cut-off); tolerance-band IoU (+/- 0.05)",
+    "aggregation": "pixels pooled within a date, dates averaged; per winter and pooled over all four held-out winters",
+    "uncertainty": "95% bootstrap over dates (2000 resamples, seed 42); paired differences vs IDW and U-Net fill + time vs U-Net fill",
+    "primary_comparisons": [
+      "O1 v2: fill-then-threshold (U-Net fill) vs direct segmentation (U-Net segment), pooled over held-out winters",
+      "Does more data help: v2 U-Net fill (3 winters) vs IDW, compared with the v1 margin",
+      "Time experiment: U-Net fill + time vs U-Net fill"
+    ],
+    "between_winter_variation": "report each method's IoU range across the four held-out winters"
+  },
+  "step0_result": "U-Net fill validation IoU (v1 cases, threshold 0.462): 25% 0.5704/0.5738, 50% 0.5721/0.5736, 100% 0.5737/0.5692 (seeds 42/7); IDW 0.5489. More same-winter patches do not help; v2 tests whether more WINTERS help.",
+  "freeze": {
+    "scripts": {
+      "00_learning_curve.py": "4abef3b355e68cb83ee5920c89ae5fce76ec56ad8b0163cba4fb118e99674933",
+      "01_organise_raw.py": "a8c154c3e5bc1d6c92ea2c9c704cb38933f1594f008a6aeb66dd7c0da3ed2b01",
+      "02_build_winter_arrays.py": "c0bd4ba07229f6ddd44b49a007868a5555bd8309465df4bcb0985cfe4d117a0e",
+      "03_download_cams.py": "9a2f61d0cc358365d6ba0f0002d71fa0badd5e5500189a42a06eeb9e26804cd2",
+      "04_neighbour_patches.py": "1f651c206fcf21a64e4488b3443b28c933e3e3c31a5ecc1673000c2b90e6ffe2",
+      "05_map_cams_v2.py": "76529ad5b06a5c8a37988aea1f165513aa304111bfb3215ff452ff3f60f7f92c",
+      "06_build_cases.py": "e4842adf68321e9f2046193809f7431f15bd4a49d3d8e6ae8b679a34b1a6fd37",
+      "07_train_fold.py": "28452a440a1175202981a6d4fdf496877e3aea6cc16429546ad08e56d12b0930",
+      "08_evaluate_fold.py": "16768fb12c6dcfcb107d74bd878ccafd49d5aff48df09f0cff4de8d1e9b37879",
+      "09_summarise.py": "ead732c3eb9f611c4aa7b9d24891d12952edeb9d6263f5d77da186d2f5fab021",
+      "v2lib.py": "b185cba3a62aac765f70bf029d12537bb9b5d21fc1374f171516be835c73dc8e"
+    },
+    "data": {
+      "box_2020_2021.npz": "98456e3b39ee5873fa3194b510f4a4aac1b16052ea2b4e7480bb95e877ecd668",
+      "box_2021_2022.npz": "313fd6b817c75d99516c63e4ba934772ac21f7e48432ee586446fe42170adee4",
+      "box_2022_2023.npz": "8e94333500e6ba870bd12fc34f5eda7318e459d59b0b209391518ccd002fadbe",
+      "box_2023_2024.npz": "d7dc620fe8b092621749af5223e4dd1e485df47abce0cb0ba231e39e0c780462",
+      "box_2024_2025.npz": "e24bf46707c596b6be8658adadee25b144064e56a6d3ee76eae74b9fc8a402f6",
+      "cams_hanoi_2020_2021.npz": "171fd1b3552065c844b392f19973ad3f1fd09d19e713d1647839547f154e9c34",
+      "cams_hanoi_2021_2022.npz": "0e7f6582b421f3ec83d29da4c76668df7cbed66639936ec19b999b5806665fb6",
+      "cams_hanoi_2022_2023.npz": "b6565bd47e95ca0c8bef7065f28ea6c32ca6ae2387ae66e1b7b278a2d8148d5b",
+      "cams_hanoi_2023_2024.npz": "e2b178acd7aafe3b9178588a484c9cd4a32cfcf5df6db03769a2113344fef37a",
+      "cams_hanoi_2024_2025.npz": "a20b3d75e42f29b28e87b1eb813a0cc6bede96c33da2f5b0a8a5d189907ad907",
+      "cams_outside_2020_2021.npz": "603c9f3fc3f49d92e351721fbb4f47da55800971c5e824537f99d77cdd425f91",
+      "cams_outside_2021_2022.npz": "891e42338ce0395ce228700b1f3364b30292a4c4b255613a6f92e93a6698f82e",
+      "cams_outside_2022_2023.npz": "4f258c71ccc22279aee83ef42a1b4b2372e1f663658088b8a690a9b2e9521342",
+      "cams_outside_2023_2024.npz": "f0040b2582d75d1376e021cd58324a50707306a5044a7562ff41289a2b72dbcb",
+      "cams_outside_2024_2025.npz": "2f08a06cc413f9ffcb8a6dc48cd159adc69ca77472605daf990ebbc220648b7b",
+      "frames_2020_2021.csv": "1f20832b51e2fa6bb5d032398b8dc4115dcf30050e10017c97dc3a08a2837a18",
+      "frames_2021_2022.csv": "84d416d4f70863165b51631cc8c6a0771311bc793bab9a8abcc365c8374983c9",
+      "frames_2022_2023.csv": "41bdd33c3400f8c01e31218fbfa2d2f92261c8e337e38023b584bf81c5e804b0",
+      "frames_2023_2024.csv": "2c2faa36c47f77d59d6fd951acf28aeaa5336509616b3e0206c2e2ef5e7caac4",
+      "frames_2024_2025.csv": "f6d7d5ab30a341ba2179542278b4c8e74c62be20035e7dbd00a508250905bc11",
+      "hanoi_2020_2021.npz": "b258df1b9425a85828d45ddf31ddedf2902a720489e1f3e94bf8337574514aa4",
+      "hanoi_2021_2022.npz": "21e345268ecdb493bd7d9fb299da121571d93eb4ca8f3377933e185b52698f55",
+      "hanoi_2022_2023.npz": "73c102fa163f16e554ea4738512b2924ed0a7a2154f614847c693972929a6bc9",
+      "hanoi_2023_2024.npz": "5588d775cde6ad7f0e44697acc27e6b2037f3ae17a82c0ab6a9c67135ecdafba",
+      "hanoi_2024_2025.npz": "812bb3bbf1baca8a2e527343ae3db75393138ca0b73fe72891dcfe97637dfe9f",
+      "heavy_2020_2021.npz": "22d61c86df55fcbe7de180a9c3377811cdb60b7b2108c8d92e55091c9cff829d",
+      "heavy_2021_2022.npz": "c81329d2bb5e7721a70aed34fc81f1cbd4f22997a30cf515ef7971eefcc2ef7b",
+      "heavy_2022_2023.npz": "6c6b1c3d4653e206305599adb42eec0bad1ae9c0d577c97210d8358501c1b110",
+      "heavy_2023_2024.npz": "4b682908fbb2d0c475d50d830d9a10ed589112a4bae34074f93deead3725aa60",
+      "heavy_2024_2025.npz": "4bd8221f4bf903b6f0672404a7c1faa83f930965a9bb6cb84af947d3af217716",
+      "outside_2020_2021.npz": "a16ecc057742f97c842cb3dbb844475fc424014871686e6a0f366691b4b51d55",
+      "outside_2020_2021_neighbours.npz": "e1ac1ba6be77f27194bec8279a75092ca00847a0ee9482c11012437174290b55",
+      "outside_2021_2022.npz": "4a18f76fb685b2842c39c5f7f3609408c8db30262b5a59b8bb21e731eed9c6d2",
+      "outside_2021_2022_neighbours.npz": "c3203bb2d5edea8b76dd144b63e8bf5a261de71e2a2f0e16a0f4b0c0ebc9fa1b",
+      "outside_2022_2023.npz": "00f27c553cc6e956434a1f662e9185c1418728b59ef74ed73f100fe69ccfbee4",
+      "outside_2022_2023_neighbours.npz": "62afa2b510b643084f7822a066b5f7ce15b2f944a368ff4eca30e68223cbd5d9",
+      "outside_2023_2024.npz": "a1beda1a1ae17ac6055a84d509337c9816755a13f2117c3b171ac4ffb2ce7245",
+      "outside_2023_2024_neighbours.npz": "ebc0e4626b051c8558b65032040433aa14466b858c2f8dd5a1db8eb3525dde0f",
+      "outside_2024_2025.npz": "cc95bd3ea984ae0631740b0f3e2a3ef5d8a668230a9aa33f62e1cb16f2b09645",
+      "outside_2024_2025_neighbours.npz": "c11ea06ebf458f7cd5d9dbe9545da62b7353b71df270f44d3d07b02f8fccb460",
+      "train_2020_2021.npz": "a07b4e1788dcdf9851c2b830fdb968913a1802597ec4d8306a2af3713bcf6875",
+      "train_2021_2022.npz": "4e33fa84cb11af8d0409641480f8766e9de4f2e0350959d4ce1cf10ae725913d",
+      "train_2022_2023.npz": "1097e61413d897190f3a5c73d6b3c2ca806f55760caf4e723aba86725ee1b268",
+      "train_2023_2024.npz": "afc23cf6b637c7dcac054e9535927ce98c3cfb9bffb01131e1c544de17a0f8ae",
+      "train_2024_2025.npz": "3ac69f3fb051bddce79eb5fc01285663e0c51fbd66d3fb75744f641ada65861a"
+    }
+  }
+}

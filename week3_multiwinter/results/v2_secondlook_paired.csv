@@ -1,0 +1,57 @@
+scope,a,b,metric,diff,lo,hi,dates,verdict
+pooled,U-Net fill,IDW,mae,-0.0043,-0.005,-0.0036,28,a better
+pooled,U-Net fill,IDW,iou_fixed,0.0201,0.012,0.0284,23,a better
+pooled,U-Net fill,IDW,iou_tuned,0.0205,0.0134,0.0277,23,a better
+pooled,U-Net fill,IDW,iou_band,0.0263,0.0164,0.0363,23,a better
+pooled,U-Net fill,IDW,iou_v1thr,0.0132,0.0049,0.0211,26,a better
+pooled,U-Net fill (CAMS base),IDW,mae,-0.0032,-0.0039,-0.0024,28,a better
+pooled,U-Net fill (CAMS base),IDW,iou_fixed,0.0193,0.0125,0.027,23,a better
+pooled,U-Net fill (CAMS base),IDW,iou_tuned,0.0211,0.0141,0.029,23,a better
+pooled,U-Net fill (CAMS base),IDW,iou_band,0.0321,0.0191,0.0469,23,a better
+pooled,U-Net fill (CAMS base),IDW,iou_v1thr,0.0103,0.0032,0.0177,26,a better
+pooled,CAMS-anchored IDW,IDW,mae,-0.0011,-0.0019,-0.0004,28,a better
+pooled,CAMS-anchored IDW,IDW,iou_fixed,0.0046,-0.0013,0.0103,23,no clear difference
+pooled,CAMS-anchored IDW,IDW,iou_tuned,0.0063,0.0005,0.0117,23,a better
+pooled,CAMS-anchored IDW,IDW,iou_band,0.0114,0.0042,0.0189,23,a better
+pooled,CAMS-anchored IDW,IDW,iou_v1thr,0.0054,0.0015,0.01,26,a better
+pooled,U-Net fill + time,U-Net fill,mae,0.0024,0.0019,0.0029,28,b better
+pooled,U-Net fill + time,U-Net fill,iou_fixed,-0.0129,-0.0197,-0.0062,23,b better
+pooled,U-Net fill + time,U-Net fill,iou_tuned,-0.0111,-0.017,-0.0057,23,b better
+pooled,U-Net fill + time,U-Net fill,iou_band,-0.0134,-0.0202,-0.0067,23,b better
+pooled,U-Net fill + time,U-Net fill,iou_v1thr,-0.0079,-0.0142,-0.0003,26,b better
+pooled,U-Net fill,U-Net segment,iou_fixed,0.0168,0.0061,0.0271,23,a better
+pooled,U-Net fill,U-Net segment,iou_tuned,0.0128,0.0044,0.0219,23,a better
+pooled,U-Net fill,U-Net segment,iou_band,0.0183,0.0071,0.0315,23,a better
+pooled,U-Net fill (CAMS base),CAMS-anchored IDW,mae,-0.002,-0.0024,-0.0016,28,a better
+pooled,U-Net fill (CAMS base),CAMS-anchored IDW,iou_fixed,0.0146,0.0095,0.0207,23,a better
+pooled,U-Net fill (CAMS base),CAMS-anchored IDW,iou_tuned,0.0149,0.0097,0.0208,23,a better
+pooled,U-Net fill (CAMS base),CAMS-anchored IDW,iou_band,0.0207,0.0123,0.0304,23,a better
+pooled,U-Net fill (CAMS base),CAMS-anchored IDW,iou_v1thr,0.005,0.0008,0.0089,26,a better
+2024_2025,U-Net fill,IDW,mae,-0.0043,-0.005,-0.0036,28,a better
+2024_2025,U-Net fill,IDW,iou_fixed,0.0201,0.0121,0.0284,23,a better
+2024_2025,U-Net fill,IDW,iou_tuned,0.0205,0.0132,0.0275,23,a better
+2024_2025,U-Net fill,IDW,iou_band,0.0263,0.0165,0.0374,23,a better
+2024_2025,U-Net fill,IDW,iou_v1thr,0.0132,0.0039,0.0205,26,a better
+2024_2025,U-Net fill (CAMS base),IDW,mae,-0.0032,-0.0039,-0.0024,28,a better
+2024_2025,U-Net fill (CAMS base),IDW,iou_fixed,0.0193,0.0122,0.0272,23,a better
+2024_2025,U-Net fill (CAMS base),IDW,iou_tuned,0.0211,0.0138,0.029,23,a better
+2024_2025,U-Net fill (CAMS base),IDW,iou_band,0.0321,0.0195,0.047,23,a better
+2024_2025,U-Net fill (CAMS base),IDW,iou_v1thr,0.0103,0.0032,0.0174,26,a better
+2024_2025,CAMS-anchored IDW,IDW,mae,-0.0011,-0.0019,-0.0004,28,a better
+2024_2025,CAMS-anchored IDW,IDW,iou_fixed,0.0046,-0.0012,0.0102,23,no clear difference
+2024_2025,CAMS-anchored IDW,IDW,iou_tuned,0.0063,0.0009,0.0118,23,a better
+2024_2025,CAMS-anchored IDW,IDW,iou_band,0.0114,0.0038,0.0188,23,a better
+2024_2025,CAMS-anchored IDW,IDW,iou_v1thr,0.0054,0.0015,0.0103,26,a better
+2024_2025,U-Net fill + time,U-Net fill,mae,0.0024,0.0019,0.003,28,b better
+2024_2025,U-Net fill + time,U-Net fill,iou_fixed,-0.0129,-0.0198,-0.0064,23,b better
+2024_2025,U-Net fill + time,U-Net fill,iou_tuned,-0.0111,-0.0163,-0.0055,23,b better
+2024_2025,U-Net fill + time,U-Net fill,iou_band,-0.0134,-0.0204,-0.0068,23,b better
+2024_2025,U-Net fill + time,U-Net fill,iou_v1thr,-0.0079,-0.0141,-0.0003,26,b better
+2024_2025,U-Net fill,U-Net segment,iou_fixed,0.0168,0.0062,0.0271,23,a better
+2024_2025,U-Net fill,U-Net segment,iou_tuned,0.0128,0.0044,0.0215,23,a better
+2024_2025,U-Net fill,U-Net segment,iou_band,0.0183,0.0066,0.0309,23,a better
+2024_2025,U-Net fill (CAMS base),CAMS-anchored IDW,mae,-0.002,-0.0025,-0.0016,28,a better
+2024_2025,U-Net fill (CAMS base),CAMS-anchored IDW,iou_fixed,0.0146,0.0097,0.0208,23,a better
+2024_2025,U-Net fill (CAMS base),CAMS-anchored IDW,iou_tuned,0.0149,0.0097,0.0208,23,a better
+2024_2025,U-Net fill (CAMS base),CAMS-anchored IDW,iou_band,0.0207,0.0126,0.0308,23,a better
+2024_2025,U-Net fill (CAMS base),CAMS-anchored IDW,iou_v1thr,0.005,0.0007,0.0089,26,a better

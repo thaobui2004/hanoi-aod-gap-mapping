@@ -5,7 +5,7 @@ We checked the terms of every data source before releasing (19 Dec 2026). This f
 | Source | Licence / terms | In this repo? | What you must do |
 |---|---|---|---|
 | NASA MODIS MAIAC MCD19A2 v6.1 | NASA Earth science data policy: open, no restrictions on reuse, sale or redistribution | **Yes**, as derived arrays in `data/Hanoi_AOD/` | Cite the data set (below) |
-| CAMS global atmospheric composition forecasts | CC BY 4.0 (Copernicus Atmosphere Data Store) | **Yes**, the two NetCDF downloads in `data/CAMS/` | Attribute, link the licence, state changes (below) |
+| CAMS global atmospheric composition forecasts | CC BY 4.0 (Copernicus Atmosphere Data Store) | **Yes**, the five NetCDF downloads in `data/CAMS/` (one per winter) | Attribute, link the licence, state changes (below) |
 | PM2.5 stations via OpenAQ | Licence set by each original provider; most of our 38 locations state none | **No** (only summary statistics) | Download yourself with `11_openaq_stations.py` and your own key |
 | Our code | MIT (see `LICENSE`) | Yes | Keep the copyright notice |
 | Our models, results, figures, documents, paper | CC BY 4.0 | Yes | Cite this repository |
@@ -19,7 +19,7 @@ We checked the terms of every data source before releasing (19 Dec 2026). This f
 ## CAMS global atmospheric composition forecasts
 
 * **Terms.** The Atmosphere Data Store lists this data set under the CC-BY licence, which links to Creative Commons Attribution 4.0 International (<https://creativecommons.org/licenses/by/4.0/>). CC BY 4.0 allows sharing and adapting with attribution, a link to the licence, and an indication of changes. Neither ECMWF nor the EU endorses this work.
-* **What we ship.** `data/CAMS/cams_aod550_2023-24.nc` and `cams_aod550_2024-25.nc`: total aerosol optical depth at 550 nm, as downloaded (previous-day 12 UTC runs, lead times 13–21 h, region 19.6–30.4° N, 95.2–116.4° E on a 0.4° grid).
+* **What we ship.** `data/CAMS/cams_aod550_2023-24.nc` and `cams_aod550_2024-25.nc` (v1), plus `cams_aod550_2020-21.nc`, `2021-22.nc` and `2022-23.nc` (v2, added in v1.1.0, same request): total aerosol optical depth at 550 nm, as downloaded (previous-day 12 UTC runs, lead times 13–21 h, region 19.6–30.4° N, 95.2–116.4° E on a 0.4° grid).
 * **Our changes.** `week2_aod_pipeline/02_map_cams.py` interpolates these fields in time to each MODIS overpass and bilinearly onto the 1 km MAIAC grid; the outputs (`cams_hanoi.npz`, `cams_outside_patches.npz`) are rebuilt locally and are not stored in git.
 * **Attribution.** *Generated using Copernicus Atmosphere Monitoring Service information 2026.* Data set: Copernicus Atmosphere Monitoring Service (2021). *CAMS global atmospheric composition forecasts* [Data set]. <https://doi.org/10.24381/04a0b097>. Licence: CC BY 4.0. Provided "as is", without warranty.
 

@@ -1,0 +1,17 @@
+{
+  "threshold": 0.527999997138977,
+  "fixed": {
+    "IDW": 0.527999997138977,
+    "CAMS + offset": 0.527999997138977,
+    "CAMS-anchored IDW": 0.527999997138977,
+    "U-Net fill": 0.527999997138977,
+    "U-Net fill + time": 0.527999997138977
+  },
+  "tuned": {
+    "IDW": 0.528,
+    "CAMS + offset": 0.488,
+    "CAMS-anchored IDW": 0.528,
+    "U-Net fill": 0.518,
+    "U-Net fill + time": 0.518
+  }
+}

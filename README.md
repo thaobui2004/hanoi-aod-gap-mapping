@@ -16,6 +16,12 @@ Code, data, models, documents and paper for our study of **how to map very hazy 
 * **Question 2.** Does this hold under *real* clouds? Real cloud is mostly all-or-nothing: 68–81 % of 64 × 64 km windows are fully cloudy, and only 2.5–8 % look like the benchmark (20–65 % cover). As cover grows, all methods converge; under full cloud, none beats the trivial "everything is high" map.
 * **Question 3.** Ground PM2.5 stations agree with the filled AOD about as well as with clear-sky AOD (r ≈ 0.6), but they cannot rank the methods.
 * **Protocol.** All settings and decision rules were fixed in advance, model files were locked with SHA-256 hash codes, and the test winter was opened exactly once.
+* **New in v1.1.0: four training winters (v2).** We added three winters and evaluated leave-one-winter-out.
+  * U-Net fill beats IDW in every held-out winter: +0.030 IoU [+0.022, +0.040], replicated with a second seed.
+  * Fill-then-threshold again beats direct segmentation.
+  * Adding the previous and next satellite pass does not help.
+  * The learned advantage holds only within about 8 km of visible pixels.
+  * Details: [docs/09_v2_multiwinter.md](docs/09_v2_multiwinter.md). v1 numbers are unchanged.
 
 ## Results
 
@@ -107,6 +113,26 @@ Clear-sky AOD vs PM2.5: Spearman r = −0.10 in 2023-24 (gate failed, sparse sta
 Cut-offs were tuned on this winter, so these numbers are optimistic. IoU cannot be compared across winters (11 % vs 49 % of hidden pixels are high).
 </details>
 
+### v2 extension: four training winters (leave-one-winter-out, 95 dates)
+
+v2 is not part of the pre-registered study: its protocol was frozen after the v1 test opening ([week3_multiwinter/](week3_multiwinter/README.md)). 2024-25 is used only as a labelled post-hoc second look.
+
+| Method | MAE ↓ | IoU ↑ | 2024-25 second look IoU |
+|---|---:|---:|---:|
+| **U-Net fill** | **0.0261** | **0.520** | 0.755 |
+| U-Net fill (CAMS base) | 0.0268 | 0.514 | **0.756** |
+| U-Net fill + time | 0.0270 | 0.504 | 0.744 |
+| CAMS-anchored IDW | 0.0286 | 0.503 | 0.741 |
+| U-Net segment | – | 0.501 | 0.742 |
+| IDW | 0.0293 | 0.490 | 0.735 |
+
+Paired differences (same dates and cases):
+* U-Net fill − IDW: **+0.030 [+0.022, +0.040]**, positive in all four held-out winters. On 2024-25: +0.021 [+0.013, +0.028] (v1: +0.006).
+* U-Net fill − U-Net segment: +0.019 [+0.012, +0.027].
+* Time input − U-Net fill: no clear difference (−0.016 with seed 42; −0.004 [−0.010, +0.003] with seed 7).
+
+Absolute IoU differs between winters mainly because of how many pixels are truly high, so compare only paired differences.
+
 ## Start here
 
 | If you want to… | Go to |
@@ -114,15 +140,17 @@ Cut-offs were tuned on this winter, so these numbers are optimistic. IoU cannot 
 | Understand the idea in 5 minutes | [docs/01_big_picture.md](docs/01_big_picture.md) |
 | See it work, with pictures, on your laptop | [notebooks/demo_end_to_end.ipynb](notebooks/demo_end_to_end.ipynb) (CPU, a few minutes, no API keys) |
 | Read every detail, from data to results | [docs/](docs/README.md): data → benchmark → methods → results |
+| See the multi-winter extension (v2) | [docs/09_v2_multiwinter.md](docs/09_v2_multiwinter.md), code in [week3_multiwinter/](week3_multiwinter/README.md) |
 | Re-run the whole pipeline | [docs/06_reproduce.md](docs/06_reproduce.md) |
 | Find which script does what | [docs/07_code_map.md](docs/07_code_map.md) |
 | Đọc bằng tiếng Việt (giải thích từ đầu, nhiều hình) | [docs/vi/Vietnamese.md](docs/vi/Vietnamese.md) |
+| Đọc cập nhật v2 bằng tiếng Việt (ca đúng/sai, phân tích phê phán) | [docs/vi/v2_capnhat.md](docs/vi/v2_capnhat.md) |
 | Read the paper | [paper/main.pdf](paper/main.pdf) (LaTeX source in [paper/](paper/README.md), ready for Overleaf) |
 
 ## Quick start
 
 ```bash
-git clone <this repository> && cd hanoi-aod-cloud-gaps
+git clone https://github.com/thaobui2004/hanoi-aod-gap-mapping.git && cd hanoi-aod-gap-mapping
 python -m venv .venv && source .venv/bin/activate      # Python 3.11 or newer
 pip install -r requirements.txt
 jupyter lab notebooks/demo_end_to_end.ipynb             # run all cells
@@ -133,19 +161,21 @@ The notebook rebuilds the CAMS forecast arrays from the two small NetCDF files i
 ## What is in this repository
 
 ```
-hanoi-aod-cloud-gaps/
+hanoi-aod-gap-mapping/
 ├── README.md                 you are here
 ├── docs/                     plain-language documents, from the big picture to every detail
 ├── notebooks/                end-to-end demo with images (and the script that generates it)
 ├── data/
 │   ├── Hanoi_AOD/            MAIAC AOD arrays for the Hanoi box (derived from NASA MCD19A2, 31 MB)
-│   └── CAMS/                 CAMS forecast AOD at 550 nm (2 NetCDF files, 8 MB)
+│   ├── CAMS/                 CAMS forecast AOD at 550 nm (5 NetCDF files, one per winter, 19 MB)
+│   └── raw/maiac/            v2: file lists with SHA-256 checksums for the 5 MAIAC winters (HDF files not included)
 ├── week1_aod_pipeline/       stage 1: data audit, threshold, splits, benchmark cases, simple baselines (notebook)
 ├── week2_aod_pipeline/       stage 2: U-Nets, evaluation, real-cloud and PM2.5 analyses (numbered scripts)
 │   ├── checkpoints/          the 6 trained U-Nets (7.8 MB each)
 │   ├── results/              every result table (CSV/JSON) behind the paper
 │   ├── frozen_config.json    thresholds, cut-offs, checkpoint hashes and decision rules fixed before the test
 │   └── figures/              report figures (PNG)
+├── week3_multiwinter/        v2: four training winters, leave-one-winter-out (protocol, code, results, 4 final U-Nets)
 ├── paper/                    paper: main.tex, references.bib, figures/, main.pdf
 ├── DATA_LICENSES.md          where each data set comes from and how it may be reused
 ├── LICENSE                   MIT licence for the code

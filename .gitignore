@@ -13,6 +13,11 @@ data/unet/
 data/OpenAQ/
 data/Nasa/
 *.hdf
+data/derived/
+week3_multiwinter/checkpoints/*
+!week3_multiwinter/checkpoints/alldev_*.pt
+week3_multiwinter/seed7/checkpoints/
+week3_multiwinter/logs/
 
 # Python, notebooks, OS, LaTeX
 __pycache__/

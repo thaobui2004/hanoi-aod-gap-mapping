@@ -12,6 +12,7 @@ Read them in order: each one goes one level deeper. Every document is in plain E
 | 6 | [06_reproduce.md](06_reproduce.md) | Commands to re-run everything, what needs keys, how long it takes | reference |
 | 7 | [07_code_map.md](07_code_map.md) | Every script and file: purpose, inputs, outputs | reference |
 | 8 | [08_glossary.md](08_glossary.md) | Terms | reference |
+| 9 | [09_v2_multiwinter.md](09_v2_multiwinter.md) | v2: four training winters, leave-one-winter-out, real cloud, example cases | results (added in v1.1.0) |
 
 **Tiếng Việt:** [vi/Vietnamese.md](vi/Vietnamese.md) explains the whole project in Vietnamese from scratch, with many figures.
 
