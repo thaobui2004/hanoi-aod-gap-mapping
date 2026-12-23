@@ -2,7 +2,17 @@
 
 ## v1.1.0 (unreleased)
 
-v1 code, models, data and results are unchanged. The frozen v1 files are byte-identical to v1.0.0.
+v1 models, data and results are unchanged.
+
+**Changed: folder names.**
+* The stage folders were renamed: `week1_aod_pipeline/` → `01_preliminary_analysis/`, `week2_aod_pipeline/` →
+  `02_core_study/`, and (v2) `03_multiwinter_extension/`. Three file names and the wording "Week 1/2" → "Stage 1/2"
+  changed with them.
+* Inside the code only path strings changed, plus one documented line in the test guard. `python verify_freeze.py`
+  proves that every frozen file still matches its original freeze hash once these renames are reversed. Tag
+  `v1.0.0` keeps the byte-exact tree.
+* The demo notebook was regenerated and re-executed, and `paper/main.pdf` was recompiled. Its text is unchanged
+  except "Week 1" → "Stage 1".
 
 **Added: v2 multi-winter extension** (`03_multiwinter_extension/`, [docs/09](docs/09_v2_multiwinter.md))
 * Three more MAIAC winters (2020-21, 2021-22, 2022-23) and a leave-one-winter-out evaluation over four development
