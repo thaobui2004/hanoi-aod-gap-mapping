@@ -138,6 +138,7 @@ Absolute IoU differs between winters mainly because of how many pixels are truly
 | If you want to… | Go to |
 |---|---|
 | Understand the idea in 5 minutes | [docs/01_big_picture.md](docs/01_big_picture.md) |
+| Review the exploratory NCA results on validation cases | [Neural cellular automata](experiments/nca/README.md) |
 | See it work, with pictures, on your laptop | [notebooks/demo_end_to_end.ipynb](notebooks/demo_end_to_end.ipynb) (CPU, a few minutes, no API keys) |
 | Read every detail, from data to results | [docs/](docs/README.md): data → benchmark → methods → results |
 | See the multi-winter extension (v2) | [docs/09_v2_multiwinter.md](docs/09_v2_multiwinter.md), code in [week3_multiwinter/](week3_multiwinter/README.md) |

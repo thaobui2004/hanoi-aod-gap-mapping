@@ -1,0 +1,9 @@
+method,training_data,updates,start_map,weights_chosen_by,mae,iou,iou452,mae_dates,iou_dates
+U-Net fill,"2023-24 outside patches x 3 masks (16,020)","5,000",IDW,lowest loss on these validation cases,0.021804577676470586,0.5737153567841256,0.5801383718639648,17,11
+U-Net fill (CAMS base),"2023-24 outside patches, heavy masks, anchored base",20 epochs x batch 64,CAMS-anchored IDW,lowest loss on these validation cases,0.022012021735294124,0.5694727631928184,0.5805262207624499,17,11
+IDW,none,-,-,-,0.02436786882352941,0.5488552528297669,0.5525022161525276,17,11
+CAMS-anchored IDW,none,-,-,-,0.02333362146873676,0.5574721227492533,0.5593145424514729,17,11
+"NCA one winter, IDW start","2023-24 outside patches x 3 masks (16,020)","5,020",IDW,final epoch; design chosen after viewing validation,0.021831765141407916,0.5650024480073518,0.5778511188936938,17,11
+"NCA one winter, CAMS start",same weights as above,"5,020",CAMS-anchored IDW,as above,0.020835618072592422,0.5747296252827278,0.5861491302574581,17,11
+"NCA four winters, IDW start","2020-21 to 2023-24 outside patches x 3 masks (78,477)","24,540",IDW,final epoch; design chosen after viewing validation,0.02153071677312575,0.5667152589441131,0.5788368502001463,17,11
+"NCA four winters, CAMS start",same weights as above,"24,540",CAMS-anchored IDW,as above,0.020463732157182283,0.571641022896883,0.584040498204494,17,11

@@ -1,0 +1,13 @@
+a,b,comparison,metric,dates,difference,lo,hi,verdict
+"NCA one winter, IDW start",U-Net fill,"matched: same data, same number of updates, same start map",mae,17,2.718746493732797e-05,-0.0004256143668050984,0.0005148330488328268,no clear difference
+"NCA one winter, IDW start",U-Net fill,"matched: same data, same number of updates, same start map",iou,11,-0.008712908776773786,-0.018395673655843364,0.0023208623439087677,no clear difference
+"NCA one winter, IDW start",U-Net fill,"matched: same data, same number of updates, same start map",iou452,11,-0.002287252970270977,-0.01138437146270337,0.007312265274112452,no clear difference
+"NCA one winter, CAMS start",U-Net fill (CAMS base),same data and start map; training differs (NCA trained on IDW start),mae,17,-0.0011764036627016927,-0.0015763766566538181,-0.0007604345383776539,a better
+"NCA one winter, CAMS start",U-Net fill (CAMS base),same data and start map; training differs (NCA trained on IDW start),iou,11,0.005256862089909457,-0.004551669934743551,0.015845039404717536,no clear difference
+"NCA one winter, CAMS start",U-Net fill (CAMS base),same data and start map; training differs (NCA trained on IDW start),iou452,11,0.005622909495008074,-0.0020042711929511587,0.013978275662987323,no clear difference
+"NCA four winters, CAMS start",U-Net fill,not matched: 4 winters and about 5x more updates,mae,17,-0.0013408455192883055,-0.0018248029209610996,-0.0008843533893062292,a better
+"NCA four winters, CAMS start",U-Net fill,not matched: 4 winters and about 5x more updates,iou,11,-0.002074333887242445,-0.015854856198301164,0.011245778042861511,no clear difference
+"NCA four winters, CAMS start",U-Net fill,not matched: 4 winters and about 5x more updates,iou452,11,0.003902126340529166,-0.005411479079802471,0.014222907698581604,no clear difference
+"NCA four winters, CAMS start",U-Net fill (CAMS base),not matched: 4 winters and about 5x more updates,mae,17,-0.0015482895781118357,-0.0019931330531049573,-0.0011054732248382978,a better
+"NCA four winters, CAMS start",U-Net fill (CAMS base),not matched: 4 winters and about 5x more updates,iou,11,0.0021682597040647666,-0.018203437945093957,0.01873063191159504,no clear difference
+"NCA four winters, CAMS start",U-Net fill (CAMS base),not matched: 4 winters and about 5x more updates,iou452,11,0.003514277442044078,-0.011375783799864049,0.016564983287172607,no clear difference
