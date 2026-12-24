@@ -101,4 +101,3 @@ comparison with v1 under identical settings, and an independent cross-check with
 |---|---|
 | `notebooks/demo_end_to_end.ipynb` | Picture-by-picture demo; reproduces validation numbers |
 | `notebooks/make_demo_notebook.py` | Generates the demo notebook |
-| `paper/` | LaTeX source of the paper; see `paper/README.md` |

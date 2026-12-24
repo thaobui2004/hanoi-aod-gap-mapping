@@ -1,5 +1,11 @@
 # Changelog
 
+
+## Unreleased
+
+* The `paper/` folder was removed while the paper is being revised. It will be added again when it is ready.
+  Earlier versions remain in tags `v1.0.0` and `v1.1.0`.
+
 ## v1.1.0 (24 Dec 2026)
 
 v1 models, data and results are unchanged.

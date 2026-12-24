@@ -86,7 +86,7 @@ python 19_test_figures.py
 
    GPU training is not bit-for-bit deterministic, so retrained checkpoints will have different hash codes from the frozen ones and the guarded test script will refuse them. That is intended: use the shipped checkpoints to reproduce the paper, and retrained ones to check that results are stable.
 5. **Validation analyses and freezing.** `03_go_no_go_cams.py` → `06_evaluate_val.py` → `08_segment_fairness.py` → `09_fairness_diff_figure.py` → `15_freeze_heavy.py heavy` → `15_freeze_heavy.py anchored` → `10_evaluate_test.py --split val` → `18_freeze_record.py`.
-6. **Paper figures.** `python 20_paper_figures.py` and `python 21_overview_figure.py` write the PDFs in `paper/figures/`.
+6. **Paper figures.** `python 20_paper_figures.py` and `python 21_overview_figure.py` write the PDFs in `paper/figures/` (the folder is created; the paper itself is not in this repository yet).
 
 ## D. v2 multi-winter extension
 

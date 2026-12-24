@@ -146,7 +146,6 @@ Absolute IoU differs between winters mainly because of how many pixels are truly
 | Find which script does what | [docs/07_code_map.md](docs/07_code_map.md) |
 | Đọc bằng tiếng Việt (giải thích từ đầu, nhiều hình) | [docs/vi/Vietnamese.md](docs/vi/Vietnamese.md) |
 | Đọc cập nhật v2 bằng tiếng Việt (ca đúng/sai, phân tích phê phán) | [docs/vi/v2_capnhat.md](docs/vi/v2_capnhat.md) |
-| Read the paper | [paper/main.pdf](paper/main.pdf) (LaTeX source in [paper/](paper/README.md), ready for Overleaf) |
 
 ## Quick start
 
@@ -177,7 +176,6 @@ hanoi-aod-gap-mapping/
 │   ├── frozen_config.json    thresholds, cut-offs, checkpoint hashes and decision rules fixed before the test
 │   └── figures/              report figures (PNG)
 ├── 03_multiwinter_extension/        v2: four training winters, leave-one-winter-out (protocol, code, results, 4 final U-Nets)
-├── paper/                    paper: main.tex, references.bib, figures/, main.pdf
 ├── DATA_LICENSES.md          where each data set comes from and how it may be reused
 ├── LICENSE                   MIT licence for the code
 ├── CITATION.cff              how to cite this work

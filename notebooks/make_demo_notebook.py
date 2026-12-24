@@ -366,7 +366,7 @@ md(r"""
 * **Q2 – real clouds:** the benchmark's 20–65 % cover is rare (2.5–8 % of windows); 68–81 % of windows are fully cloudy. As real cover grows, learned methods lose their edge, and under full cloud nothing beats the "everything is high" map.
 * **Q3 – PM2.5:** filled AOD tracks station PM2.5 about as well as clear-sky AOD (r ≈ 0.6 on the test winter), but PM2.5 cannot rank the methods. (Station data are not redistributed here; see `DATA_LICENSES.md`.)
 
-Next: `docs/01_big_picture.md` for the story, `docs/06_reproduce.md` to re-run every step, and `paper/main.pdf` for the paper.
+Next: `docs/01_big_picture.md` for the story and `docs/06_reproduce.md` to re-run every step.
 """)
 
 nb = nbf.v4.new_notebook(cells=cells, metadata={'kernelspec': {'display_name': 'Python 3', 'language': 'python', 'name': 'python3'},

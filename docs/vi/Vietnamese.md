@@ -475,7 +475,6 @@ flowchart LR
 | Chấm lại validation | `cd 02_core_study && python 02_map_cams.py && python 04_build_cases.py && python 10_evaluate_test.py --split val` → in **ALL MATCH** |
 | Biết script nào làm gì | [docs/07_code_map.md](../07_code_map.md) |
 | Chạy lại toàn bộ | [docs/06_reproduce.md](../06_reproduce.md) |
-| Đọc bài báo | [paper/main.pdf](../../paper/main.pdf) |
 
 Cài đặt:
 
