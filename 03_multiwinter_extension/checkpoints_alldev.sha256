@@ -1,0 +1,7 @@
+# SHA-256 of the four shipped all-development models. Recorded post hoc on 29 Dec 2026: these files are not
+# part of the protocol_v2.json freeze, so this only detects changes made after that date.
+# Check from 03_multiwinter_extension/:  grep -v '^#' checkpoints_alldev.sha256 | sha256sum -c
+b669320e9692eebeebbacd6172b2962ac8c311f3c3972a4909dc133c0144651c  checkpoints/alldev_fill.pt
+907f82c60fe9a12ca7c709866e0abfedfafd6c02ddc4c7bc590d615ccd22e404  checkpoints/alldev_fill_cams.pt
+66b94b6ea3bdfd1e4256923f38b4595d57fe5625df65484d75e1074ebd154c9c  checkpoints/alldev_fill_time.pt
+799e5072b33468f46c701ce7a63a48c70e46aec5fe15012fdb23580782915ffd  checkpoints/alldev_segment.pt

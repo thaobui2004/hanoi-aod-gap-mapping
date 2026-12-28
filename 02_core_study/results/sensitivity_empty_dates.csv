@@ -1,0 +1,21 @@
+split,method,dates,dates_published,dates_common,published,common,empty_is_1
+test,Nearest neighbour,28,26,26,0.721,0.721,0.7409
+test,IDW,28,26,26,0.7282,0.7282,0.7476
+test,Time-based fill,28,28,26,0.4116,0.4433,0.4116
+test,Time + IDW,28,28,26,0.451,0.4857,0.451
+test,CAMS + offset,28,26,26,0.5577,0.5577,0.5893
+test,CAMS-anchored IDW,28,26,26,0.7327,0.7327,0.7518
+test,U-Net fill,28,26,26,0.7338,0.7338,0.7528
+test,U-Net fill (heavy),28,26,26,0.7313,0.7313,0.7505
+test,U-Net fill (CAMS base),28,26,26,0.7394,0.7394,0.758
+test,U-Net segment,28,26,26,0.7277,0.7277,0.7471
+val,Nearest neighbour,17,11,11,0.533,0.533,0.6978
+val,IDW,17,11,11,0.5525,0.5525,0.7104
+val,Time-based fill,17,15,11,0.1076,0.1467,0.2126
+val,Time + IDW,17,15,11,0.1197,0.1633,0.2233
+val,CAMS + offset,17,11,11,0.2366,0.2366,0.5061
+val,CAMS-anchored IDW,17,11,11,0.5593,0.5593,0.7149
+val,U-Net fill,17,11,11,0.5801,0.5801,0.7283
+val,U-Net fill (heavy),17,11,11,0.5717,0.5717,0.7228
+val,U-Net fill (CAMS base),17,11,11,0.5805,0.5805,0.7286
+val,U-Net segment,17,11,11,0.5669,0.5669,0.7197

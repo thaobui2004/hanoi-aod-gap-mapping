@@ -1,0 +1,23 @@
+quantity,detail,value,stored
+tie share 8th/9th neighbour,validation hidden pixels,0.4418,
+90th percentile of AOD,Hanoi box 2023-24,0.4620,
+90th percentile of AOD,training patches outside the box,0.3570,
+validation dates,all,17.0000,
+validation dates,also in outside training patches,17.0000,
+other-satellite share of neighbour passes < 12 h,2023-24,0.3974,
+other-satellite share of neighbour passes < 12 h,2024-25,0.4140,
+platform of the re-run,"Linux x86_64, cpu",,
+"largest difference, all distances",valcheck_results mae: Nearest neighbour,0.0264,0.0264
+"largest difference, all distances",valcheck_results iou_fixed: U-Net fill (heavy),0.5587,0.5599
+"largest difference, all distances",valcheck_results iou_tuned: Nearest neighbour,0.5318,0.5330
+"largest difference, all distances",valcheck_results iou_band: Nearest neighbour,0.5904,0.6506
+"largest difference, all distances",valcheck_results iou_C: Nearest neighbour,0.4221,0.4183
+paired verdicts that change,valcheck_paired,5.0000,0.0000
+validation IoU,IDW,0.5530,0.5525
+validation IoU,U-Net segment,0.5667,0.5669
+"largest difference, all distances",scenario_val_results mae: Real 20–65% / Nearest neighbour,0.0340,0.0340
+"largest difference, all distances",scenario_val_results iou_fixed: Heavy 65–90% / Nearest neighbour,0.3559,0.3603
+"largest difference, all distances",scenario_val_results iou_tuned: Heavy 65–90% / IDW,0.3471,0.3460
+"largest difference, all distances",scenario_val_results iou_band: Heavy 65–90% / Nearest neighbour,0.4129,0.4173
+"largest difference, all distances",scenario_val_results iou_C: Heavy 65–90% / Nearest neighbour,0.2598,0.2555
+paired verdicts that change,scenario_val_paired,7.0000,0.0000
