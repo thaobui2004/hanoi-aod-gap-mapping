@@ -13,6 +13,9 @@ data/unet/
 data/OpenAQ/
 # Station readings matched to overpasses (written by 12_real_cloud_check.py): same licence limits
 02_core_study/results/real_cloud_*_pairs.csv
+# Written locally on demand (24_traced_numbers.py without --rerun; report tables and figures)
+02_core_study/results/traced_data_facts.csv
+final_report/
 data/Nasa/
 *.hdf
 data/derived/

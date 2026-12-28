@@ -65,7 +65,7 @@ defined.
 * By the rule fixed before the repeat, the result is **no clear difference**. The seed-42 deficit depends on the
   seed.
 * **Why the time input does not help** (`13_time_diagnosis.py`, figure below):
-  * the neighbouring overpass is close in time: median 1.6–2.7 h. Only about 40% of neighbours less than 12 h away are from the other satellite (2023-24 and 2024-25);
+  * the neighbouring overpass is close in time: median 1.6–2.7 h. Only about 40% of neighbours less than 12 h away are from the other satellite. This share was checked for 2023-24 and 2024-25 only; the 2020-23 winters were not checked;
   * but as an estimate of the hidden AOD it is about 3× worse than IDW: absolute error 0.07–0.10 against 0.02–0.03;
   * a possible reason, not tested: AOD changes between passes, and Terra and Aqua retrievals differ.
 

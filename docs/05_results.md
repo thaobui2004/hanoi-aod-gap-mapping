@@ -85,7 +85,7 @@ The CIs of single methods are wide because haze changes a lot from day to day. M
 | Time else CAMS | 0.152 | 0.421 | 0.114 |
 | *"Everything is high"* (same dates as CAMS raw) | – | *0.497* | *0.087* |
 
-The "everything is high" row and the next comparison are post-hoc (`23_high_everywhere_reference.py`). CAMS raw has an IoU on 26 of 28 test dates and 12 of 17 validation dates; over all dates the trivial map scores 0.462 and 0.062. CAMS raw minus the trivial map is +0.008 [−0.027, +0.041] on test (a tie) and +0.074 [+0.023, +0.131] on validation (CAMS higher).
+The "everything is high" row and the next comparison are post-hoc (`23_high_everywhere_reference.py`). CAMS raw has an IoU on 26 of 28 test dates and 12 of 17 validation dates; over all dates the trivial map scores 0.462 and 0.062. CAMS raw minus the trivial map is +0.008 [−0.027, +0.041] on test (a tie) and +0.074 [+0.023, +0.131] on validation (CAMS higher; the CAMS cut-off was tuned on this validation winter).
 
 The figures above drop dates where the IoU is undefined. If an empty union counts as IoU = 1 instead (same script), CAMS raw minus the trivial map is 0.541 − 0.462 = +0.079 [−0.005, +0.191] on test (interval still includes 0) and 0.408 − 0.062 = +0.346 [+0.154, +0.575] on validation. Neither convention is preferred here. The intervals of CAMS raw from this script differ slightly from `scenario_*_full_cloud.csv` because it restarts the bootstrap generator for every row.
 

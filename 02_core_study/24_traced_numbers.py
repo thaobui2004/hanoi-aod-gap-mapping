@@ -6,12 +6,13 @@
 
 --rerun calls 10_evaluate_test.py and 13_cloud_scenarios.py for validation only. It writes nothing into the
 stored tables: the re-run tables go to a temporary folder and only the differences are kept.
-Output (quantity, detail, value, stored): results/traced_numbers.csv with --rerun, otherwise
-results/traced_data_facts.csv. Without --rerun a table that holds re-run rows is never overwritten.
-Nothing is tuned or selected.
+Output (quantity, detail, value, stored): with --rerun, results/traced_numbers_<system>_<machine>.csv (for example
+traced_numbers_darwin_arm64.csv), which also records the library versions and the SHA-256 of the CAMS array used;
+an existing re-run file is only replaced with --force. Otherwise results/traced_data_facts.csv. Without --rerun a
+table that holds re-run rows is never overwritten. Nothing is tuned or selected.
 """
 from pathlib import Path
-import argparse, importlib.util, platform, sys, tempfile
+import argparse, hashlib, importlib.util, platform, sys, tempfile
 
 import numpy as np
 import pandas as pd
@@ -94,8 +95,25 @@ def compare(name, new, keys):
         d = (a - b).abs()
         if d.notna().any():
             j = d.idxmax()
+            if d.max() == 0:
+                rows.append(row('no difference, all distances', f'{name} {metric}: every method', 0.0, 0.0))
+                continue
             label = f"{name} {metric}: {' / '.join(str(old[k][j]) for k in keys if k != 'stratum')}"
             rows.append(row('largest difference, all distances', label, round(float(b[j]), 4), float(a[j])))
+    return rows
+
+
+def rerun_name():
+    return f'traced_numbers_{platform.system().lower()}_{platform.machine().lower()}.csv'
+
+
+def environment(cams):
+    """Library versions and the SHA-256 of the CAMS array, as rows (value empty, the text is in detail)."""
+    import scipy, torch
+    versions = dict(python=platform.python_version(), numpy=np.__version__, scipy=scipy.__version__,
+                    torch=torch.__version__, pandas=pd.__version__)
+    rows = [row('library version', f'{k} {v}', np.nan) for k, v in versions.items()]
+    rows.append(row('SHA-256 of the CAMS array', f'{cams.name} {hashlib.sha256(cams.read_bytes()).hexdigest()}', np.nan))
     return rows
 
 
@@ -106,6 +124,7 @@ def rerun(cams):
     device = 'cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu'
     _, table, diffs = ev.score(ev.predictions('val', device))
     rows = [row('platform of the re-run', f'{platform.system()} {platform.machine()}, {device}', np.nan)]
+    rows += environment(cams)
     rows += compare('valcheck_results', table, ['stratum', 'method'])
     rows += compare('valcheck_paired', diffs, ['stratum', 'method', 'against', 'metric'])
     for m in ('IDW', 'U-Net segment'):
@@ -130,8 +149,13 @@ def main():
     ap.add_argument('--rerun', action='store_true')
     ap.add_argument('--cams', type=Path, default=ROOT / 'data' / 'CAMS' / 'cams_hanoi.npz')
     ap.add_argument('--out', type=Path)
+    ap.add_argument('--force', action='store_true', help='with --rerun: replace an existing re-run file')
     args = ap.parse_args()
-    args.out = args.out or RES / ('traced_numbers.csv' if args.rerun else 'traced_data_facts.csv')
+    if args.force and not args.rerun:
+        ap.error('--force only applies with --rerun')
+    args.out = args.out or RES / (rerun_name() if args.rerun else 'traced_data_facts.csv')
+    if args.rerun and args.out.exists() and not args.force:
+        raise SystemExit(f'{args.out} exists; pass --force to replace it or choose another --out.')
     if not args.rerun and args.out.exists() and pd.read_csv(args.out).quantity.eq('platform of the re-run').any():
         raise SystemExit(f'{args.out} holds re-run rows; without --rerun they would be lost. Choose another --out.')
     if args.rerun and (args.cams.name != 'cams_hanoi.npz' or not args.cams.exists()):

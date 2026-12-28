@@ -334,7 +334,7 @@ Trong nghiên cứu ML, rất dễ **vô tình gian lận**: thử nhiều lần
 
 ### 10.1 Trên validation (mùa 2023-24, có tham gia chỉnh ngưỡng nên hơi "lạc quan")
 
-Notebook demo chấm lại toàn bộ 999 ca. Kết quả khớp chính xác trên máy đã tạo ra chúng (macOS, Apple M1); trên Linux lệch khoảng 0,001 (baseline nearest neighbour lệch nhiều hơn) do cách chọn giữa các pixel cách đều nhau:
+Notebook demo chấm lại toàn bộ 999 ca. Trên Apple M1 với môi trường khóa (`requirements-lock.txt`), các giá trị tổng (mọi khoảng cách) khớp với bảng đã lưu tới 4 chữ số thập phân và không verdict nào đổi (`traced_numbers_darwin_arm64.csv`). Trong một lần chạy lại trên Linux x86_64 CPU (không ghi lại phiên bản thư viện), IoU tổng lệch tối đa khoảng 0,0012, baseline nearest neighbour lệch nhiều hơn (IoU band 0,59 so với 0,65) và 5 + 7 verdict sát biên đổi. Nguyên nhân có thể (chưa tách riêng để kiểm tra) là thứ tự giữa các pixel cách đều nhau và khác biệt số học dấu phẩy động giữa các nền tảng:
 
 ![Kết quả validation](images/n09_ket_qua_validation.png)
 
@@ -474,7 +474,7 @@ flowchart LR
 | Muốn… | Làm |
 |---|---|
 | Xem từng bước có hình | Mở `notebooks/demo_end_to_end.ipynb`, chạy hết (≈ 3 phút) |
-| Chấm lại validation | `cd 02_core_study && python 02_map_cams.py && python 04_build_cases.py && python 10_evaluate_test.py --split val` → in **ALL MATCH** (cho phép lệch 0,0006; trên Linux cũng in dòng này, dù kết quả không giống từng chữ số) |
+| Chấm lại validation | `cd 02_core_study && python 02_map_cams.py && python 04_build_cases.py && python 10_evaluate_test.py --split val` → in **ALL MATCH** (cho phép lệch 0,0006, nên dòng này không có nghĩa là kết quả giống từng chữ số) |
 | Biết script nào làm gì | [docs/07_code_map.md](../07_code_map.md) |
 | Chạy lại toàn bộ | [docs/06_reproduce.md](../06_reproduce.md) |
 

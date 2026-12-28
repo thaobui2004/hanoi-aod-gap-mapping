@@ -124,20 +124,66 @@ def test_high_everywhere_empty_is_1_values(split, quantity, value):
     assert round(high_table().loc[(split, 'full_cloud', quantity, 'all_dates_empty_is_1')].value, 4) == value
 
 
-def test_traced_data_facts_match_stored_table():
+RERUNS = ['traced_numbers_darwin_arm64.csv', 'traced_numbers_linux_x86_64.csv']
+
+
+@pytest.mark.parametrize('name', RERUNS)
+def test_traced_data_facts_match_stored_table(name):
     mod = load(V1 / '24_traced_numbers.py')
     new = pd.DataFrame(mod.data_facts())
-    old = pd.read_csv(V1 / 'results' / 'traced_numbers.csv').head(len(new))
+    old = pd.read_csv(V1 / 'results' / name).head(len(new))
     assert list(old.quantity) == list(new.quantity) and list(old.detail) == list(new.detail)
     np.testing.assert_allclose(old.value, new.value, atol=5e-5)
+
+
+def test_darwin_rerun_reproduces_stored_tables():
+    """On the Apple M1 every compared value equals the stored one and no paired verdict changes."""
+    t = pd.read_csv(V1 / 'results' / 'traced_numbers_darwin_arm64.csv').dropna(subset=['stored'])
+    assert len(t) == 14 and (t.value == t.stored).all()
+
+
+def rerun_main(mod, tmp_path, monkeypatch, *flags):
+    """main() with --rerun on stubs: nothing is computed, only the output-file rules are exercised."""
+    cams = tmp_path / 'cams_hanoi.npz'
+    cams.write_bytes(b'x')
+    monkeypatch.setattr(mod, 'RES', tmp_path)
+    monkeypatch.setattr(mod, 'data_facts', lambda: [mod.row('validation dates', 'all', 17)])
+    monkeypatch.setattr(mod, 'rerun', lambda c: [mod.row('platform of the re-run', 'stub', np.nan)])
+    monkeypatch.setattr('sys.argv', ['24_traced_numbers.py', '--rerun', '--cams', str(cams), *flags])
+    mod.main()
+
+
+def test_traced_numbers_rerun_file_is_per_platform_and_guarded(tmp_path, monkeypatch):
+    mod = load(V1 / '24_traced_numbers.py')
+    monkeypatch.setattr(mod.platform, 'system', lambda: 'Darwin')
+    monkeypatch.setattr(mod.platform, 'machine', lambda: 'arm64')
+    out = tmp_path / 'traced_numbers_darwin_arm64.csv'
+    rerun_main(mod, tmp_path, monkeypatch)
+    assert len(pd.read_csv(out)) == 2
+    out.write_text('keep')
+    with pytest.raises(SystemExit, match='--force'):
+        rerun_main(mod, tmp_path, monkeypatch)
+    assert out.read_text() == 'keep'
+    rerun_main(mod, tmp_path, monkeypatch, '--force')
+    assert len(pd.read_csv(out)) == 2
+
+
+def test_traced_numbers_environment_rows(tmp_path):
+    mod = load(V1 / '24_traced_numbers.py')
+    cams = tmp_path / 'cams_hanoi.npz'
+    cams.write_bytes(b'abc')
+    t = pd.DataFrame(mod.environment(cams))
+    names = [d.split()[0] for d in t.detail[t.quantity == 'library version']]
+    assert names == ['python', 'numpy', 'scipy', 'torch', 'pandas']
+    assert t.detail.iloc[-1] == 'cams_hanoi.npz ' + hashlib.sha256(b'abc').hexdigest()
 
 
 @pytest.mark.parametrize('explicit_out', [False, True])
 def test_traced_numbers_keeps_rerun_rows_without_rerun(tmp_path, monkeypatch, explicit_out):
     """A run without --rerun must not replace a table that holds re-run rows, by default or through --out."""
     mod = load(V1 / '24_traced_numbers.py')
-    stored = tmp_path / 'traced_numbers.csv'
-    shutil.copy(V1 / 'results' / 'traced_numbers.csv', stored)
+    stored = tmp_path / 'traced_numbers_linux_x86_64.csv'
+    shutil.copy(V1 / 'results' / 'traced_numbers_linux_x86_64.csv', stored)
     before = stored.read_bytes()
     monkeypatch.setattr(mod, 'RES', tmp_path)
     monkeypatch.setattr(mod, 'data_facts', lambda: [mod.row('validation dates', 'all', 17)])

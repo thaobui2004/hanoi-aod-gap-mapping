@@ -17,7 +17,7 @@ Several scripts write over files that are frozen or stored in the repository. Ru
 |---|---|
 | Stage 1 notebook | `01_preliminary_analysis/` `results/`, `splits/` and `figures/`, including the **frozen** case list |
 | `01_download_cams.py` | `data/CAMS/*.nc`, which are **frozen** inputs |
-| `02_map_cams.py` | `data/CAMS/cams_vs_maiac.csv` |
+| `02_map_cams.py` | the **frozen** `data/CAMS/cams_hanoi.npz`, `data/CAMS/cams_outside_patches.npz`, `data/CAMS/cams_vs_maiac.csv` |
 | `03_go_no_go_cams.py` | `results/cams_go_no_go_*`, its figure |
 | `05_train_unet.py` | the **frozen checkpoint** of the same name, its history and config files |
 | `06_evaluate_val.py` | **`frozen_config.json`** (resets the segment model and extra models), `results/val_*`, a figure |
@@ -32,7 +32,7 @@ Several scripts write over files that are frozen or stored in the repository. Ru
 | `16_report_tables.py` | `final_report/tables_*.md` |
 | `18_freeze_record.py` | **`results/freeze_record.json`** |
 | `20`, `21` | `paper/figures/` |
-| `22`, `23`, `24` | `results/sensitivity_*.csv`, `results/traced_numbers.csv` |
+| `22`, `23`, `24` | `results/sensitivity_*.csv`; `24` with `--rerun`: `results/traced_numbers_<platform>.csv` (only with `--force` if it exists), without: `results/traced_data_facts.csv` |
 | `notebooks/make_demo_notebook.py` | the notebook named on the command line (drops its outputs) |
 | `docs/vi/make_figures.py` | `docs/vi/images/` |
 | `experiments/nca/compare_v1.py` without `--work` | `experiments/nca/results/compare_v1*.csv` |
@@ -52,15 +52,16 @@ pip install -r requirements.txt
 
 `requirements.txt` gives minimum versions; `requirements-lock.txt` lists the exact versions we used (Python 3.15, macOS, Apple M1).
 
-**Tolerance.** The shipped tables were produced on macOS (Apple M1). Many hidden pixels have visible neighbours at
-exactly equal distances (44 % of validation pixels tie between the 8th and 9th), and the order in which ties are
-returned depends on the platform. On Linux (CPU) the validation MAE over all distances still matches to 4 decimals
-and overall IoU differs by about 0.001 (IDW 0.5530 against 0.5525). The nearest-neighbour baseline differs more (band
-IoU 0.59 against 0.65), subgroup and single-date values can differ more, and 12 borderline paired verdicts on validation change
-between "tie" and "better" or "worse". The CAMS array itself is bit-identical.
-`10_evaluate_test.py --split val` prints **ALL MATCH on Linux too**: it accepts differences below 0.0006 (the largest
-checked one is IDW IoU, 0.0005), so that line does not mean the tables are identical. `24_traced_numbers.py --rerun`
-records these differences in `results/traced_numbers.csv`.
+**Tolerance.** The shipped tables were produced on macOS (Apple M1). On an Apple M1 with the locked environment,
+`24_traced_numbers.py --rerun` reproduces the overall (all-distance) values of the stored validation tables at 4 decimals with no
+paired verdict changed (`results/traced_numbers_darwin_arm64.csv`). In one Linux x86_64 CPU re-run (library
+versions not recorded; `results/traced_numbers_linux_x86_64.csv`), overall IoU (tuned and fixed cut-offs) differed
+by up to about 0.0012, the nearest-neighbour baseline more (band IoU 0.59 against 0.65), and 5 + 7 borderline paired
+verdicts on validation (main table + cloud scenarios) changed between "tie" and "better" or "worse". A likely cause,
+not isolated, is the order of ties among equally distant neighbours (44 % of hidden validation pixels tie between
+the 8th and 9th) together with platform-dependent floating-point arithmetic. `10_evaluate_test.py --split val` prints ALL MATCH when
+every checked value is within 0.0006, so that line does not mean the tables are identical. New re-runs also record
+the library versions and the SHA-256 of `cams_hanoi.npz`.
 
 ## A. Demo notebook
 
@@ -84,7 +85,7 @@ python 14_scenario_figure.py val
 python 16_report_tables.py val             # Markdown tables
 ```
 
-Outputs go to `02_core_study/results/`, `figures/` and `final_report/`, overwriting the shipped copies. The numbers are identical only on the original platform (see the tolerance above).
+Outputs go to `02_core_study/results/`, `figures/` and `final_report/`, overwriting the shipped copies. On an Apple M1 with the locked environment the validation numbers match the stored ones at stored precision; elsewhere see the tolerance above.
 
 ### PM2.5 parts (optional)
 

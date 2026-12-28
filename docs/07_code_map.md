@@ -61,7 +61,7 @@ flowchart LR
 | `21_overview_figure.py` | | Figure 1 of the paper, from one real case | `paper/figures/fig_overview.pdf` (created on demand) |
 | `22_empty_date_sensitivity.py` | | Post hoc: main-table IoU under other rules for empty-union dates (stored CSVs only) | `results/sensitivity_empty_dates.csv` |
 | `23_high_everywhere_reference.py` | | Post hoc: "everything is high" reference per date; paired with CAMS raw under full cloud | `results/sensitivity_high_everywhere.csv` |
-| `24_traced_numbers.py` | | Post hoc: numbers quoted in the documents; with `--rerun`, this machine's validation against the stored tables | `results/traced_numbers.csv` |
+| `24_traced_numbers.py` | | Post hoc: numbers quoted in the documents; with `--rerun`, this machine's validation against the stored tables | `results/traced_data_facts.csv`; with `--rerun`, `results/traced_numbers_<system>_<machine>.csv` |
 
 | Other file | Meaning |
 |---|---|
@@ -102,5 +102,5 @@ comparison with v1 under identical settings, and an independent cross-check with
 
 | File | What it is |
 |---|---|
-| `notebooks/demo_end_to_end.ipynb` | Picture-by-picture demo; recomputes validation numbers (on Linux they match the stored ones only to about 0.001, more for the nearest-neighbour baseline; see [06_reproduce.md](06_reproduce.md)) |
+| `notebooks/demo_end_to_end.ipynb` | Picture-by-picture demo; recomputes validation numbers (equal at stored precision on an Apple M1 with the locked environment; in one Linux CPU run up to about 0.001 apart, more for the nearest-neighbour baseline; see [06_reproduce.md](06_reproduce.md)) |
 | `notebooks/make_demo_notebook.py` | Generates the demo notebook |

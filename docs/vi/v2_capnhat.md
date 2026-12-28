@@ -223,7 +223,7 @@ luyện (Addendum A1).
 **Kết quả.**
 1. **Không có lệch phân phối.** Lượt bên cạnh phủ khoảng 45% điểm bị che khi huấn luyện, và 32–54% khi đánh giá.
 2. **Lượt bên cạnh rất gần về thời gian, nhưng lại là ước lượng tệ.**
-   - Trung vị độ lệch thời gian chỉ 1,6–2,7 giờ. Trong các lượt bên cạnh cách dưới 12 giờ, chỉ khoảng 40% là của vệ tinh còn lại (2023-24, 2024-25).
+   - Trung vị độ lệch thời gian chỉ 1,6–2,7 giờ. Trong các lượt bên cạnh cách dưới 12 giờ, chỉ khoảng 40% là của vệ tinh còn lại. Tỷ lệ này chỉ được kiểm tra cho 2023-24 và 2024-25; các mùa 2020-23 chưa được kiểm tra.
    - Nhưng sai số tuyệt đối là **0,07–0,10**, so với **0,02–0,03** của IDW: kém khoảng **3 lần**.
 3. **Mô hình time kém nhất ở chính những ca không có lượt bên cạnh** (−0,024). Ở đó các kênh thời gian toàn số 0.
 

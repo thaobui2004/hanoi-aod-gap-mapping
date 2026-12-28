@@ -17,16 +17,21 @@ changed.
 * `02_core_study/23_high_everywhere_reference.py`: the "everything is high" map scored per date, and paired with
   CAMS raw under full cloud (`results/sensitivity_high_everywhere.csv`).
 * `02_core_study/24_traced_numbers.py`: recomputes numbers quoted in the documents
-  (`results/traced_numbers.csv`).
+  (`results/traced_data_facts.csv`). With `--rerun` it re-runs validation on this machine and writes
+  `results/traced_numbers_<system>_<machine>.csv`, with library versions and the SHA-256 of `cams_hanoi.npz`; it
+  does not replace an existing re-run file without `--force`. Stored re-runs: `traced_numbers_darwin_arm64.csv`
+  (Apple M1, locked environment) and `traced_numbers_linux_x86_64.csv` (Linux CPU, library versions not recorded).
 * `03_multiwinter_extension/checkpoints_alldev.sha256`: SHA-256 codes of the four all-development models. They were
-  recorded after release and are not part of the protocol freeze.
+  recorded after release and are not part of the protocol freeze. Check with `shasum -a 256 -c checkpoints_alldev.sha256`
+  (GNU coreutils alternative: `grep -v '^#' checkpoints_alldev.sha256 | sha256sum -c`).
 * `tests/test_fixes.py`: tests for the new scripts and guards (needs `pytest`).
 
 **Changed: safety guards**
 * `run_all.sh` and `run_seed7.sh` stop before running anything if a training log exists but its checkpoint is
   missing. Before, the model was left out and the stored per-date tables were overwritten.
 * Both accept another interpreter through `PY`.
-* `.gitignore` now excludes station-level PM2.5 pair files (`real_cloud_*_pairs.csv`).
+* `.gitignore` now excludes station-level PM2.5 pair files (`real_cloud_*_pairs.csv`), the locally written
+  `02_core_study/results/traced_data_facts.csv` and `final_report/` (created on demand).
 
 **Corrected claims** (the stored results are the same; the wording changed)
 * The 0.462 threshold is the 90th percentile of the Hanoi box in winter 2023-24, not of all training retrievals
@@ -42,9 +47,13 @@ changed.
 * The NCA comparison with U-Net fill (CAMS base) is not matched.
 
 **Reproducibility**
-* The stored validation numbers match exactly on the original platform (macOS, Apple M1) only. On Linux, overall
-  IoU differs by about 0.001, the nearest-neighbour baseline differs more, and 12 borderline paired verdicts on
-  validation change between "tie" and "better" or "worse".
+* On an Apple M1 with the locked environment, a re-run reproduces the overall (all-distance) values of the stored validation tables at 4 decimals
+  with no paired verdict changed (`traced_numbers_darwin_arm64.csv`). In one Linux x86_64 CPU re-run (library
+  versions not recorded), overall IoU differed by up to about 0.0012, the nearest-neighbour band IoU was 0.59
+  against 0.65, and 5 + 7 borderline paired verdicts on validation changed. A likely cause, not isolated, is the
+  order of ties among equally distant neighbours and platform-dependent floating-point arithmetic.
+* Under full cloud on validation, CAMS raw beats "everything is high", but the CAMS cut-off was tuned on that winter.
+* The ~40 % other-satellite share of neighbouring passes was checked for 2023-24 and 2024-25 only.
 * `docs/06_reproduce.md` now says which scripts overwrite stored or frozen files; run them in a copy.
 
 ## v1.1.0 (24 Dec 2026)

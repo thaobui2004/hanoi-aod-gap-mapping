@@ -1,0 +1,29 @@
+quantity,detail,value,stored
+tie share 8th/9th neighbour,validation hidden pixels,0.4418,
+90th percentile of AOD,Hanoi box 2023-24,0.4620,
+90th percentile of AOD,training patches outside the box,0.3570,
+validation dates,all,17.0000,
+validation dates,also in outside training patches,17.0000,
+other-satellite share of neighbour passes < 12 h,2023-24,0.3974,
+other-satellite share of neighbour passes < 12 h,2024-25,0.4140,
+platform of the re-run,"Darwin arm64, mps",,
+library version,python 3.15.0,,
+library version,numpy 2.5.5,,
+library version,scipy 1.18.1,,
+library version,torch 2.15.0,,
+library version,pandas 3.1.2,,
+SHA-256 of the CAMS array,cams_hanoi.npz 90ce7df78ef53318681b6deda3ce34aad5915a1a344ac3b1ce8eb62010a17fca,,
+"no difference, all distances",valcheck_results mae: every method,0.0000,0.0000
+"no difference, all distances",valcheck_results iou_fixed: every method,0.0000,0.0000
+"no difference, all distances",valcheck_results iou_tuned: every method,0.0000,0.0000
+"no difference, all distances",valcheck_results iou_band: every method,0.0000,0.0000
+"no difference, all distances",valcheck_results iou_C: every method,0.0000,0.0000
+paired verdicts that change,valcheck_paired,0.0000,0.0000
+validation IoU,IDW,0.5525,0.5525
+validation IoU,U-Net segment,0.5669,0.5669
+"no difference, all distances",scenario_val_results mae: every method,0.0000,0.0000
+"no difference, all distances",scenario_val_results iou_fixed: every method,0.0000,0.0000
+"no difference, all distances",scenario_val_results iou_tuned: every method,0.0000,0.0000
+"no difference, all distances",scenario_val_results iou_band: every method,0.0000,0.0000
+"no difference, all distances",scenario_val_results iou_C: every method,0.0000,0.0000
+paired verdicts that change,scenario_val_paired,0.0000,0.0000
