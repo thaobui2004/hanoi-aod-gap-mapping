@@ -1,8 +1,24 @@
 #!/bin/bash
 # Addendum A1 queue (docs/27): seed 7, U-Net fill and fill+time, 4 LOWO folds, then evaluation and summary.
 # Resumable: a model whose seed7/results/train/<fold>_<model>.json exists is skipped.
+# Another interpreter: PY=/path/to/python ./run_seed7.sh. It writes into seed7/results/: run it in a copy.
 cd "$(dirname "$0")"
-PY=../01_preliminary_analysis/.venv/bin/python
+PY=${PY:-../01_preliminary_analysis/.venv/bin/python}
+# Same guard as run_all.sh: a skipped model without its checkpoint would be left out of the evaluation.
+missing=0
+for hold in 2023_2024 2022_2023 2021_2022 2020_2021; do
+  for m in fill fill_time; do
+    if [ -f seed7/results/train/hold${hold}_${m}.json ] && [ ! -f seed7/checkpoints/hold${hold}_${m}.pt ]; then
+      echo "MISSING seed7/checkpoints/hold${hold}_${m}.pt (its training log exists, so it would not be retrained)"
+      missing=1
+    fi
+  done
+done
+if [ $missing = 1 ]; then
+  echo "Nothing was run. Restore the seed-7 checkpoints, or, in a copy of the repository, delete the matching"
+  echo "seed7/results/train/*.json files to retrain them."
+  exit 1
+fi
 mkdir -p logs/seed7
 for hold in 2023_2024 2022_2023 2021_2022 2020_2021; do
   for m in fill fill_time; do
