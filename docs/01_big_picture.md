@@ -34,7 +34,7 @@ Segmentation is normally trained directly. But here the label comes from thresho
 | | Question | Short answer |
 |---|---|---|
 | Q1 | Fill then threshold, or direct segmentation? | **Fill then threshold**, by a small margin on the held-out winter (IoU 0.734 vs 0.728) |
-| Q2 | Does it hold under *real* clouds? | Real cloud is mostly total (68–81 % of windows). As cover grows, all methods converge; under full cloud nothing clearly beats calling everything high on the test winter (on validation the CAMS forecast does) |
+| Q2 | Does it hold under *real* clouds? | Real cloud is mostly total (68–81 % of windows). As cover grows, all methods converge; under full cloud the best method (CAMS raw) does not clearly beat calling everything high on the test winter (on validation the CAMS forecast does) |
 | Q3 | Can PM2.5 ground stations check the fills under real clouds? | They confirm the fills keep their link with PM2.5 (r ≈ 0.6), but cannot rank the methods |
 
 The best method overall is a U-Net that **corrects a base map built from the CAMS weather-chemistry forecast** (IoU 0.739).

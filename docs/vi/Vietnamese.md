@@ -31,7 +31,7 @@
 * **Vấn đề:** Vệ tinh đo được độ mờ của không khí (**AOD**) ở Hà Nội, nhưng mùa đông mây che gần hết, nên bản đồ bị thủng lỗ chỗ.
 * **Câu hỏi chính (Q1):** Muốn biết **chỗ nào trong lỗ mây có không khí rất mờ** ("AOD cao"), thì nên để mạng nơ-ron **đoán giá trị rồi áp ngưỡng** (*fill then threshold*), hay **đoán thẳng cao / không cao** (*direct segmentation*)?
 * **Trả lời:** "Đoán giá trị rồi áp ngưỡng" thắng, nhưng chỉ hơn một chút (IoU 0,734 so với 0,728). Mô hình tốt nhất là **U-Net dùng thêm dự báo CAMS làm nền** (IoU 0,739).
-* **Phát hiện quan trọng (Q2):** Mây thật hầu như **hoặc không có, hoặc che kín**. 68–81% số ô 64×64 km bị che kín, trong khi kiểu "che một phần 20–65%" mà mọi người hay thử nghiệm chỉ chiếm 2,5–8%. Khi mây che kín, trên mùa test **không phương pháp nào giỏi hơn rõ việc đoán bừa "chỗ nào cũng cao"** (trên validation thì dự báo CAMS giỏi hơn).
+* **Phát hiện quan trọng (Q2):** Mây thật hầu như **hoặc không có, hoặc che kín**. 68–81% số ô 64×64 km bị che kín, trong khi kiểu "che một phần 20–65%" mà mọi người hay thử nghiệm chỉ chiếm 2,5–8%. Khi mây che kín, trên mùa test **phương pháp tốt nhất (CAMS thô) không giỏi hơn rõ việc đoán bừa "chỗ nào cũng cao"** (trên validation thì dự báo CAMS giỏi hơn).
 * **Kiểm tra bằng trạm đo (Q3):** Giá trị lấp vẫn "ăn khớp" với bụi PM2.5 đo dưới đất (r ≈ 0,6), nhưng trạm đo không đủ tinh để phân biệt phương pháp nào hơn.
 
 ---
@@ -440,7 +440,7 @@ Dưới mây thật (mùa test), AOD lấp của **mọi** phương pháp tươn
 |---|---|---|
 | 20–65% | 3–8% | U-Net fill hoặc U-Net fill (CAMS base) |
 | 65–99% | 8–11% | U-Net fill (CAMS base) hoặc CAMS-anchored IDW |
-| 100% | 68–81% | Trên test, **không rõ có hơn** đoán "chỗ nào cũng cao": bản đồ nên ghi "không đáng tin" |
+| 100% | 68–81% | Trên test, phương pháp tốt nhất (CAMS thô) **không rõ có hơn** đoán "chỗ nào cũng cao": bản đồ nên ghi "không đáng tin" |
 
 ### 13.2 Bài học chính
 

@@ -132,6 +132,26 @@ def test_traced_data_facts_match_stored_table():
     np.testing.assert_allclose(old.value, new.value, atol=5e-5)
 
 
+@pytest.mark.parametrize('explicit_out', [False, True])
+def test_traced_numbers_keeps_rerun_rows_without_rerun(tmp_path, monkeypatch, explicit_out):
+    """A run without --rerun must not replace a table that holds re-run rows, by default or through --out."""
+    mod = load(V1 / '24_traced_numbers.py')
+    stored = tmp_path / 'traced_numbers.csv'
+    shutil.copy(V1 / 'results' / 'traced_numbers.csv', stored)
+    before = stored.read_bytes()
+    monkeypatch.setattr(mod, 'RES', tmp_path)
+    monkeypatch.setattr(mod, 'data_facts', lambda: [mod.row('validation dates', 'all', 17)])
+    argv = ['24_traced_numbers.py'] + (['--out', str(stored)] if explicit_out else [])
+    monkeypatch.setattr('sys.argv', argv)
+    if explicit_out:
+        with pytest.raises(SystemExit, match='re-run rows'):
+            mod.main()
+    else:
+        mod.main()
+        assert len(pd.read_csv(tmp_path / 'traced_data_facts.csv')) == 1
+    assert stored.read_bytes() == before
+
+
 # --- guards of the two training queues (on a copy, with a stub interpreter) -------------------------------
 
 QUEUES = {'run_all.sh': ('', [f'{f}_{m}' for f in FOLDS for m in MODELS]),

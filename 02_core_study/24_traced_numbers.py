@@ -6,7 +6,9 @@
 
 --rerun calls 10_evaluate_test.py and 13_cloud_scenarios.py for validation only. It writes nothing into the
 stored tables: the re-run tables go to a temporary folder and only the differences are kept.
-Output: results/traced_numbers.csv (quantity, detail, value, stored). Nothing is tuned or selected.
+Output (quantity, detail, value, stored): results/traced_numbers.csv with --rerun, otherwise
+results/traced_data_facts.csv. Without --rerun a table that holds re-run rows is never overwritten.
+Nothing is tuned or selected.
 """
 from pathlib import Path
 import argparse, importlib.util, platform, sys, tempfile
@@ -127,8 +129,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--rerun', action='store_true')
     ap.add_argument('--cams', type=Path, default=ROOT / 'data' / 'CAMS' / 'cams_hanoi.npz')
-    ap.add_argument('--out', type=Path, default=RES / 'traced_numbers.csv')
+    ap.add_argument('--out', type=Path)
     args = ap.parse_args()
+    args.out = args.out or RES / ('traced_numbers.csv' if args.rerun else 'traced_data_facts.csv')
+    if not args.rerun and args.out.exists() and pd.read_csv(args.out).quantity.eq('platform of the re-run').any():
+        raise SystemExit(f'{args.out} holds re-run rows; without --rerun they would be lost. Choose another --out.')
     if args.rerun and (args.cams.name != 'cams_hanoi.npz' or not args.cams.exists()):
         raise SystemExit('--rerun needs cams_hanoi.npz (rebuild it with 02_map_cams.py in a copy).')
     rows = data_facts() + (rerun(args.cams) if args.rerun else [])

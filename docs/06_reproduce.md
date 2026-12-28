@@ -141,7 +141,7 @@ Written after the test winter had been opened; they tune nothing.
 ```bash
 python 22_empty_date_sensitivity.py       # stored per-date CSVs only → results/sensitivity_empty_dates.csv
 python 23_high_everywhere_reference.py    # needs cams_hanoi.npz → results/sensitivity_high_everywhere.csv
-python 24_traced_numbers.py               # data facts quoted in the documents → results/traced_numbers.csv
+python 24_traced_numbers.py               # data facts quoted in the documents → results/traced_data_facts.csv
                                           # --rerun also re-runs validation and records the differences
 ```
 

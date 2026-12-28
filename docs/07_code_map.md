@@ -102,5 +102,5 @@ comparison with v1 under identical settings, and an independent cross-check with
 
 | File | What it is |
 |---|---|
-| `notebooks/demo_end_to_end.ipynb` | Picture-by-picture demo; reproduces validation numbers |
+| `notebooks/demo_end_to_end.ipynb` | Picture-by-picture demo; recomputes validation numbers (on Linux they match the stored ones only to about 0.001, more for the nearest-neighbour baseline; see [06_reproduce.md](06_reproduce.md)) |
 | `notebooks/make_demo_notebook.py` | Generates the demo notebook |

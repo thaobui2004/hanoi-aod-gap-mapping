@@ -89,7 +89,7 @@ The "everything is high" row and the next comparison are post-hoc (`23_high_ever
 
 The figures above drop dates where the IoU is undefined. If an empty union counts as IoU = 1 instead (same script), CAMS raw minus the trivial map is 0.541 − 0.462 = +0.079 [−0.005, +0.191] on test (interval still includes 0) and 0.408 − 0.062 = +0.346 [+0.154, +0.575] on validation. Neither convention is preferred here. The intervals of CAMS raw from this script differ slightly from `scenario_*_full_cloud.csv` because it restarts the bootstrap generator for every row.
 
-Under full cloud no method clearly beats the trivial map on test. A practical system should report the cloud level with every map and say "unknown" under full cloud.
+Under full cloud the best method (CAMS raw) does not clearly beat the trivial map on test. A practical system should report the cloud level with every map and say "unknown" under full cloud.
 
 ## 5.3 Q3 · PM2.5 under real cloud
 
@@ -108,7 +108,7 @@ On the test winter, under real cloud (206 overpasses, 33 dates), filled AOD corr
 |---|---|---|
 | 20–65 % | 3–8 % | U-Net fill or U-Net fill (CAMS base); both have lower MAE than IDW; on IoU U-Net fill is slightly better and the CAMS base ties |
 | 65–99 % | 8–11 % | U-Net fill (CAMS base) or CAMS-anchored IDW; tie on IoU, the U-Net has lower MAE |
-| 100 % | 68–81 % | On test, no clear skill beyond "everything is high": flag the map as unreliable |
+| 100 % | 68–81 % | On test, the best method (CAMS raw) is not clearly above "everything is high": flag the map as unreliable |
 
 ## 5.5 Limitations
 

@@ -276,7 +276,7 @@ bên cạnh trung bình sai lệch so với thực tế gấp khoảng 3 lần I
   - khi gần như không còn điểm nhìn thấy, nội suy không gian không có gì để dựa vào;
   - CAMS là mô hình dự báo, nên vẫn có giá trị ở mọi điểm;
   - điều này ủng hộ hướng **kết hợp nguồn khác** (CAMS, vệ tinh địa tĩnh).
-- **Kết quả kín 100% khác với v1.** Trên test v1, không phương pháp nào hơn rõ "tất cả đều cao" (kể cả khi tính ngày hợp rỗng là 1). Ở v2 thì CAMS thô
+- **Kết quả kín 100% khác với v1.** Trên test v1, phương pháp có IoU cao nhất (CAMS thô) không hơn rõ "tất cả đều cao" (kể cả khi tính ngày hợp rỗng là 1); phép so theo cặp này chỉ được tính cho CAMS thô. Ở v2 thì CAMS thô
   hơn, nhưng chỉ 0,04 và IoU vẫn rất thấp. Khác biệt có thể đến từ mùa, ngưỡng hoặc cut-off khác nhau. Không nên
   diễn giải quá mức.
 - **Hai giới hạn:**
