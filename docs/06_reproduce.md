@@ -4,9 +4,44 @@ Three levels, from quick to complete. All commands run from the repository root 
 
 | Level | What you get | Needs | Time |
 |---|---|---|---|
-| **A. Demo** | Every step with pictures; validation numbers reproduced to 4 decimals | nothing extra | ~3 min, CPU |
-| **B. Evaluation** | All validation tables and real-cloud scenarios, re-computed byte-identical to the shipped results | nothing extra (PM2.5 parts need an OpenAQ key) | ~3 min on an M1 laptop |
+| **A. Demo** | Every step with pictures; validation numbers recomputed (see the tolerance below) | nothing extra | ~3 min, CPU |
+| **B. Evaluation** | All validation tables and real-cloud scenarios, re-computed (see the tolerance below) | nothing extra (PM2.5 parts need an OpenAQ key) | ~3 min on an M1 laptop |
 | **C. Full pipeline** | Data audit → training all 6 U-Nets → evaluation | optional NASA / CAMS / OpenAQ accounts | ~3–4 h on an Apple M1 or a CUDA GPU |
+
+## Before you run anything: work in a copy
+
+Several scripts write over files that are frozen or stored in the repository. Run levels B, C and D in a copy
+(`git clone . ../aod-work`), and run `python verify_freeze.py` in the original afterwards.
+
+| Script | Writes over |
+|---|---|
+| Stage 1 notebook | `01_preliminary_analysis/` `results/`, `splits/` and `figures/`, including the **frozen** case list |
+| `01_download_cams.py` | `data/CAMS/*.nc`, which are **frozen** inputs |
+| `02_map_cams.py` | `data/CAMS/cams_vs_maiac.csv` |
+| `03_go_no_go_cams.py` | `results/cams_go_no_go_*`, its figure |
+| `05_train_unet.py` | the **frozen checkpoint** of the same name, its history and config files |
+| `06_evaluate_val.py` | **`frozen_config.json`** (resets the segment model and extra models), `results/val_*`, a figure |
+| `04`, `04b`, `04c` | `data/unet/` (git-ignored) |
+| `07`, `09`, `14`, `17`, `19` | files in `02_core_study/figures/` |
+| `08_segment_fairness.py` | **`frozen_config.json`**, `results/val_segment_fairness*`, a figure |
+| `10_evaluate_test.py` | `--split val`: `results/valcheck_*`; `--split test`: `results/test_*`, including the opening log |
+| `11_openaq_stations.py` | `results/openaq_*` |
+| `12_real_cloud_check.py` | `results/real_cloud_*` |
+| `13_cloud_scenarios.py` | `results/scenario_*` |
+| `15_freeze_heavy.py` | **`frozen_config.json`** |
+| `16_report_tables.py` | `final_report/tables_*.md` |
+| `18_freeze_record.py` | **`results/freeze_record.json`** |
+| `20`, `21` | `paper/figures/` |
+| `22`, `23`, `24` | `results/sensitivity_*.csv`, `results/traced_numbers.csv` |
+| `notebooks/make_demo_notebook.py` | the notebook named on the command line (drops its outputs) |
+| `docs/vi/make_figures.py` | `docs/vi/images/` |
+| `experiments/nca/compare_v1.py` without `--work` | `experiments/nca/results/compare_v1*.csv` |
+| v2 `01_organise_raw.py` | `data/raw/maiac/*/manifest.csv` and `README.md` |
+| v2 `02`, `04`, `05`, `06` | `data/derived/v2/` (git-ignored) |
+| v2 `03_download_cams.py` | `data/CAMS/*.nc` of the added winters |
+| v2 `00`, `07`, `08`, `09`, `12`, `13`, `15`, `run_all.sh` | `03_multiwinter_extension/results/` (`00` and `07` also the checkpoints of the same name) |
+| v2 `10`, `14`, `15` | `final_report/figures_*/` |
+| v2 `11_seed_repeat.py`, `run_seed7.sh` | `03_multiwinter_extension/seed7/results/`. The seed-7 fold models are not in the repository: without them, evaluation leaves the U-Nets out |
 
 ## Setup
 
@@ -16,6 +51,16 @@ pip install -r requirements.txt
 ```
 
 `requirements.txt` gives minimum versions; `requirements-lock.txt` lists the exact versions we used (Python 3.15, macOS, Apple M1).
+
+**Tolerance.** The shipped tables were produced on macOS (Apple M1). Many hidden pixels have visible neighbours at
+exactly equal distances (44 % of validation pixels tie between the 8th and 9th), and the order in which ties are
+returned depends on the platform. On Linux (CPU) the validation MAE over all distances still matches to 4 decimals
+and overall IoU differs by about 0.001 (IDW 0.5530 against 0.5525). The nearest-neighbour baseline differs more (band
+IoU 0.59 against 0.65), subgroup and single-date values can differ more, and 12 borderline paired verdicts on validation change
+between "tie" and "better" or "worse". The CAMS array itself is bit-identical.
+`10_evaluate_test.py --split val` prints **ALL MATCH on Linux too**: it accepts differences below 0.0006 (the largest
+checked one is IDW IoU, 0.0005), so that line does not mean the tables are identical. `24_traced_numbers.py --rerun`
+records these differences in `results/traced_numbers.csv`.
 
 ## A. Demo notebook
 
@@ -33,13 +78,13 @@ python 02_map_cams.py                      # CAMS forecast → 1 km grid (bit-id
 python 04_build_cases.py                   # U-Net samples (needs 02's outside-patch file)
 python 04b_build_heavy_cases.py
 python 04c_build_anchored_cases.py
-python 10_evaluate_test.py --split val     # validation dry run: prints ALL MATCH against the frozen numbers
+python 10_evaluate_test.py --split val     # validation dry run: prints ALL MATCH (within 0.0006) against the frozen numbers
 python 13_cloud_scenarios.py --split val   # real-cloud scenarios on validation
 python 14_scenario_figure.py val
 python 16_report_tables.py val             # Markdown tables
 ```
 
-Outputs go to `02_core_study/results/` and `figures/`, overwriting the shipped copies with identical numbers.
+Outputs go to `02_core_study/results/`, `figures/` and `final_report/`, overwriting the shipped copies. The numbers are identical only on the original platform (see the tolerance above).
 
 ### PM2.5 parts (optional)
 
@@ -86,12 +131,29 @@ python 19_test_figures.py
 
    GPU training is not bit-for-bit deterministic, so retrained checkpoints will have different hash codes from the frozen ones and the guarded test script will refuse them. That is intended: use the shipped checkpoints to reproduce the paper, and retrained ones to check that results are stable.
 5. **Validation analyses and freezing.** `03_go_no_go_cams.py` → `06_evaluate_val.py` → `08_segment_fairness.py` → `09_fairness_diff_figure.py` → `15_freeze_heavy.py heavy` → `15_freeze_heavy.py anchored` → `10_evaluate_test.py --split val` → `18_freeze_record.py`.
-6. **Paper figures.** `python 20_paper_figures.py` and `python 21_overview_figure.py` write the PDFs in `paper/figures/` (the folder is created; the paper itself is not in this repository yet).
+6. **Vector figures.** `python 20_paper_figures.py` and `python 21_overview_figure.py` write PDFs in `paper/figures/`
+   (created on demand; the paper itself is not in this repository).
+
+## Post-hoc sensitivity checks
+
+Written after the test winter had been opened; they tune nothing.
+
+```bash
+python 22_empty_date_sensitivity.py       # stored per-date CSVs only → results/sensitivity_empty_dates.csv
+python 23_high_everywhere_reference.py    # needs cams_hanoi.npz → results/sensitivity_high_everywhere.csv
+python 24_traced_numbers.py               # data facts quoted in the documents → results/traced_numbers.csv
+                                          # --rerun also re-runs validation and records the differences
+```
+
+From the repository root, `python -m pytest tests` checks these values and the safety guards (needs `pytest`).
 
 ## D. v2 multi-winter extension
 
 * **Without raw data:** `python 03_multiwinter_extension/09_summarise.py` and `--second-look` rebuild every v2 summary table
   from the shipped per-fold files. Byte-identical to the shipped CSVs; checked for v1.1.0.
+* **Retraining:** the shipped `results/train/*.json` files mark the fold models as trained, and `run_all.sh` stops
+  because their checkpoints are not in the repository. In a copy, delete `results/train/hold*.json` first (for
+  `run_seed7.sh`: `seed7/results/train/*.json`), or put the release checkpoints in place.
 * **From raw data:** download the five winters listed in `data/raw/maiac/*/manifest.csv`, then follow
   [03_multiwinter_extension/README.md](../03_multiwinter_extension/README.md). Training all 20 models takes about 11 h on an
   Apple M1.

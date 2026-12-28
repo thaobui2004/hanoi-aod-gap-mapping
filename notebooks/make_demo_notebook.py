@@ -21,7 +21,7 @@ This notebook walks through the whole study with **pictures at every step**. It 
 | 5 | Simple gap-filling methods (baselines) |
 | 6 | The two U-Net designs: *fill then threshold* vs *direct segmentation* |
 | 7 | Scoring the high-AOD map inside the hole (IoU) |
-| 8 | All 999 validation cases: reproduce the validation numbers of the paper |
+| 8 | All 999 validation cases: recompute the validation numbers of the paper |
 | 9 | Real clouds: how often each cloud level occurs |
 | 10 | The held-out test results (read from saved files, not recomputed) |
 
@@ -120,7 +120,7 @@ plt.show()
 md(r"""
 ## 3 · What does "high AOD" mean?
 
-A pixel is **high** when AOD ≥ 0.462: the 90th percentile of all training retrievals (fixed before any model was trained). The second winter (the test set) is much hazier, which is why IoU values must not be compared between winters.
+A pixel is **high** when AOD ≥ 0.462: the 90th percentile of the valid retrievals in the Hanoi box in winter 2023-24, the validation region (fixed before any model was trained). The second winter (the test set) is much hazier, which is why IoU values must not be compared between winters.
 """)
 code(r"""
 val_frames = (times < '2024-07-01').to_numpy()
@@ -274,7 +274,7 @@ plt.tight_layout(); plt.show()
 md(r"""
 ## 8 · All 999 validation cases
 
-One case is only an illustration. Here we score **all 999 validation cases** (17 dates) the way the paper does: pool the hidden pixels of each date, compute IoU, then average over dates. The numbers should match `02_core_study/results/valcheck_results.csv` (Table 14 in the paper appendix).
+One case is only an illustration. Here we score **all 999 validation cases** (17 dates) the way the paper does: pool the hidden pixels of each date, compute IoU, then average over dates. The numbers should be close to `02_core_study/results/valcheck_results.csv` (Table 14 in the paper appendix): equal on the platform that produced it (macOS, Apple M1), about 0.001 apart on Linux, where ties between equally distant neighbours are broken differently.
 """)
 code(r"""
 rows = []
@@ -363,7 +363,7 @@ md(r"""
 
 * **Q1 – fill or segment?** With the same network, inputs and budget, *fill then threshold* beats *direct segmentation* on the held-out winter (IoU 0.734 vs 0.728, paired difference −0.006 [−0.010, −0.003]).
 * **Best method:** the U-Net that corrects a CAMS-anchored base map (IoU 0.739).
-* **Q2 – real clouds:** the benchmark's 20–65 % cover is rare (2.5–8 % of windows); 68–81 % of windows are fully cloudy. As real cover grows, learned methods lose their edge, and under full cloud nothing beats the "everything is high" map.
+* **Q2 – real clouds:** the benchmark's 20–65 % cover is rare (2.5–8 % of windows); 68–81 % of windows are fully cloudy. As real cover grows, learned methods lose their edge, and under full cloud nothing clearly beats the "everything is high" map on the test winter (on validation the CAMS forecast does).
 * **Q3 – PM2.5:** filled AOD tracks station PM2.5 about as well as clear-sky AOD (r ≈ 0.6 on the test winter), but PM2.5 cannot rank the methods. (Station data are not redistributed here; see `DATA_LICENSES.md`.)
 
 Next: `docs/01_big_picture.md` for the story and `docs/06_reproduce.md` to re-run every step.

@@ -6,7 +6,7 @@
 flowchart LR
     subgraph D[data/]
         H[Hanoi_AOD: hanoi.npz, outside.npz, frames.csv]
-        C[CAMS: 2 NetCDF files]
+        C[CAMS: 5 NetCDF files]
     end
     W1[preliminary-analysis notebook<br/>audit, threshold, splits,<br/>cases.csv, baselines]
     H --> W1
@@ -17,7 +17,7 @@ flowchart LR
     M10 --> R[(results/)]
     CK --> M13[13 real-cloud scenarios] --> R
     O[11 OpenAQ download<br/>own key] --> M12[12 PM2.5 check] --> R
-    R --> M16[16 tables] & F[14, 17, 19 figures] & P[20, 21 paper figures]
+    R --> M16[16 tables] & F[14, 17, 19 figures] & P[20, 21 vector figures]
 ```
 
 ## Stage 1 · `01_preliminary_analysis/`
@@ -57,8 +57,11 @@ flowchart LR
 | `17_report_figures.py` | | Illustration figures (validation only) | `figures/fig_r*.png` |
 | `18_freeze_record.py` | | Write SHA-256 hash codes of everything the test run uses | `results/freeze_record.json` |
 | `19_test_figures.py` | | Figures from saved test results | `figures/fig_t*.png` |
-| `20_paper_figures.py` | | Re-export all figures as vector PDFs in one style | `paper/figures/*.pdf` |
-| `21_overview_figure.py` | | Figure 1 of the paper, from one real case | `paper/figures/fig_overview.pdf` |
+| `20_paper_figures.py` | | Re-export all figures as vector PDFs in one style | `paper/figures/*.pdf` (created on demand) |
+| `21_overview_figure.py` | | Figure 1 of the paper, from one real case | `paper/figures/fig_overview.pdf` (created on demand) |
+| `22_empty_date_sensitivity.py` | | Post hoc: main-table IoU under other rules for empty-union dates (stored CSVs only) | `results/sensitivity_empty_dates.csv` |
+| `23_high_everywhere_reference.py` | | Post hoc: "everything is high" reference per date; paired with CAMS raw under full cloud | `results/sensitivity_high_everywhere.csv` |
+| `24_traced_numbers.py` | | Post hoc: numbers quoted in the documents; with `--rerun`, this machine's validation against the stored tables | `results/traced_numbers.csv` |
 
 | Other file | Meaning |
 |---|---|

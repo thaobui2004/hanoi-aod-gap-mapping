@@ -29,11 +29,11 @@ Licences and citations: [../DATA_LICENSES.md](../DATA_LICENSES.md).
 
 ## What "high" means
 
-A pixel is **high** when AOD ≥ **0.462**, the 90th percentile of all training retrievals, fixed before any model was trained. A stricter cut-off **C = 0.534** is used as a robustness check.
+A pixel is **high** when AOD ≥ **0.462**, the 90th percentile of the valid retrievals in the Hanoi box in winter 2023-24 (the validation region; the training patches outside the box alone would give 0.357). It was fixed before any model was trained. A stricter cut-off **C = 0.534** is used as a robustness check.
 
 ![AOD distributions and thresholds](../01_preliminary_analysis/figures/fig06_threshold_options.png)
 
-**Important:** the test winter is much hazier (mean AOD 0.44 vs 0.27). With the same cut-off, **48.9 % of hidden test pixels are high, against 11.4 % in validation**. A trivial map that calls everything high already scores IoU ≈ 0.49 on test but only ≈ 0.10 on validation. So IoU values are only compared **within** a winter.
+**Important:** the test winter is much hazier (mean AOD 0.44 vs 0.27). With the same cut-off, **48.9 % of hidden test pixels are high, against 11.4 % in validation**. A trivial map that calls everything high already scores IoU ≈ 0.49 on test but only ≈ 0.10 on validation (means over the dates used for the spatial methods, 26 of 28 and 11 of 17; over all dates 0.46 and 0.06). So IoU values are only compared **within** a winter.
 
 ## Noise floor
 

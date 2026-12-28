@@ -8,7 +8,7 @@
 | **Valid pixel** | A pixel with a clear-sky, best-quality AOD value |
 | **Hole / gap** | Pixels we hide on purpose with a real cloud shape, so we know the truth behind them |
 | **Donor mask** | A real cloud shape taken from another date, used to make a hole |
-| **High AOD** | AOD ≥ 0.462, the top 10 % of training values |
+| **High AOD** | AOD ≥ 0.462, the top 10 % of Hanoi-box values in winter 2023-24 |
 | **CAMS** | Copernicus Atmosphere Monitoring Service; its global model forecasts AOD |
 | **CAMS + offset** | The forecast shifted by its mean error on visible pixels |
 | **CAMS-anchored IDW** | The forecast plus an interpolation of its error on visible pixels |

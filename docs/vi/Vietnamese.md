@@ -31,7 +31,7 @@
 * **Vấn đề:** Vệ tinh đo được độ mờ của không khí (**AOD**) ở Hà Nội, nhưng mùa đông mây che gần hết, nên bản đồ bị thủng lỗ chỗ.
 * **Câu hỏi chính (Q1):** Muốn biết **chỗ nào trong lỗ mây có không khí rất mờ** ("AOD cao"), thì nên để mạng nơ-ron **đoán giá trị rồi áp ngưỡng** (*fill then threshold*), hay **đoán thẳng cao / không cao** (*direct segmentation*)?
 * **Trả lời:** "Đoán giá trị rồi áp ngưỡng" thắng, nhưng chỉ hơn một chút (IoU 0,734 so với 0,728). Mô hình tốt nhất là **U-Net dùng thêm dự báo CAMS làm nền** (IoU 0,739).
-* **Phát hiện quan trọng (Q2):** Mây thật hầu như **hoặc không có, hoặc che kín**. 68–81% số ô 64×64 km bị che kín, trong khi kiểu "che một phần 20–65%" mà mọi người hay thử nghiệm chỉ chiếm 2,5–8%. Khi mây che kín, **không phương pháp nào giỏi hơn việc đoán bừa "chỗ nào cũng cao"**.
+* **Phát hiện quan trọng (Q2):** Mây thật hầu như **hoặc không có, hoặc che kín**. 68–81% số ô 64×64 km bị che kín, trong khi kiểu "che một phần 20–65%" mà mọi người hay thử nghiệm chỉ chiếm 2,5–8%. Khi mây che kín, trên mùa test **không phương pháp nào giỏi hơn rõ việc đoán bừa "chỗ nào cũng cao"** (trên validation thì dự báo CAMS giỏi hơn).
 * **Kiểm tra bằng trạm đo (Q3):** Giá trị lấp vẫn "ăn khớp" với bụi PM2.5 đo dưới đất (r ≈ 0,6), nhưng trạm đo không đủ tinh để phân biệt phương pháp nào hơn.
 
 ---
@@ -82,7 +82,7 @@ Với máy tính, một bản đồ AOD chỉ là **một bảng số** (ma tr�
 
 ### 3.2 Ngưỡng (threshold): "cao" là bao nhiêu?
 
-Nhóm định nghĩa pixel **"cao"** khi **AOD ≥ 0,462**. Con số này là **phân vị 90** (*90th percentile*) của dữ liệu huấn luyện: chỉ 10% giá trị lớn hơn nó. Ngưỡng được **chốt trước khi huấn luyện bất kỳ mô hình nào**, để không ai "chỉnh ngưỡng cho đẹp kết quả". Áp ngưỡng biến ảnh số thành ảnh 2 màu (gọi là *binary mask*, mặt nạ nhị phân): [🔎 xem ảnh](https://www.google.com/search?tbm=isch&q=image+thresholding+binary+mask)
+Nhóm định nghĩa pixel **"cao"** khi **AOD ≥ 0,462**. Con số này là **phân vị 90** (*90th percentile*) của các giá trị hợp lệ trong vùng Hà Nội mùa 2023-24 (vùng dùng để validation; riêng các patch huấn luyện ngoài vùng cho 0,357): chỉ 10% giá trị lớn hơn nó. Ngưỡng được **chốt trước khi huấn luyện bất kỳ mô hình nào**, để không ai "chỉnh ngưỡng cho đẹp kết quả". Áp ngưỡng biến ảnh số thành ảnh 2 màu (gọi là *binary mask*, mặt nạ nhị phân): [🔎 xem ảnh](https://www.google.com/search?tbm=isch&q=image+thresholding+binary+mask)
 
 ![Ngưỡng](images/v02_nguong.png)
 
@@ -334,7 +334,7 @@ Trong nghiên cứu ML, rất dễ **vô tình gian lận**: thử nhiều lần
 
 ### 10.1 Trên validation (mùa 2023-24, có tham gia chỉnh ngưỡng nên hơi "lạc quan")
 
-Notebook demo chấm lại toàn bộ 999 ca và ra **đúng từng chữ số** so với kết quả đã lưu:
+Notebook demo chấm lại toàn bộ 999 ca. Kết quả khớp chính xác trên máy đã tạo ra chúng (macOS, Apple M1); trên Linux lệch khoảng 0,001 (baseline nearest neighbour lệch nhiều hơn) do cách chọn giữa các pixel cách đều nhau:
 
 ![Kết quả validation](images/n09_ket_qua_validation.png)
 
@@ -348,6 +348,8 @@ Notebook demo chấm lại toàn bộ 999 ca và ra **đúng từng chữ số**
 | U-Net segment (phân vùng trực tiếp) | – | 0,728 |
 | **U-Net fill (CAMS base)** | **0,0331** | **0,739** |
 | *Đoán bừa "chỗ nào cũng cao"* | – | *≈ 0,49* |
+
+IoU bỏ những ngày không có điểm "cao" nào ở cả đáp án lẫn dự đoán, và bỏ riêng cho từng phương pháp: các phương pháp không gian dùng 26/28 ngày, time-based dùng 28. Giá trị 0,49 tính trên 26 ngày đó (cả 28 ngày: 0,46).
 
 So theo cặp:
 * **Segment − Fill = −0,006 [−0,010; −0,003] → "lấp" thắng** (validation: −0,013). Nhỏ nhưng chắc chắn, dù phân vùng đã được ưu ái.
@@ -397,9 +399,9 @@ Một lượt bay có mây thật điển hình tại trạm đo: 97% bị che, 
 
 ![IoU theo mức mây, test](../../02_core_study/figures/fig_t1_cloud_scenarios_test.png)
 
-* Các phương pháp học máy vẫn hơn IDW, nhưng **khoảng cách thu hẹp** khi mây dày lên.
+* Trung bình, các phương pháp học máy cao hơn IDW ở mọi mức và U-Net fill có MAE thấp hơn, nhưng vài chênh lệch IoU là **hòa**. Mọi phương pháp đều kém đi khi mây dày lên.
 * Ở mọi mức mây thật, **"lấp" và "phân vùng" hòa nhau**: lợi thế ở Q1 chỉ đúng với kiểu lỗ của benchmark.
-* **Khi che kín 100%**, chỉ CAMS chạy được, và nó đạt IoU 0,506, **ngang với đoán bừa "chỗ nào cũng cao"** (≈ 0,50).
+* **Khi che kín 100%**, chỉ các phương pháp không cần pixel nhìn thấy chạy được; tốt nhất là CAMS thô, IoU 0,506 trên test, **hòa với đoán bừa "chỗ nào cũng cao"** (0,497 trên cùng 26 ngày; chênh +0,008 [−0,027; +0,041]). Trên validation, CAMS cao hơn rõ: 0,161 so với 0,087 (12 ngày). Nếu tính ngày có hợp rỗng là IoU = 1 thay vì bỏ: test 0,541 so với 0,462 (chênh +0,079 [−0,005; +0,191], khoảng vẫn chứa 0), validation 0,408 so với 0,062 (chênh +0,346 [+0,154; +0,575]). Phép so này được làm sau (post-hoc).
 
 ### 11.3 Vì sao U-Net bỏ sót khi mây rất dày?
 
@@ -426,7 +428,7 @@ Trước hết phải qua một **"cổng"** (*gate*, luật đặt trước): k
 
 ![PM2.5 test](../../02_core_study/figures/fig_t4_pm25_test.png)
 
-Dưới mây thật (mùa test), AOD lấp của **mọi** phương pháp tương quan với PM2.5 ở r ≈ 0,60–0,64, và **mọi so sánh với IDW đều hòa**. Kết luận: phép lấp **không bị "trôi"** dưới mây thật, nhưng PM2.5 **không đủ tinh** để xếp hạng các phương pháp.
+Dưới mây thật (mùa test), AOD lấp của **mọi** phương pháp tương quan với PM2.5 ở r ≈ 0,58–0,64 trên 206 lượt bay (time-based fill: 0,55 trên 158 lượt có giá trị), và **mọi so sánh với IDW đều hòa** (time-based fill không có phép so cặp). Kết luận: phép lấp **không bị "trôi"** dưới mây thật, nhưng PM2.5 **không đủ tinh** để xếp hạng các phương pháp.
 
 ---
 
@@ -438,7 +440,7 @@ Dưới mây thật (mùa test), AOD lấp của **mọi** phương pháp tươn
 |---|---|---|
 | 20–65% | 3–8% | U-Net fill hoặc U-Net fill (CAMS base) |
 | 65–99% | 8–11% | U-Net fill (CAMS base) hoặc CAMS-anchored IDW |
-| 100% | 68–81% | **Không có kỹ năng**: bản đồ nên ghi "không rõ" |
+| 100% | 68–81% | Trên test, **không rõ có hơn** đoán "chỗ nào cũng cao": bản đồ nên ghi "không đáng tin" |
 
 ### 13.2 Bài học chính
 
@@ -466,13 +468,13 @@ flowchart LR
     N1 --> S04[04: tạo mẫu] --> S05[05: huấn luyện U-Net] --> S10[10: chấm điểm]
     S10 --> R[(results/)]
     D --> S13[13: mây thật] --> R
-    R --> P[paper/ + figures/]
+    R --> P[figures/]
 ```
 
 | Muốn… | Làm |
 |---|---|
 | Xem từng bước có hình | Mở `notebooks/demo_end_to_end.ipynb`, chạy hết (≈ 3 phút) |
-| Chấm lại validation | `cd 02_core_study && python 02_map_cams.py && python 04_build_cases.py && python 10_evaluate_test.py --split val` → in **ALL MATCH** |
+| Chấm lại validation | `cd 02_core_study && python 02_map_cams.py && python 04_build_cases.py && python 10_evaluate_test.py --split val` → in **ALL MATCH** (cho phép lệch 0,0006; trên Linux cũng in dòng này, dù kết quả không giống từng chữ số) |
 | Biết script nào làm gì | [docs/07_code_map.md](../07_code_map.md) |
 | Chạy lại toàn bộ | [docs/06_reproduce.md](../06_reproduce.md) |
 

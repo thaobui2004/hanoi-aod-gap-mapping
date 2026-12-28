@@ -2,7 +2,7 @@
 
 **Bui Thanh Thao, Fraser Harrison, Ton Manh Kien**
 
-Code, data, models, documents and paper for our study of **how to map very hazy areas (high aerosol optical depth, AOD) over Hanoi when clouds hide most of the satellite image**. This is an *artifact release*: everything needed to understand and re-run the study is here, in one place.
+Code, data, models and documents for our study of **how to map very hazy areas (high aerosol optical depth, AOD) over Hanoi when clouds hide most of the satellite image**. This is an *artifact release*: everything needed to understand and re-run the study is here, in one place.
 
 ![Overview](docs/images/overview.png)
 
@@ -13,14 +13,14 @@ Code, data, models, documents and paper for our study of **how to map very hazy 
 * **Problem.** Satellites measure haze (AOD) at 1 km, but in Hanoi's polluted winter only about 5–8 % of our 200 × 200 km box is visible on an average overpass. Gap-filling papers usually score the filled *values*. People need to know *where the air is very hazy*.
 * **Question 1.** To map the high-AOD area inside a cloud hole, should a network **fill the values then threshold**, or **segment the high area directly**? We test both with the same U-Net, inputs and training budget.
 * **Answer.** Fill-then-threshold wins on the held-out winter, by a small margin (IoU 0.734 vs 0.728; paired difference −0.006 [−0.010, −0.003]). The best method is a U-Net that corrects a forecast-anchored base map (IoU 0.739).
-* **Question 2.** Does this hold under *real* clouds? Real cloud is mostly all-or-nothing: 68–81 % of 64 × 64 km windows are fully cloudy, and only 2.5–8 % look like the benchmark (20–65 % cover). As cover grows, all methods converge; under full cloud, none beats the trivial "everything is high" map.
+* **Question 2.** Does this hold under *real* clouds? Real cloud is mostly all-or-nothing: 68–81 % of 64 × 64 km windows are fully cloudy, and only 2.5–8 % look like the benchmark (20–65 % cover). As cover grows, all methods converge; under full cloud, none clearly beats the trivial "everything is high" map on the test winter in the paired comparison, under either way of treating empty-union dates (on validation, the CAMS forecast does).
 * **Question 3.** Ground PM2.5 stations agree with the filled AOD about as well as with clear-sky AOD (r ≈ 0.6), but they cannot rank the methods.
 * **Protocol.** All settings and decision rules were fixed in advance, model files were locked with SHA-256 hash codes, and the test winter was opened exactly once.
 * **New in v1.1.0: four training winters (v2).** We added three winters and evaluated leave-one-winter-out.
   * U-Net fill beats IDW in every held-out winter: +0.030 IoU [+0.022, +0.040], replicated with a second seed.
   * Fill-then-threshold again beats direct segmentation.
   * Adding the previous and next satellite pass does not help.
-  * The learned advantage holds only within about 8 km of visible pixels.
+  * In a table of per-case medians (descriptive, not tested), the U-Net is ahead of IDW only up to about 8 km from visible pixels.
   * Details: [docs/09_v2_multiwinter.md](docs/09_v2_multiwinter.md). v1 numbers are unchanged.
 
 ## Results
@@ -44,6 +44,8 @@ All numbers are from `02_core_study/results/`. **Bold = best in that column.** I
 | *"Everything is high" map* | reference | – | *≈ 0.49* | – | – |
 
 **Winner: U-Net fill (CAMS base)**, best on 3 of 4 metrics.
+
+IoU is undefined on a date with no high pixel in either the truth or the map, and such dates are dropped for each method separately: the spatial methods use 26 of the 28 dates, the time-based fills all 28. On the 26 common dates the time-based fill scores 0.443 instead of 0.412. The "everything is high" value 0.49 is for those 26 dates (0.46 over all 28). Post-hoc check: `02_core_study/22_empty_date_sensitivity.py`.
 
 ### Q1: fill then threshold vs direct segmentation (paired per date)
 
@@ -87,11 +89,11 @@ How often each cover level occurs over Hanoi: 20–65 %: **7.8 %** of windows ·
 | U-Net fill (heavy) | 0.688 | 0.637 | 0.550 | 0.0417 | 0.0596 | 0.0735 |
 | U-Net fill (CAMS base) | 0.699 | 0.647 | 0.561 | **0.0406** | **0.0582** | **0.0721** |
 
-Every pixel hidden (full cloud, test): **CAMS raw IoU 0.506** (MAE 0.120), CAMS + previous offset 0.433, time-based fill 0.411, time else CAMS 0.421 — none clearly above the "everything is high" map (≈ 0.50).
+Every pixel hidden (full cloud, test): **CAMS raw IoU 0.506** (MAE 0.120), CAMS + previous offset 0.433, time-based fill 0.411, time else CAMS 0.421 — none clearly above the "everything is high" map (0.50 on the 26 dates on which CAMS raw has an IoU, 0.46 over all 28; CAMS raw minus this map: +0.008 [−0.027, +0.041], a tie). On validation CAMS raw is clearly higher: 0.161 against 0.087 on the same 12 dates (0.062 over all 17). These figures drop dates where the IoU is undefined. If an empty union counts as IoU = 1 instead, CAMS raw scores 0.541 against 0.462 on test (+0.079 [−0.005, +0.191], interval still includes 0) and 0.408 against 0.062 on validation (+0.346 [+0.154, +0.575]). This reference is a post-hoc check (`02_core_study/23_high_everywhere_reference.py`).
 
 ### Q3: PM2.5 stations
 
-Clear-sky AOD vs PM2.5: Spearman r = −0.10 in 2023-24 (gate failed, sparse stations) and **r = 0.58** [0.35, 0.71] in 2024-25 (gate passed). Under real cloud in 2024-25, filled AOD from every method correlates with PM2.5 at r ≈ 0.60–0.64; **every paired difference with IDW is a tie**.
+Clear-sky AOD vs PM2.5: Spearman r = −0.10 in 2023-24 (gate failed, sparse stations) and **r = 0.58** [0.35, 0.71] in 2024-25 (gate passed). Under real cloud in 2024-25, filled AOD correlates with PM2.5 at r ≈ 0.58–0.64 on 206 overpasses (time-based fill: 0.55 on the 158 where it has a value); **every paired difference with IDW is a tie** (none is computed for the time-based fill).
 
 <details>
 <summary>Validation winter (2023-24) main table</summary>
@@ -111,9 +113,13 @@ Clear-sky AOD vs PM2.5: Spearman r = −0.10 in 2023-24 (gate failed, sparse sta
 | *"Everything is high"* | – | *≈ 0.10* | – | – |
 
 Cut-offs were tuned on this winter, so these numbers are optimistic. IoU cannot be compared across winters (11 % vs 49 % of hidden pixels are high).
+
+IoU of the spatial methods uses 11 of the 17 dates (the time-based fills 15); "everything is high" is 0.10 on those 11 dates and 0.06 over all 17. These rows are from `valcheck_results.csv`; the U-Net segment row in `val_results.csv` (0.5645) is the earlier positive-weight-10 model, not the frozen one.
 </details>
 
 ### v2 extension: four training winters (leave-one-winter-out, 95 dates)
+
+MAE uses all 95 dates; IoU uses the 74 on which it is defined (second look: 23 of 28).
 
 v2 is not part of the pre-registered study: its protocol was frozen after the v1 test opening ([03_multiwinter_extension/](03_multiwinter_extension/README.md)). 2024-25 is used only as a labelled post-hoc second look.
 
@@ -127,7 +133,7 @@ v2 is not part of the pre-registered study: its protocol was frozen after the v1
 | IDW | 0.0293 | 0.490 | 0.735 |
 
 Paired differences (same dates and cases):
-* U-Net fill − IDW: **+0.030 [+0.022, +0.040]**, positive in all four held-out winters. On 2024-25: +0.020 [+0.013, +0.028] (v1: +0.006).
+* U-Net fill − IDW: **+0.030 [+0.022, +0.040]**, positive in all four held-out winters. On 2024-25: +0.020 [+0.013, +0.028] (v1: +0.006). The two are not matched: threshold, cases and training steps differ. At the v1 threshold 0.462 the v2 margin is about +0.013; that figure uses the untuned cut-off 0.462 on 26 dates, while the v1 +0.006 uses the tuned cut-off 0.452.
 * U-Net fill − U-Net segment: +0.019 [+0.012, +0.027].
 * Time input − U-Net fill: no clear difference (−0.016 with seed 42; −0.004 [−0.010, +0.003] with seed 7).
 
@@ -156,7 +162,7 @@ pip install -r requirements.txt
 jupyter lab notebooks/demo_end_to_end.ipynb             # run all cells
 ```
 
-The notebook rebuilds the CAMS forecast arrays from the two small NetCDF files in `data/CAMS/` (about 15 s; the result is bit-identical to the frozen file) and then reproduces the validation results of the paper to four decimals.
+The notebook rebuilds the CAMS forecast arrays from the two small NetCDF files in `data/CAMS/` (about 15 s; the result is bit-identical to the frozen file) and then recomputes the validation results. They match exactly on the platform that produced them (macOS, Apple M1); on Linux expect differences of about 0.001, because ties between equally distant neighbours are broken differently (more for the nearest-neighbour baseline).
 
 ## What is in this repository
 

@@ -20,6 +20,8 @@ All numbers come from the files in `02_core_study/results/`. **Test** = winter 2
 | **U-Net fill (CAMS base)** | **0.0331** | **0.739** [0.628, 0.838] | **0.857** |
 | *"Everything is high" map* | – | *≈ 0.49* | – |
 
+IoU drops dates with an empty union for each method separately (26 of 28 dates for the spatial methods, 28 for the time-based fills; on the 26 common dates the time-based fill scores 0.443). The "everything is high" value is for the 26 dates (0.46 over all 28).
+
 The CIs of single methods are wide because haze changes a lot from day to day. Methods are compared with **paired** differences per date, which are much tighter (`test_paired.csv`):
 
 | Comparison (A − B) | Test | Validation |
@@ -67,7 +69,7 @@ The CIs of single methods are wide because haze changes a lot from day to day. M
 
 ![Test cloud scenarios](../02_core_study/figures/fig_t1_cloud_scenarios_test.png)
 
-* Learned methods beat IDW at every level, but the gap shrinks as cover grows.
+* The learned methods have a higher mean IoU than IDW at every level and the U-Net fills have a lower MAE, but several IoU differences are ties (`scenario_test_paired.csv`): U-Net fill at 65–90 %, U-Net fill (CAMS base) and U-Net fill (heavy) at 20–65 %, U-Net segment at 90–99 %. All methods lose skill as cover grows.
 * Segmentation and fill **tie at every real-cloud level**: the Q1 advantage belongs to the benchmark holes.
 * Under heavy cloud the U-Nets "play safe": L1 training pulls uncertain values to the middle, so they flag fewer high pixels (lower recall, higher precision):
 
@@ -81,9 +83,13 @@ The CIs of single methods are wide because haze changes a lot from day to day. M
 | CAMS + previous offset | 0.152 | 0.433 | 0.187 |
 | Time-based fill (85 % coverage) | 0.159 | 0.411 | 0.106 |
 | Time else CAMS | 0.152 | 0.421 | 0.114 |
-| *"Everything is high"* | – | *≈ 0.50* | *≈ 0.10* |
+| *"Everything is high"* (same dates as CAMS raw) | – | *0.497* | *0.087* |
 
-Under full cloud no method beats the trivial map on test. A practical system should report the cloud level with every map and say "unknown" under full cloud.
+The "everything is high" row and the next comparison are post-hoc (`23_high_everywhere_reference.py`). CAMS raw has an IoU on 26 of 28 test dates and 12 of 17 validation dates; over all dates the trivial map scores 0.462 and 0.062. CAMS raw minus the trivial map is +0.008 [−0.027, +0.041] on test (a tie) and +0.074 [+0.023, +0.131] on validation (CAMS higher).
+
+The figures above drop dates where the IoU is undefined. If an empty union counts as IoU = 1 instead (same script), CAMS raw minus the trivial map is 0.541 − 0.462 = +0.079 [−0.005, +0.191] on test (interval still includes 0) and 0.408 − 0.062 = +0.346 [+0.154, +0.575] on validation. Neither convention is preferred here. The intervals of CAMS raw from this script differ slightly from `scenario_*_full_cloud.csv` because it restarts the bootstrap generator for every row.
+
+Under full cloud no method clearly beats the trivial map on test. A practical system should report the cloud level with every map and say "unknown" under full cloud.
 
 ## 5.3 Q3 · PM2.5 under real cloud
 
@@ -92,7 +98,7 @@ Under full cloud no method beats the trivial map on test. A practical system sho
 | 2023-24 (validation) | −0.10 [−0.49, 0.52] | 55 / 8 | failed |
 | 2024-25 (test) | 0.58 [0.35, 0.71] | 385 / 30 | passed |
 
-On the test winter, under real cloud (206 overpasses, 33 dates), every method's filled AOD correlates with PM2.5 at r ≈ 0.60–0.64 and every paired difference with IDW is a tie (`real_cloud_test.csv`). The fills keep their link with PM2.5, but PM2.5 cannot rank methods whose fills are this similar.
+On the test winter, under real cloud (206 overpasses, 33 dates), filled AOD correlates with PM2.5 at r ≈ 0.58–0.64 (time-based fill: 0.55 on the 158 overpasses where it has a value), and every paired difference with IDW is a tie; none is computed for the time-based fill (`real_cloud_test.csv`). The fills keep their link with PM2.5, but PM2.5 cannot rank methods whose fills are this similar.
 
 ![PM2.5 test](../02_core_study/figures/fig_t4_pm25_test.png)
 
@@ -100,9 +106,9 @@ On the test winter, under real cloud (206 overpasses, 33 dates), every method's 
 
 | Cloud cover | Share of windows | What to use (test evidence) |
 |---|---|---|
-| 20–65 % | 3–8 % | U-Net fill or U-Net fill (CAMS base); both beat IDW by small margins |
+| 20–65 % | 3–8 % | U-Net fill or U-Net fill (CAMS base); both have lower MAE than IDW; on IoU U-Net fill is slightly better and the CAMS base ties |
 | 65–99 % | 8–11 % | U-Net fill (CAMS base) or CAMS-anchored IDW; tie on IoU, the U-Net has lower MAE |
-| 100 % | 68–81 % | No skill beyond "everything is high": flag the map as unreliable |
+| 100 % | 68–81 % | On test, no clear skill beyond "everything is high": flag the map as unreliable |
 
 ## 5.5 Limitations
 

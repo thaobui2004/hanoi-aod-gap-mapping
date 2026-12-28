@@ -4,9 +4,10 @@
 map reduced mean absolute error by 12.3% against CAMS-anchored IDW. High-AOD overlap
 rose by 1.42 percentage points. Expanding training from one winter to four reduced
 error further under the same CAMS setup, with no clear gain in overlap.
-Against the team's v1 U-Nets on the same cases, with the same training data and budget,
+Against the team's v1 U-Net fill on the same cases, with the same training data and budget,
 the NCA (120 weights) ties U-Net fill on both error and overlap. With a CAMS starting
-map it has lower error than U-Net fill (CAMS base), but no clear gain in overlap
+map it has lower error than U-Net fill (CAMS base), which was trained on heavier masks
+(not a matched comparison), and no clear gain in overlap
 ([comparison](#comparison-with-the-v1-models-same-cases-same-scoring)).
 
 These experiments use simulated gaps. The team's frozen test benchmark and conclusions
@@ -95,7 +96,7 @@ IoU over 11):
 | Comparison | Settings | MAE | IoU (points) |
 |---|---|---|---|
 | NCA one winter (IDW) − U-Net fill | **matched**: same data, updates and start map | +0.00003 (−0.00043 to +0.00051), no clear difference | −0.87 (−1.84 to +0.23), no clear difference |
-| NCA one winter (CAMS) − U-Net fill (CAMS base) | same data and start map; NCA trained on an IDW start | −0.00118 (−0.00158 to −0.00076), NCA better | +0.53 (−0.46 to +1.59), no clear difference |
+| NCA one winter (CAMS) − U-Net fill (CAMS base) | not matched: U-Net trained on heavy masks, NCA on standard masks with an IDW start | −0.00118 (−0.00158 to −0.00076), NCA better | +0.53 (−0.46 to +1.59), no clear difference |
 | NCA four winters (CAMS) − U-Net fill | not matched: 4 winters, about 5× more updates | −0.00134 (−0.00182 to −0.00088), NCA better | −0.21 (−1.59 to +1.13), no clear difference |
 | NCA four winters (CAMS) − U-Net fill (CAMS base) | not matched, as above | −0.00155 (−0.00199 to −0.00111), NCA better | +0.22 (−1.82 to +1.87), no clear difference |
 

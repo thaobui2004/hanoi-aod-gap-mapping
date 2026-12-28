@@ -15,7 +15,7 @@ the four development winters 2020-21 to 2023-24.
 * **Folds:** each winter is held out in turn, and models train on the other three.
 * **Threshold:** the 90th percentile of the training winters (0.499–0.529 by fold).
 * **Tuning:** checkpoints and cut-offs are chosen on inner-validation cases of the training winters only.
-* **Unchanged from v1:** architecture, inputs, the budget of 5,000 gradient steps, and the scoring (per-date
+* **Unchanged from v1:** architecture, inputs, the budget of at least 5,000 gradient steps (rounded up to whole epochs, so the runs took 5,448–6,130; in 27 of 28 runs, seed 7 included, the lowest inner-validation loss was at the last epoch), and the scoring (per-date
   pooling, dates averaged, 2,000-sample bootstrap over dates, paired differences).
 * **2024-25:** never used for training or tuning. It was scored once with the final models as a labelled
   **post-hoc second look**, because v1 had already opened it.
@@ -31,7 +31,7 @@ IoU (0.569–0.574). The differences are smaller than the difference between two
 
 ![Learning curve](images/v2/fig_p3_learning_curve.png)
 
-## 9.3 Main result: U-Net fill is best, in every held-out winter
+## 9.3 Main result: U-Net fill is best overall and beats IDW in every held-out winter
 
 The table covers all four held-out winters together: 95 dates in total, and IoU over the 74 dates where IoU is
 defined.
@@ -65,9 +65,9 @@ defined.
 * By the rule fixed before the repeat, the result is **no clear difference**. The seed-42 deficit depends on the
   seed.
 * **Why the time input does not help** (`13_time_diagnosis.py`, figure below):
-  * the neighbouring overpass is close in time: median 1.6–2.7 h, usually the other satellite on the same day;
+  * the neighbouring overpass is close in time: median 1.6–2.7 h. Only about 40% of neighbours less than 12 h away are from the other satellite (2023-24 and 2024-25);
   * but as an estimate of the hidden AOD it is about 3× worse than IDW: absolute error 0.07–0.10 against 0.02–0.03;
-  * AOD changes between the morning and afternoon passes, and Terra and Aqua retrievals differ.
+  * a possible reason, not tested: AOD changes between passes, and Terra and Aqua retrievals differ.
 
 ![Time diagnosis](images/v2/fig_v6_time_diagnosis.png)
 
@@ -88,11 +88,11 @@ cases can be compared.
 ## 9.6 Second look at 2024-25 (post-hoc)
 
 With the final models trained on all four development winters, the U-Net fill margin over IDW on 2024-25 is
-**+0.020 [+0.013, +0.028]**, against +0.006 in the v1 test.
+**+0.020 [+0.013, +0.028]** (IoU defined on 23 of 28 dates), against +0.006 in the v1 test. These are not matched comparisons: the threshold (0.517 against 0.462), the cases and the number of training steps differ. Scored at 0.462, the v2 margin is about +0.013; that figure uses the untuned cut-off 0.462 on 26 dates, while the v1 +0.006 uses the tuned cut-off 0.452.
 
 ![v1 vs v2 margins](images/v2/fig_p5_v1_vs_v2_margins.png)
 
-* **More *winters* help where more patches from the same winter did not.**
+* This is consistent with more *winters* helping where more patches from the same winter did not, but it does not isolate that effect.
 * **This is not an independent test:** the winter had already been opened before v2 was designed. A clean test
   needs a new winter (2025-26).
 
@@ -104,8 +104,8 @@ With the final models trained on all four development winters, the U-Net fill ma
   benchmark simulates covers only 2.5–7.8%.
 * **With real Hanoi cloud shapes,** U-Net fill beats IDW in all three cloud bins (+0.028, +0.017, +0.026).
 * **Under 65–99% cloud,** the CAMS-anchored methods lead. Even so, the best IoU under 90–99% cloud is only 0.28.
-* **Under full cloud,** CAMS raw beats the "everything is high" map slightly: 0.184 against 0.116. It did not on
-  the v1 test, so neither result should be over-read.
+* **Under full cloud,** CAMS raw beats the "everything is high" map slightly: 0.184 against 0.116. On
+  the v1 test the paired difference was a tie (with empty-union dates dropped or counted as 1), so neither result should be over-read.
 
 ## 9.8 Where the U-Net helps and fails
 
@@ -114,7 +114,7 @@ hidden pixels: 1,127 cases. It scores all of them and picks examples by fixed ru
 
 **Overall.** U-Net fill beats IDW in 72% of these cases.
 
-**Distance to visible pixels matters most** (Spearman −0.45):
+**Distance to visible pixels matters most** (Spearman −0.45). The table is descriptive: per-case medians, with no significance test.
 
 | Mean distance to a visible pixel | Cases | Median IoU, IDW | Median IoU, U-Net fill |
 |---|---:|---:|---:|

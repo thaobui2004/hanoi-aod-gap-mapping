@@ -24,13 +24,13 @@
 
 | Câu hỏi | Trả lời ngắn | Độ chắc chắn |
 |---|---|---|
-| v1 thiếu dữ liệu huấn luyện? | **Thiếu mùa đông, không thiếu patch.** Thêm patch cùng mùa thì không giúp. Thêm mùa đông khác thì có giúp. | Khá chắc |
+| v1 thiếu dữ liệu huấn luyện? | **Có vẻ thiếu mùa đông, không thiếu patch.** Thêm patch cùng mùa thì không giúp. Thêm mùa đông khác có vẻ giúp (so sánh chưa khớp điều kiện). | Vừa phải |
 | Phương pháp tốt nhất (v2)? | **U-Net fill**, hơn IDW +0,030 IoU [0,022; 0,040]. Thắng IDW ở **cả 4 mùa đông** và với **cả 2 seed**. | Chắc chắn |
 | Điền-rồi-lọc có hơn phân vùng trực tiếp (O1)? | **Có**, +0,019 [0,012; 0,027]. Lặp lại kết quả v1. | Chắc chắn |
 | Thêm lượt bay trước/sau (time input) có giúp? | **Không giúp.** Báo cáo 20/12 viết "luôn kém hơn một chút"; câu này **phải sửa**. Với seed 7, chênh lệch nằm trong nhiễu. | Chắc: không giúp. Chưa chắc: có làm hại không |
 | Vì sao IoU chênh nhau 0,14 giữa các mùa? | Chủ yếu do **tỷ lệ điểm thật sự "cao"** của từng mùa (r = 0,98), tức là do thước đo, không phải do mô hình | Chắc về xu hướng; chỉ có 4 điểm dữ liệu |
 | Mây thật? | 65–80% ô bị **kín hoàn toàn**. Dưới mây dày 90–99%, IoU chỉ còn 0,23–0,28 | Chắc chắn |
-| U-Net sai ở đâu? | Khi khoảng trống **xa điểm nhìn thấy (> 8 km)**, và khi nhiều điểm nằm **sát ngưỡng** | Chắc (1.127 ca) |
+| U-Net sai ở đâu? | Khi khoảng trống **xa điểm nhìn thấy (> 8 km)**, và khi nhiều điểm nằm **sát ngưỡng** | Mô tả (trung vị trên 1.127 ca, chưa kiểm định) |
 
 ---
 
@@ -53,7 +53,7 @@ Giả thuyết của nhóm: **v1 thiếu dữ liệu**. Vì vậy chúng tôi t�
 còn lại, rồi chấm trên mùa giữ lại.
 - **Ngưỡng "cao":** bằng p90 của 3 mùa huấn luyện, nên ngưỡng khác nhau theo fold (0,499–0,529).
 - **Chọn checkpoint và chỉnh cut-off:** chỉ dùng dữ liệu của mùa huấn luyện.
-- **Số bước huấn luyện:** giữ nguyên 5.000 bước như v1, để so sánh công bằng.
+- **Số bước huấn luyện:** ít nhất 5.000 bước như v1, làm tròn lên theo epoch nên thực tế là 5.448–6.130 bước; 27/28 lần chạy (kể cả seed 7) đạt loss tốt nhất ở epoch cuối.
 
 Cách giả lập mây không đổi so với v1: lấy mặt nạ mây thật từ ngày khác rồi che lên ảnh trời quang.
 
@@ -95,7 +95,7 @@ Cách giả lập mây không đổi so với v1: lấy mặt nạ mây thật t
 ![LOWO theo mùa](../images/v2/fig_p4_v2_lowo_iou.png)
 
 *Hình 4.* IoU của từng phương pháp trên từng mùa giữ lại.
-- U-Net fill (cam) cao nhất ở cả 4 mùa.
+- U-Net fill (cam) hơn IDW ở cả 4 mùa (nhưng không phải lúc nào cũng cao nhất: 2023-24 U-Net fill (CAMS base) nhỉnh hơn).
 - Nhưng **khoảng cách giữa các mùa lớn hơn khoảng cách giữa các phương pháp** (xem mục 5).
 
 | Phương pháp | MAE | IoU (4 mùa gộp, 95 ngày) | Dải IoU giữa các mùa |
@@ -180,6 +180,7 @@ mới so sánh được giữa các phương pháp."
 **Kết quả.** Cách biệt U-Net fill − IDW tăng từ **+0,006 (v1)** lên **+0,020 [0,013; 0,028] (v2)**.
 
 **Phân tích phê phán.**
+- **Hai con số không khớp điều kiện:** ngưỡng, tập ca và số bước huấn luyện đều khác. Chấm ở ngưỡng 0,462 thì cách biệt của v2 chỉ khoảng +0,013; số này dùng cut-off chưa chỉnh (0,462) trên 26 ngày, còn +0,006 của v1 dùng cut-off đã chỉnh (0,452).
 - **Mùa này đã được dùng hai lần.** Lần đầu là test v1 vào 19/12. Lần này dù thiết kế v2 không dựa trên kết quả
   2024-25, chúng tôi **đã biết** kết quả v1 trước khi thiết kế v2. Vì vậy đây không còn là test độc lập; gọi
   đúng tên là "xem lại".
@@ -222,14 +223,14 @@ luyện (Addendum A1).
 **Kết quả.**
 1. **Không có lệch phân phối.** Lượt bên cạnh phủ khoảng 45% điểm bị che khi huấn luyện, và 32–54% khi đánh giá.
 2. **Lượt bên cạnh rất gần về thời gian, nhưng lại là ước lượng tệ.**
-   - Trung vị độ lệch thời gian chỉ 1,6–2,7 giờ: thường là cặp Terra/Aqua cùng ngày.
+   - Trung vị độ lệch thời gian chỉ 1,6–2,7 giờ. Trong các lượt bên cạnh cách dưới 12 giờ, chỉ khoảng 40% là của vệ tinh còn lại (2023-24, 2024-25).
    - Nhưng sai số tuyệt đối là **0,07–0,10**, so với **0,02–0,03** của IDW: kém khoảng **3 lần**.
 3. **Mô hình time kém nhất ở chính những ca không có lượt bên cạnh** (−0,024). Ở đó các kênh thời gian toàn số 0.
 
 **Phân tích phê phán.**
-- **Điểm 2 là cách giải thích hợp lý nhất.** Trong khoảng 2 giờ giữa Terra (sáng) và Aqua (chiều), AOD Hà Nội
-  thay đổi thật: lớp biên khí quyển phát triển, giờ cao điểm giao thông. Ngoài ra, hai vệ tinh có sai lệch hệ
-  thống khác nhau. Vì vậy "cùng chỗ, khác giờ" kém tin cậy hơn "cùng giờ, chỗ bên cạnh".
+- **Điểm 2 gợi ý một giả thuyết (chưa kiểm định).** Giữa hai lượt bay, AOD Hà Nội có thể đã thay đổi
+  (lớp biên khí quyển phát triển, giao thông giờ cao điểm), và khi hai lượt là hai vệ tinh khác nhau thì còn có thể
+  có sai lệch hệ thống giữa chúng. Nếu vậy, "cùng chỗ, khác giờ" kém tin cậy hơn "cùng giờ, chỗ bên cạnh".
 - **Điểm 3 chỉ đo trên seed 42.** Seed 42 là seed có chênh lệch lớn, nên phần C có thể phóng đại vấn đề. Đây
   là mô tả, không phải kiểm định.
 - **Cách đưa thời gian vào còn thô.** Chỉ nối thêm 4 kênh. Các cách tốt hơn: gating, attention, hoặc chỉ dùng
@@ -275,7 +276,7 @@ bên cạnh trung bình sai lệch so với thực tế gấp khoảng 3 lần I
   - khi gần như không còn điểm nhìn thấy, nội suy không gian không có gì để dựa vào;
   - CAMS là mô hình dự báo, nên vẫn có giá trị ở mọi điểm;
   - điều này ủng hộ hướng **kết hợp nguồn khác** (CAMS, vệ tinh địa tĩnh).
-- **Kết quả kín 100% khác với v1.** Trên test v1, không phương pháp nào hơn "tất cả đều cao". Ở v2 thì CAMS thô
+- **Kết quả kín 100% khác với v1.** Trên test v1, không phương pháp nào hơn rõ "tất cả đều cao" (kể cả khi tính ngày hợp rỗng là 1). Ở v2 thì CAMS thô
   hơn, nhưng chỉ 0,04 và IoU vẫn rất thấp. Khác biệt có thể đến từ mùa, ngưỡng hoặc cut-off khác nhau. Không nên
   diễn giải quá mức.
 - **Hai giới hạn:**
@@ -487,7 +488,7 @@ Tương quan hạng Spearman với IoU của U-Net:
 - % mây: −0,18.
 
 **Kết luận từ thư viện ca:**
-1. **U-Net chỉ có lợi khi khoảng trống gần điểm nhìn thấy (≤ 8 km).** Xa hơn, lợi thế biến mất. Trên 16 km,
+1. **Theo trung vị từng nhóm (mô tả, chưa kiểm định), U-Net chỉ hơn IDW khi khoảng trống gần điểm nhìn thấy (≤ 8 km).** Xa hơn, lợi thế không còn. Trên 16 km,
    U-Net có thể kém hơn, nhưng chỉ có 31 ca nên chưa chắc.
 2. **Lợi thế của U-Net giảm dần khi nhiều điểm nằm sát ngưỡng:** +0,047 ở Q1, chỉ +0,02 ở Q4. Ở vùng sát ngưỡng,
    một sai số nhỏ cũng làm đổi kết quả "cao/không cao".
@@ -512,7 +513,7 @@ Thảo đã kiểm tra lại điều kiện so sánh, rồi thêm hai commit và
 | So sánh (cùng 999 ca) | Điều kiện | MAE | IoU |
 |---|---|---|---|
 | NCA 1 mùa − U-Net fill | **khớp hoàn toàn** (cùng dữ liệu, khoảng 5.000 bước, cùng điểm xuất phát IDW) | không khác | không khác |
-| NCA 1 mùa (xuất phát CAMS) − U-Net fill (CAMS base) | cùng dữ liệu và điểm xuất phát | **NCA tốt hơn** −0,0012 | không khác |
+| NCA 1 mùa (xuất phát CAMS) − U-Net fill (CAMS base) | **không khớp**: U-Net này huấn luyện trên mặt nạ mây dày | NCA tốt hơn −0,0012 | không khác |
 | NCA 4 mùa (CAMS) − U-Net fill | **không khớp**: 4 mùa, gấp khoảng 5 lần số bước | NCA tốt hơn | không khác |
 
 **Phân tích phê phán:**
